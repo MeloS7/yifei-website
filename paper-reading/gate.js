@@ -4,11 +4,10 @@
   // GitHub Pages, so anyone who inspects this file or fetches data/papers.json
   // directly can bypass it. It only keeps the page from being casually opened
   // or indexed by search engines.
-  var STORAGE_KEY = "pr_unlocked_v1";
+  var STORAGE_KEY = "pr_unlocked_v2";
   // SHA-256 hex digests of accepted passwords. Never store plaintext here.
   var ALLOWED_HASHES = [
-    "0e4f8d6e57456270309a0628d9b9b2c7ab8882d2b319ab4995f33f8a25833dac",
-    "4489a07883e4633debd197413a20990dbd7c14bcb36c683034b7c8a51a26682c"
+    "bcb15f821479b4d5772bd0ca866c00ad5f926e3580720659cc80d39c9d09802a"
   ];
 
   if (localStorage.getItem(STORAGE_KEY) === "1") return;
