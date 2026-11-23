@@ -7830,5 +7830,869 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-11-13-01",
+    "paper_id": "aclanthology:2026.emnlp-main.1932",
+    "title": "Learning to Explore the Crux in Formal Theorem Proving",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "math",
+      "reasoning",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "formal theorem proving",
+      "Lean",
+      "proof tree search",
+      "entropy-based search"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.1932/",
+    "brief": "这篇EMNLP 2026主会论文（作者Linhan Li、Wenyao Cui、Gong-Duo Zhang、Lihong Gu、Lin Zhou、Jianyun Shang、Huaping Zhang）研究的是基于Lean的形式化定理证明（formal theorem proving）中的证明搜索效率问题。作者的出发点很直观：一份形式化证明里各个推理步骤的难度并不均匀，有些步骤是真正的“症结”（crux），决定了证明能否走通，而大多数步骤只是常规的tactic应用；但以往的证明搜索算法（如best-first search、整证明采样whole-proof generation）基本把每一步一视同仁，并没有系统地研究“哪些步骤更值得花搜索预算去探索”。为此，论文提出Entropy-Based Best-First Search（EBFS）：一种受熵启发的启发式树搜索算法，用证明生成模型在某一步上的预测熵（不确定性）来衡量该步骤的关键程度，把有限的采样预算优先分配给高不确定性的关键节点，从而更高效地展开证明树、提高找到正确证明的概率。在此基础上，作者还设计了一种专门面向证明树搜索的强化微调（reinforcement fine-tuning）方法，让模型的训练目标与推理时的树搜索过程对齐，而不是只针对整段证明生成做优化；生成阶段再配合EBFS，可以进一步放大微调带来的收益。实验在三个主流形式化数学基准上进行：ProofNet（本科数学教材级定理）、MiniF2F（竞赛题形式化）和ProverBench。在相同采样预算下，经过微调的EBFS模型相比整证明生成在ProofNet测试集上提升3.2%，在MiniF2F上提升1.9%，在ProverBench上提升1.5%，相对各基线模型都取得了稳定提升。数字本身不算惊人，但这项工作的意义在于把“不确定性引导的探索”这一在RL与搜索中很常见的思想，系统地引入到形式化证明的步骤级搜索中，并说明了训练与搜索联合设计的价值，对关注DeepSeek-Prover、Kimina-Prover这类证明器如何节省推理算力的读者很有参考意义。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-13",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-13-02",
+    "paper_id": "aclanthology:2026.emnlp-main.1375",
+    "title": "From Unverifiable Domain Text to Cross-Lingual RLVR via Code-Switched Task Synthesis",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "multilingual",
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "cross-lingual RLVR",
+      "code-switching",
+      "task synthesis",
+      "domain adaptation"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.1375/",
+    "brief": "这篇EMNLP 2026主会论文（作者Cheonbok Park、Jihwan Kim、Shinyoung Joo、Joosung Lee、Hwiyeol Jo、Jeonghoon Kim、Jaegul Choo）关注一个很实际的问题：基于可验证奖励的强化学习（RLVR）已被证明能提升大模型的推理能力，但当我们想把它用到非英语的专业领域（如韩语医学、网络安全）时，会遇到严重的数据错配——英文领域原始文本通常很充足，但目标语言中“带有可自动验证答案”的RLVR任务极度稀缺，而领域文本本身又是不可验证的（unverifiable）。论文提出“代码切换任务合成”（code-switched task synthesis）这一以数据为中心的方案：以填空式多选问答（fill-in-the-middle multiple-choice QA，FIM-MCQA）作为种子任务格式，先从英文领域段落中自动合成可验证的任务（挖掉关键片段，让模型从选项中选出正确内容），再把这些任务改写成目标语言版本以及英语与目标语言混合的代码切换（code-switched）版本。关键在于，这些变体保持了相同的“证据—答案”关系，只是改变了在RLVR训练中英文证据与目标语言证据的呈现方式，从而让奖励信号依然可以自动计算。实验覆盖韩语医学基准以及横跨四种目标语言的网络安全基准：代码切换训练在目标语言平均表现上优于严格对齐的单语训练和双语混合训练基线，同时英文表现基本保持不变。进一步分析显示，代码切换训练让模型对目标语言输入的理解更好，在模型输出和内部表示两个层面上都体现出更强的跨语言对齐。作者据此认为，代码切换训练帮助目标语言输入“接入”了模型主要在英文中习得的领域推理能力。这项工作的亮点是把“不可验证的领域文本”转化为RLVR可用的训练信号，并把多语言研究中常见的code-switching技巧与RLVR结合，为低资源语言、专业领域的推理模型后训练提供了一条低成本路线。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-13",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-13-03",
+    "paper_id": "aclanthology:2026.emnlp-main.121",
+    "title": "Training-Free Character-Length Control in Summarization with Diffusion Language Models",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "summarization"
+    ],
+    "keywords": [
+      "length-controlled summarization",
+      "diffusion language models",
+      "inference-time control",
+      "headline generation"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.121/",
+    "brief": "这篇EMNLP 2026主会论文由Steffen Castle、Nils Feldhus、Christopher Ebert、Leonhard Hennig、Sebastian Möller完成，研究的是“精确字符长度可控的摘要生成”这一看似简单、实际很棘手的任务。在新闻标题、文章预览、移动端推送等场景中，生成的文本必须恰好塞进固定的字符空间，但自回归语言模型很难做到精确的字符级长度控制：基于训练的方法需要针对具体任务做微调，而零样本提示（例如在prompt中写明“不超过N个字符”）通常只能做到大致符合，误差较大，原因之一是模型以token为单位生成、很难在生成中途预估最终的字符数。论文的创新点是转向掩码扩散语言模型（masked diffusion LMs）：这类模型并行地对整段序列去噪，输出长度在生成过程中可以被显式操控。作者提出DELTA（Diffusion Expected Length Targeting Algorithm），这是一种无需训练的推理时方法：在每一步去噪时估计当前序列最终的期望字符长度，并根据与目标长度的差距动态插入或删除被掩码的位置，从而一步步把输出“推”向目标长度。DELTA不需要任何微调，可以直接用于现成的掩码扩散语言模型。实验在三个摘要基准上进行，结果显示DELTA相比基线把字符长度误差降低了一个数量级，同时在自动指标和人工评测中都保持了有竞争力的摘要质量。这篇论文的有趣之处在于，它没有在自回归范式里“硬抠”长度约束，而是利用扩散语言模型“全局可编辑”的结构特性，把长度控制变成了去噪过程中的一个简单调度问题；在扩散语言模型（如LLaDA、Dream）快速升温的背景下，它展示了这类模型在受约束生成任务上相对自回归模型的独特优势，也为摘要领域的可控生成提供了新思路。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-13",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-14-01",
+    "paper_id": "aclanthology:2026.emnlp-main.1423",
+    "title": "LongNovel: A Multi-Scale Benchmark for Hallucination Detection in Long-Context Novel Summarization",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "summarization",
+      "multilingual"
+    ],
+    "keywords": [
+      "hallucination detection",
+      "long-context summarization",
+      "novel summarization",
+      "benchmark"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.1423/",
+    "brief": "这篇EMNLP 2026主会论文来自华东师范大学、爱奇艺（iQIYI）与腾讯等机构（作者Ruizhi Zhang、Jinwei Chen、Xiangju Lu、He Yan、Mo Yu、Junmin Zhu、Wei Zhang），研究的是长上下文摘要中的幻觉检测（hallucination detection）：给定一部长篇小说（或其中若干章节）和一份模型生成的摘要，判断摘要是否忠实于原文。作者认为小说比新闻、论文更适合研究长文本摘要幻觉，因为小说的大量关键信息隐含在对话和事件细节里，需要跨越很长的距离推断人物关系与情节因果；而现有的SummaC、AlignScore等NLI式指标受限于短输入窗口，ROUGE、BERTScore只看词面或语义相似度，都难以在长上下文中可靠地发现幻觉。为此论文构建了LongNovel：一个中英双语、多尺度的长上下文小说幻觉检测基准，中文部分来自29部小说（长度16k到100k token），英文部分来自BookSum的章节级数据，并按16k/32k/64k/100k划分为四个长度子集，专门用来观察“上下文越长，幻觉检测能力如何变化”。方法上的创新主要在数据构造：先由标注员撰写并交叉修订参考摘要，再让Qwen3、GPT-4o等模型生成摘要，通过“多模型仲裁”（Multi-Model Arbitration，多个评审模型打分解释后交给Gemini-3-Flash做最终裁决）捕捉真实存在的自然幻觉；同时设计了8种幻觉类型，并用“以实体为参照的幻觉生成”（Entity-Referenced Hallucination Generation）补齐稀缺类别，保证类别分布均衡，测试集还经过人工逐条修订。实验覆盖Qwen3系列、Llama-3.1、DeepSeek-V3/R1、Claude-Sonnet-4.5、GPT-5.2等模型，使用balanced accuracy与MCC评测。结论很清晰：所有模型的检测准确率都随上下文变长而下降，例如Qwen3-14B从16k的0.588跌到100k的0.517，Claude-Sonnet-4.5也从0.755降到0.670；Llama-3.1-8B在长上下文下甚至出现MCC为-1的崩溃，常常跑去复述小说摘要而不是做检测。CoT的作用因模型而异：能把Claude在32k的准确率从0.665提到0.715，却让DeepSeek-V3从0.735降到0.685。针对性SFT则很有效，Qwen3-32B微调后在100k上达到0.720（基础版仅0.580）；RAG分块策略对强模型（GPT-5.2在100k达0.750）有帮助，对较弱模型反而因决策次数增多而累积误差。整体看，这是一个对“长上下文摘要评估还远没解决”给出量化证据的实用基准，数据已开源。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-14",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-14-02",
+    "paper_id": "aclanthology:2026.emnlp-main.194",
+    "title": "From Atomic to Agentic: Towards Interpretable Evaluation of LLMs’ Agentic Mathematical Capabilities",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "agentic reasoning",
+      "process-level evaluation",
+      "mathematical atomic capabilities",
+      "benchmark"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.194/",
+    "brief": "这篇EMNLP 2026主会论文由中山大学与腾讯优图实验室（Tencent Youtu Lab）等机构完成（作者Jiayi Kuang、Yinghui Li、Philip S. Yu、Liang Lin等），关注的问题是：大模型正从“端到端做数学题”走向“像agent一样规划、执行、反思”，但现有数学基准几乎只看最终答案，无法诊断过程中哪一步、哪种能力出了问题，也就无法回答“基础模型本身是否具备做数学agent所需的内在能力”。论文的核心洞察是，数学推理和agent行为都可以拆成可复用的原子单元：例如解一道几何题需要把图形转成变量（空间感知）、选择策略（建模）、再进行计算，这与agent把高层目标分解为一串原子动作的流程高度同构。基于此，作者提出过程级基准AgenticMathBench（AMB）：先定义一套数学原子能力分类体系（计算、概念理解、形式语言、前向推理、建模、定理应用、空间感知等），再把它们对齐到agent的三大功能——Planning（能力规划、整体方案规划、下一步规划）、Action（执行某种原子能力）、Feedback（判断轨迹对错、定位错误步骤、给出修复建议），并覆盖纯文本和多模态两种场景。数据方面，作者搭建了自动化流水线：收集题目后，用一个显式基于原子能力进行“计划-执行-反馈”的agent合成高质量解题轨迹，经多阶段过滤和受控的LLM改写生成细粒度标注（例如刻意注入错误步骤用于反馈任务）。实验评测了Llama-4、Qwen3、DeepSeek-V3.2、GLM-4.7、Qwen2.5-Math、DeepSeek-Math-V2以及GPT-5.2、Claude-4.5-Sonnet-Thinking、Gemini-3-Pro等模型，最重要的发现是：端到端准确率相近的模型，其agent能力画像可能差异显著。具体而言，商业模型在能力规划上更强（Claude-4.5的F1最高），但DeepSeek-V3.2等开源模型在整体方案规划上能比肩甚至超过部分闭源模型；几乎所有模型在“下一步规划”上明显掉点，说明它们擅长离线写计划，却不擅长动态决策。Action层面，专门的数学模型Qwen2.5-Math-72B在形式语言编译、定理应用等任务上几近崩溃（如Lean编译通过率仅2.5%），而通用强模型接近满分。Feedback层面，即使最强的商业模型在判断轨迹对错上也不到65%准确率，能部分定位错误却很难给出可执行的修复建议。这篇工作的价值在于把“数学能力”与“agent能力”打通成可解释的诊断工具，为训练数学agent时该补哪块短板提供了依据。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-14",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-14-03",
+    "paper_id": "aclanthology:2026.emnlp-main.1147",
+    "title": "Reinforcement Learning Improves Traversal of Parametric Knowledge in LLMs",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "parametric knowledge",
+      "factual recall",
+      "knowledge traversal",
+      "on-policy exploration"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.1147/",
+    "brief": "这篇EMNLP 2026主会论文由Simon Fraser University、Meta FAIR、ETH Zurich等机构的Renfei Zhang、Manasa Kaniselvan、Rylan Schaeffer、Niloofar Mireshghallah完成（arXiv早期版本题为“…Traversal of Hierarchical Knowledge…”），挑战了一个流行的说法：强化学习（RL）提升推理能力是以牺牲事实性知识（即“alignment tax”）为代价的。作者观察到相反的现象：经过RL的推理模型在纯知识回忆任务上反而稳定优于对应的指令微调版本，尤其是在需要沿层级结构“走路”的检索任务上——例如医疗编码查询MedConceptsQA中，DeepSeek-R1比DeepSeek-V3高出约24个百分点。论文的核心假设是：这种提升并非来自新学到的知识，而是RL让模型学会了更好地“遍历/导航”参数中已有的知识。为验证这一点，作者设计了多组互补实验。第一，结构化提示：显式引导指令模型按“章节→编码范围→具体条目”的层级逐步检索，就能把V3与R1的差距从24pp缩小到7pp，在五个模型家族上都能恢复大部分差距，说明“缺失”的知识多半是潜在可达而非真正不存在。第二，构造按检索深度分层的专利分类（IPC）数据集并提出Path Matching Score来度量遍历路径的正确性，发现检索深度从少于3跳增至超过5跳时，推理模型的路径召回优势从5pp扩大到9pp。第三，正式版还加入了受控RL实验：在模型未见过、无法直接抽取的事实上做RL训练，竟能提升对另一批高频但此前“取不出来”的held-out事实的回忆，排除了“只是多看了数据”的解释；进一步分解训练目标，把收益归因于迭代式的on-policy探索。第四，逐层表征分析显示，SFT与RL模型对陈述句（如“code 57.95指导尿管更换”）的表征余弦相似度高达0.85-0.92，而对疑问句查询的表征在中间层显著分化（降到0.65-0.73），即RL主要改变的是“如何发起查询”而非知识本身的编码。相比之下，蒸馏得到的R1小模型往往只模仿了自我纠错的表面形式，没有获得导航所需的探索能力。这篇论文为“RL到底教会了模型什么”提供了一个很有意思的新视角：提升事实回忆不仅要扩充模型知道什么，更要教模型如何找到它，也为设计显式优化知识遍历的后训练方法指明了方向。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-14",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-15-01",
+    "paper_id": "aclanthology:2026.emnlp-main.24",
+    "title": "Improving Diffusion Language Model Decoding through Joint Search in Generation Order and Token Space",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "diffusion language models",
+      "decoding search",
+      "generation order",
+      "test-time compute"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.24/",
+    "brief": "这篇EMNLP 2026主会论文来自Stanford（Jure Leskovec、Stefano Ermon组）与浙江大学/蚂蚁集团（沈春华组）的合作，研究扩散语言模型（diffusion LM）在数学与代码推理任务上的解码问题。与自回归模型只能从左到右生成不同，扩散语言模型理论上可以按任意顺序“去掩码”生成token，但现有解码器（如low-confidence remasking、random remasking）在每一步只贪心地承诺一条去噪轨迹，等于浪费了“生成顺序”这一额外的自由度。作者提出Order-Token Search（OTS）：把“下一步解开哪些位置（order）”和“这些位置填什么token（token）”放在同一个搜索空间里做联合beam search，并设计了一个似然估计器，为每一个去噪动作打分，用于剪枝候选轨迹，从而在可控的计算量下探索多条生成路径。实验以LLaDA-8B-Instruct为主干，另在经过RL后训练的LLaDA-1.5和Dream-7B上验证，基准包括GSM8K、MATH500、Countdown和HumanEval，对比基线涵盖低置信度/随机去掩码、多数投票、以及自回归beam search等。结果显示，OTS相对主干模型在GSM8K、MATH500、Countdown、HumanEval上分别绝对提升3.1、3.8、7.9、6.8个点；在LLaDA上多长度平均得分39.7，高于最强基线AR+beam search的37.1。更值得关注的是，在序列长度512时，纯推理时搜索的OTS在GSM8K（83.3 vs 81.9）、MATH500（42.4 vs 39.2）和HumanEval（37.2 vs 34.8）上都追平甚至超过了需要额外RL训练的diffu-GRPO，说明对扩散模型而言，“好的搜索”可以部分替代后训练。在Countdown上，同等函数评估次数（NFE）下OTS达到29.3%，远高于自回归多数投票的19.9%。消融实验也表明，只在部分block上剪枝会明显掉点，验证了联合搜索设计的必要性。这项工作为扩散语言模型的test-time scaling提供了一个简洁且通用的方向，对关注非自回归推理和数学推理解码策略的读者很有参考价值。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-15",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-15-02",
+    "paper_id": "aclanthology:2026.findings-emnlp.1387",
+    "title": "Large Reasoning Models Struggle to Transfer Parametric Knowledge Across Scripts",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Findings)",
+    "topics": [
+      "multilingual",
+      "reasoning"
+    ],
+    "keywords": [
+      "cross-lingual knowledge transfer",
+      "script barrier",
+      "large reasoning models",
+      "transliteration"
+    ],
+    "link": "https://aclanthology.org/2026.findings-emnlp.1387/",
+    "brief": "这篇EMNLP 2026 Findings论文由UCLA的Lucas Bandarkar、Google Research的Alan Ansell和墨尔本大学的Trevor Cohn完成，关注大推理模型（LRM）在跨语言知识迁移上的短板：模型在一种语言中“学到”的事实知识，换一种语言提问时往往答不出来。以往工作通常把这种差距归因于语言资源多少或语系差异，而本文给出了一个更具体、也更有意思的解释——真正的主要障碍是“书写系统（script）是否一致”。作者在两个本地知识问答基准ECLeKTic（12种语言）和MultiLoKo（31种语言）上，评测了Qwen3-30B-A3B-Thinking、Qwen3-235B-A22B-Thinking、GLM-4.5-Air、GPT-OSS-120B和Olmo-3.1-32B-Think五个推理模型，并用Belebele阅读理解成绩作为模型在该语言上能力的控制变量。回归分析显示，在控制模型能力和题目难度后，“源语言与提问语言是否同一文字”是预测失败的最显著因素（OLS系数约0.12–0.13，逻辑回归平均边际效应约0.124/0.137），而语系、是否用原语言提问等因素均不显著；跨文字提问的准确率大约低13%。作者进一步做了两种干预：其一，在推理前缀（think prefix）中给出实体在源语言中的原始写法，跨文字问题平均提升2.1个点，而同文字问题仅提升0.5个点，直接佐证了“文字障碍”假设；其二，用约400–600条关于音译歧义的合成推理轨迹对GPT-OSS-120B和Qwen3-30B做LoRA SFT，例如GPT-OSS在ECLeKTic跨文字子集上从18.5提升到20.1。作者坦承这些训练收益较小，并因算力限制未尝试RL。整体而言，这篇论文的价值主要在于诊断：它把模糊的“多语言知识鸿沟”精确定位为文字/音译问题，为后续多语言推理模型的数据构造和训练（例如引入音译对齐数据）提供了清晰的方向。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-15",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-15-03",
+    "paper_id": "aclanthology:2026.emnlp-main.12",
+    "title": "Dual-Modality Multi-Stage Adversarial Safety Training: Robustifying Multimodal Web Agents Against Cross-Modal Attacks",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "web agents",
+      "adversarial self-play",
+      "GRPO",
+      "prompt injection"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.12/",
+    "brief": "这篇EMNLP 2026主会论文来自UC Berkeley（IEOR与BAIR）和Google/Google DeepMind，研究多模态网页智能体（web agent）的安全问题。现代web agent同时读取网页截图和可访问性树（accessibility tree），作者指出这恰恰带来了一种“跨模态”攻击面：攻击者只需向DOM注入一段HTML/CSS（伪造表单、遮罩层、对话框等），就能同时污染视觉和文本两路输入，诱导智能体泄露凭证、银行卡、个人信息等14类敏感字段，或填入错误信息。作者先做了漏洞分析：在Gemma-3-27B上，仅文本注入的攻击成功率为24.1%，仅图像为34.4%，双模态注入达到35.7%，智能体任务成功率则从36.9%跌到约16%。为此他们提出DMAST，把智能体与攻击者建模为一个双人马尔可夫博弈，并分三阶段训练：先从教师模型（Gemma-3-27B-IT）模仿学习，再进行oracle引导的SFT（推理过程只聚焦任务、不提及攻击），最后用GRPO做对抗式自博弈强化学习，学生智能体与攻击者共享同一个Gemma-3-12B-IT主干。实验在MiniWob++（训练/留出评测）以及100个分布外的VisualWebArena任务上进行，对比SPAG、Automatic Red Teaming、Online SFT和纯提示防御等基线。结果显示，在VisualWebArena分布外任务上，DMAST将攻击成功率从41.2%降到21.4%，同时任务完成率从6.2%提升到10.2%；在MiniWob++上攻击成功率从18.9%降到10.8%、任务成功率从14.0%升至25.7%，各项均优于其他训练式防御。值得注意的是，纯提示防御虽然能压低攻击成功率，却会损害任务完成率，而DMAST与提示防御结合后，在VisualWebArena上攻击成功率进一步降到7.2%，说明二者互补。该方法还能迁移到“植入错误信息”这一新攻击目标，并在Qwen3-VL-8B上部分复现。这篇论文把RL自博弈从“提升推理能力”拓展到“提升智能体鲁棒性”，对关注agent安全和多智能体强化学习的读者很有启发。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-15",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-16-01",
+    "paper_id": "arxiv:2604.15140",
+    "title": "DiscoTrace: Representing and Comparing Answering Strategies of Humans and LLMs in Information-Seeking Question Answering",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Best Paper)",
+    "topics": [
+      "reasoning"
+    ],
+    "keywords": [
+      "discourse analysis",
+      "rhetorical structure theory",
+      "information-seeking QA",
+      "human-LLM comparison"
+    ],
+    "link": "https://arxiv.org/abs/2604.15140",
+    "brief": "这篇论文获得EMNLP 2026最佳论文奖（Best Paper），作者为Neha Srikanth、Jordan Boyd-Graber（现任职南洋理工大学NTU CCDS）和Rachel Rudinger，arXiv评论栏标注为EMNLP 2026主会camera-ready版本。论文关注的任务是信息寻求式问答（information-seeking QA）中的“回答策略”：面对同一个开放式问题，人类回答者往往不是直接给出一个事实，而是会先评论问题、澄清前提、给出断言、补充背景，甚至刻意不直接回答，而现有QA评测几乎只看答案是否正确，忽略了“怎样组织一个回答”这一层面。作者提出DiscoTrace表示方法：在修辞结构理论（RST）句法分析的基础上，把每个回答表示为一串与问题相关的话语行为（discourse acts）序列，并把每个话语行为与回答者对问题的某种解读（question interpretation）配对，从而可以结构化地比较不同回答者“理解了什么”以及“如何组织回答”。数据方面，作者把该方法应用到来自九个在线问答社区的人类回答上，并与多个LLM在相同问题上的回答做对比。主要发现有三点：第一，不同人类社区在构造回答时有明显且多样的偏好，社区规范会塑造回答的修辞形态；第二，LLM的回答在修辞策略上远不如人类多样，即使在提示中明确要求模仿某个社区的发帖规范，仍然趋于同一种模板化结构；第三，LLM倾向于同时覆盖更多种问题解读（“面面俱到”），而人类通常会选定一种解读深入回答。这项工作的意义在于把话语分析工具引入到LLM回答行为的诊断中，为理解和改进LLM在开放式问答、对话助手中的“回答推理与组织方式”提供了可量化的视角，也提示现有对齐方法可能在压缩回答风格的多样性。摘要中没有给出单一的排行榜数字，贡献更偏向分析框架与实证发现，这也是它以非增量的视角拿下最佳论文的原因。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-16",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-16-02",
+    "paper_id": "aclanthology:2026.emnlp-main.9",
+    "title": "Benchmarking Bengali Dialectal Bias: A Multi-Stage Framework Integrating RAG-Based Translation and Human-Augmented RLAIF",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "dialectal bias",
+      "Bengali",
+      "low-resource languages",
+      "LLM-as-a-judge"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.9/",
+    "brief": "这篇EMNLP 2026主会论文（作者K. M. Jubair Sami、Dipto Sumit、Ariyan Hossain、Farig Sadeque）研究的是多语言LLM中一个常被忽略的问题：同一语言内部的方言偏差。孟加拉语有大量差异显著的地区方言，但现有多语言评测几乎都只使用标准孟加拉语，模型在方言使用者面前的真实表现并不清楚。作者把“方言偏差”定义为模型在方言输入下相对于标准孟加拉语的理解能力下降，并设计了一个两阶段框架来测量它。第一阶段是基准构建：用基于检索增强（RAG）的翻译流水线，把标准孟加拉语问答题翻译为九种方言版本并给出金标答案，共4,000组问题；翻译质量用LLM-as-a-judge评估，作者验证发现这种评判方式与人工判断的一致性明显高于BLEU等传统翻译指标，这本身就是一个可复用的方法学贡献。第二阶段是模型评测：对19个LLM进行基准测试，采用人工增强的RLAIF式评估，总计68,395次评判。实验结果显示，模型表现随方言与标准语的语言距离增大而显著下降，例如差异最大的吉大港（Chittagong）方言平均仅得5.44/10，而较接近标准语的坦盖尔（Tangail）方言为7.68/10；更值得注意的是，单纯扩大模型规模并不能稳定地缩小这一差距。作者还提出了Critical Bias Sensitivity（CBS）指标，用于刻画模型在关键场景下对方言差异的敏感程度。这项工作的价值在于把多语言公平性的讨论从“语言之间”推进到“语言内部”，并提供了一套可迁移到其他多方言语言（如阿拉伯语、汉语方言）的低成本基准构建与评测范式。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-16",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-16-03",
+    "paper_id": "aclanthology:2026.emnlp-main.15",
+    "title": "Dementia-R1: Reinforced Pretraining and Reasoning from Unstructured Clinical Notes for Real-World Dementia Prognosis",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "RLVR",
+      "cold-start RL",
+      "clinical reasoning",
+      "longitudinal prognosis"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.15/",
+    "brief": "这篇EMNLP 2026主会论文由Choonghan Kim、Jong Chul Ye等七位作者完成（Jong Chul Ye为KAIST知名学者），研究如何用强化学习让LLM从非结构化的临床病历中进行纵向推理，完成真实世界的痴呆预后预测任务。该任务的难点在于：患者在多次就诊中的症状轨迹往往是非单调的，时好时坏，模型需要跨越多次就诊记录进行时间推理；同时最终标签（是否进展为痴呆）只提供稀疏的二元奖励，直接套用GRPO等RLVR方法时信号太弱，训练很难起步。作者提出Dementia-R1框架，核心创新是一个“冷启动强化学习”（Cold-Start RL）阶段：在预测最终诊断之前，先用RL训练模型根据病史预测一系列可验证的临床指标（例如量表评分等中间量），这些中间目标可以被精确校验，从而提供稠密且可靠的奖励，相当于用可验证的中间推理目标对模型做“强化预训练”，再在此基础上学习最终的预后推理。实验在三个数据上进行：一个真实医院的非结构化病历队列、一个来自独立医院的帕金森病痴呆队列（用于检验跨机构泛化），以及公开的ADNI基准。结果显示，Dementia-R1在真实队列上取得84.02%的AUROC，在帕金森痴呆队列上为78.37%，在ADNI上7B模型达到83.17%，为所有LLM基线中最高，并且优于参数量大至10倍的模型。代码已开源。这篇论文的启发在于：当最终奖励稀疏时，构造可验证的中间任务作为RL的“台阶”，是把RLVR推广到数学、代码之外的专业领域推理的一种通用思路。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-16",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-17-01",
+    "paper_id": "arxiv:2604.23747",
+    "title": "SFT-then-RL Outperforms Mixed-Policy Methods for LLM Reasoning",
+    "year": 2026,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "SFT-then-RL",
+      "mixed-policy RL",
+      "reproducibility",
+      "DeepSpeed bug"
+    ],
+    "link": "https://arxiv.org/abs/2604.23747",
+    "brief": "这篇NeurIPS 2026论文来自ETH Zurich的ETH AI Center（Alexis Limozin、Eduard Ďurech、Torsten Hoefler、Imanol Schlag、Valentina Pyatkin，后者同时隶属Allen Institute for AI），是一篇很有\"打假\"意味的工作。任务背景是数学推理LLM的后训练：近一年大量论文提出把SFT和RL混在一起的\"mixed-policy\"方法（如在RL rollout中掺入专家示范、SRFT等），并声称显著优于经典的\"先SFT再RL\"两阶段流程。作者发现，这些论文所对比的SFT基线其实被两个工程bug严重削弱：一是DeepSpeed在开启CPU-offloaded optimizer时，只有第一个micro-batch的梯度真正传给了优化器（对应DeepSpeed PR #6550）；二是OpenRLHF中的loss聚合方式错误地对每个mini-batch的均值再取平均。仅这两个bug就能让Qwen上的SFT成绩被压低多达5.7分，例如OpenRLHF的SFT平均分从48.3修正后升到54.0。实验在OpenR1-Math-46k-8192上训练，以Qwen2.5-Math-7B为主、Llama-3.1-8B为辅，评测AIME24、AIME25、AMC、MATH-500、Minerva、OlympiadBench等分布内数学基准，以及ARC-c、GPQA-Diamond、MMLU-Pro等分布外基准。修正后，Qwen2.5-Math-7B上单纯SFT的分布内平均即达52.2，SFT→RL达到57.0（分布外59.9），比最好的mixed-policy方法高出3.8分；在Llama-3.1-8B上差距更是扩大到22.2分。论文的创新点不在于新算法，而在于严谨的复现审计：它提醒社区，许多\"新方法胜过基线\"的结论可能来自基线实现错误，而简单、正确实现的两阶段流程依然是很强的默认选择。代码已开源（github.com/alek6kun/sft_then_rl），该文也被Paper Digest列入NeurIPS 2026高亮论文，对做RLVR与推理后训练的研究者有直接的方法论参考价值。",
+    "model": "claude-opus-5-5 (Claude Opus 5.5)",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-17",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-17-02",
+    "paper_id": "arxiv:2605.13171",
+    "title": "Formal Conjectures: An Open and Evolving Benchmark for Verified Discovery in Mathematics",
+    "year": 2026,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "Lean 4",
+      "open conjectures",
+      "formal theorem proving",
+      "benchmark"
+    ],
+    "link": "https://arxiv.org/abs/2605.13171",
+    "brief": "这篇NeurIPS 2026论文由Google DeepMind主导（Moritz Firsching、Eric Wieser、Thomas Hubert、Pushmeet Kohli等，合作者来自Imperial College London、斯德哥尔摩大学和Google），发布了一个面向\"可验证数学发现\"的开放基准Formal Conjectures。任务是让AI在Lean 4中自动发现证明或自动形式化研究级数学问题。数据集方面，仓库目前共包含2,615条Lean 4形式化陈述，其中1,029条是尚未解决的研究级开放猜想，836条是已解决的研究问题，其余为教科书题、测试与API陈述；题目来源包括Erdős问题、Wikipedia收录的猜想以及Kourovka Notebook等。为方便可复现评测，作者还冻结了FC100OpenSet1和FC100SolvedSet1两个各含100题的子集，并以带版本号的快照（bench-vN-lean4.X.Y）发布。方法上的创新点主要有三：第一，开放猜想天然不存在训练数据泄露，提供了\"零污染\"的测试场；第二，引入answer(sorry)占位机制，把\"找出答案的取值\"和\"证明该答案正确\"两件事分开评估；第三，提出三级误形式化（misformalization）分类体系，并利用AI证明尝试反过来审计陈述是否忠实于原题，目前已修复291处误形式化，其中以表述失真（48%）和语义错误（35%）为主。与FrontierMath这类只核对最终答案的基准、以及miniF2F这类已接近饱和的基准相比，它更强调形式化可验证和持续演化。实验结果上，开放问题基线按定义为0%；在FC100SolvedSet1上，AlphaProof在1k次模拟下达45.0%、16k次模拟下50.0%，DeepMind开发中的prover agent达到66.0%。该基准以Apache 2.0开源，社区持续贡献，被视为衡量AI\"做出真正数学新发现\"能力的重要基础设施。",
+    "model": "claude-opus-5-5 (Claude Opus 5.5)",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-17",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-17-03",
+    "paper_id": "arxiv:2606.26466",
+    "title": "Soft Token Alignment for Cross-Lingual Reasoning",
+    "year": 2026,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "multilingual",
+      "reasoning"
+    ],
+    "keywords": [
+      "cross-lingual reasoning",
+      "soft tokens",
+      "multilingual CoT",
+      "representation alignment"
+    ],
+    "link": "https://arxiv.org/abs/2606.26466",
+    "brief": "这篇NeurIPS 2026论文来自Georgia Institute of Technology（Jiayi He、Jungsoo Park、Wei Xu、Alan Ritter），关注多语言链式思维推理中的一个老问题：同一个推理模型用英语提问时表现很好，换成其他语言（尤其是低资源语言）时准确率明显下降，且不同语言下的推理过程不一致。作者提出SOLAR（Soft Token Alignment），一种加在SFT上的辅助损失。其核心思路是利用\"软token\"——即按模型输出概率对词表嵌入加权得到的连续表示——对每条回答做均值池化得到一个语义摘要向量，然后用余弦距离把非英语回答的摘要向量拉向对应英语回答（作为pivot）的向量，并对英语一侧施加stop-gradient，避免英语能力被反向拖累。与Soft Thinking等只在推理时使用软token的方法不同，SOLAR只在训练时用软token计算对齐损失，前向推理仍然完全基于离散token，因此不增加任何推理开销。训练数据是s1k的多语言翻译版M-s1k，评测覆盖MGSM、AIME 2024、AIME 2025和GPQA Diamond，涉及7种语言，基座模型包括Qwen3-4B、Qwen3-8B、Gemma3-4B和Gemma3-12B；对比基线包括英语pivot SFT、MidAlign、MAPO、AlignX等。结果显示，SOLAR相比基座模型最高提升17.7分、相比标准SFT最高提升3.8分，而且提升在低资源语言上最为显著；例如在MGSM上，Qwen3-8B从基座83.42、SFT 86.90进一步提升到88.27。这项工作的意义在于给出了一种轻量、无推理成本的跨语言推理对齐方案，把\"英语推理能力向其他语言迁移\"转化为一个简单的表示对齐目标，对多语言推理模型的后训练很有参考价值。",
+    "model": "claude-opus-5-5 (Claude Opus 5.5)",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-17",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-18-01",
+    "paper_id": "arxiv:2512.13607",
+    "title": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models",
+    "year": 2025,
+    "venue": "NeurIPS 2026 (Oral)",
+    "topics": [
+      "reinforcement learning",
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "cascaded RL",
+      "domain-wise RL",
+      "thinking/instruct unified model",
+      "RLHF"
+    ],
+    "link": "https://arxiv.org/abs/2512.13607",
+    "brief": "这篇论文来自NVIDIA（Boxin Wang、Wei Ping、Bryan Catanzaro等），在alphaXiv的NeurIPS 2026 Oral列表中出现，是本届会议里关于“通用推理模型后训练”最受关注的工作之一。任务是训练一个既能在instruct模式、又能在thinking模式下工作的通用推理LLM，覆盖知识问答、指令遵循、数学、代码、软件工程和工具调用等多个领域。以往DeepSeek-R1、Qwen3等做法通常把各个推理领域的数据混在一起做单阶段RL，不同领域的奖励尺度、回复长度和训练动态差异很大，容易互相干扰、调参困难。Nemotron-Cascade的核心创新是“级联式（Cascade）RL”：在SFT之后，按RLHF → 指令遵循RL（IF-RL）→ 数学RL → 代码RL → SWE RL的顺序依次做分领域强化学习，每一阶段只针对一个领域设计奖励和超参数；其中RLHF作为前置步骤，被发现不仅提升对齐偏好，也能明显改善后续推理表现，而后续领域RL基本不会让前面阶段学到的能力退化。数据方面，SFT使用AceReason-Nemotron-1.1、OpenCodeReasoning、OpenCoder-Stage2、Llama-Nemotron工具调用数据，以及SWE-Bench-Train、SWE-Fixer、SWE-reBench、SWE-Smith等软件工程数据，教师模型为DeepSeek-R1-0528，奖励模型使用约8.2万条偏好对训练。模型包括基于Qwen3-8B-Base的统一模型Nemotron-Cascade-8B和基于Qwen3-14B-Base的Nemotron-Cascade-14B-Thinking。评测覆盖MMLU、MMLU-Pro、GPQA-Diamond、IFEval、IFBench、ArenaHard、AIME 2024/2025、LiveCodeBench v5/v6、SWE-bench Verified和BFCL V3。结果上，8B模型在AIME 2024/2025达到89.5/80.1，14B-Thinking达到89.7/83.3；LiveCodeBench v5/v6上14B分别为77.5/74.6，超过教师DeepSeek-R1-0528（74.8/73.3）；SWE-bench Verified（Agentless）14B为43.1，GPQA-Diamond为69.6。作者还报告14B模型在IOI 2025上达到银牌水平。这篇工作的价值在于给出了一个可复现、工程上更稳定的多领域RL配方，说明“按领域串行RL”可以在中等规模模型上逼近甚至超过大得多的教师模型，对开源推理模型的后训练实践很有参考意义。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-18",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-18-02",
+    "paper_id": "arxiv:2604.03128",
+    "title": "Self-Distilled RLVR",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Spotlight)",
+    "topics": [
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "RLVR",
+      "self-distillation",
+      "token-level credit assignment",
+      "multimodal math reasoning"
+    ],
+    "link": "https://arxiv.org/abs/2604.03128",
+    "brief": "这篇论文由中国科学院信息工程研究所、中国科学院大学网络空间安全学院与京东（JD.COM，Nan Duan团队）合作完成，出现在alphaXiv的NeurIPS 2026 Spotlight列表中。任务是带可验证奖励的强化学习（RLVR）中的细粒度信用分配问题，重点场景是多模态数学/科学推理。GRPO等方法把同一个序列级奖励均匀分配到所有token上，无法区分哪些token真正关键；近期兴起的on-policy self-distillation（OPSD、SDPO等）则让模型在看到参考答案等“特权信息”的条件下充当教师、给学生逐token打分，但作者指出这种做法会把特权信息泄漏进学生的行为中，训练久了反而退化。论文提出RLSD（RL with Self-Distillation）：环境奖励只决定每个token更新的方向（符号），而同一模型在“教师视角”和“学生视角”下的对数概率差Δt = sg(log P_T − log P_S)只决定该token更新的幅度，并把权重裁剪在1±0.2范围内。这样既保留了RLVR“只看最终答案对错”的稳健性，又借助自蒸馏信号实现token级信用分配；它可以作为GRPO统一优势的即插即用替代，只多一次前向计算，且只需要最终答案而不需要完整参考解。实验以Qwen3-VL-8B-Instruct为基座，在MMFineReason-123K上训练，并筛选出Qwen3-VL-4B-Thinking四次采样全部答错的难题。评测基准包括MMMU、MathVista、MathVision、ZeroBench和WeMath。结果显示，基座平均51.49，GRPO为53.86，OPSD、SDPO以及GRPO+OPSD分别只有52.49、52.74、52.91，而RLSD达到56.18的平均分，比GRPO高约2.3分；分项上MMMU 67.22、MathVista 78.10、MathVision 52.73、WeMath 58.00，仅ZeroBench略低于SDPO（24.85 vs 25.15）。这篇工作的有意思之处在于清晰地拆分了“方向”和“幅度”两种信号的来源，解释了为什么纯自蒸馏会失效，同时给出了一个几乎零额外成本的改进方案，对做RLVR的人来说很实用。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-18",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-18-03",
+    "paper_id": "arxiv:2605.24517",
+    "title": "ECHO: Terminal Agents Learn World Models for Free",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Spotlight)",
+    "topics": [
+      "reasoning",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "terminal agents",
+      "world model",
+      "GRPO",
+      "auxiliary loss"
+    ],
+    "link": "https://arxiv.org/abs/2605.24517",
+    "brief": "这篇论文来自Microsoft Research（Vaishnavi Shrivastava、Piero Kauffmann、Ahmed Awadallah、Dimitris Papailiopoulos），出现在alphaXiv的NeurIPS 2026 Spotlight列表中，关注的是agent推理中的一个很自然但常被忽视的问题：在命令行/终端环境中用RL训练LLM agent时，每条rollout里除了模型自己生成的动作token，还有大量环境返回的终端输出（命令结果、报错信息、文件内容等），而标准GRPO只在动作token上计算损失，这些环境token被直接mask掉，白白浪费。ECHO的核心想法非常简洁：在GRPO动作损失之外，再对rollout中的终端输出token加一个普通的交叉熵（next-token预测）损失，让策略模型顺便学习“执行某个命令后环境会返回什么”，即隐式地学习一个环境世界模型。这个辅助损失复用同一次前向和反向传播，不需要额外rollout、不需要教师模型，也不需要专家示范，因此称为“for free”。实验使用Qwen3-8B和Qwen3-14B，主评测是TerminalBench-2.0（89个任务，Terminus 2 harness，每个任务5次尝试），并在由Qwen3-32B生成的2168条离策略轨迹（val100、ITD、TBLite）上测量环境token的held-out交叉熵，验证模型确实学到了更好的环境预测能力。结果上，TerminalBench-2.0的pass@1在Qwen3-8B上从GRPO的2.70%提升到5.17%，在Qwen3-14B上从5.17%提升到10.79%，大约翻倍；作者也坦诚标准误约1.5个点，没有宣称统计显著。另一个值得关注的结论是：从未经SFT的Qwen3-8B出发，ECHO在held-out终端任务上可以追平“先用专家示范SFT再GRPO”的效果，而完全不需要示范数据。虽然绝对分数仍然很低，反映出TerminalBench-2.0本身的难度，但这篇工作把“世界模型学习”与“agent RL”以几乎零成本结合起来，思路简单、易于复现，在社区中引发了不少关于agent训练中如何利用环境反馈信号的讨论。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-18",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-19-01",
+    "paper_id": "arxiv:2602.21887",
+    "title": "ExpLang: Improved Exploration and Exploitation in LLM Reasoning with On-Policy Thinking Language Selection",
+    "year": 2026,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "multilingual",
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "thinking language selection",
+      "RLVR",
+      "GRPO",
+      "exploration-exploitation"
+    ],
+    "link": "https://arxiv.org/abs/2602.21887",
+    "brief": "这篇NeurIPS 2026论文来自南京大学（黄书剑团队）、香港城市大学与上海人工智能实验室，研究的问题很有意思：大推理模型在做数学推理时，“用哪种语言思考”能不能成为RL策略的一部分，从而同时提升探索与利用？以往工作要么用语言前缀强制模型用某种语言思考（训练不稳定、准确率下降），要么在多语言数据上做后训练（代价是英语推理能力受损）。ExpLang把“选择思考语言”建模为一个on-policy动作：模型先输出 <lang_select>[lang]</lang_select> 标签，自主决定用哪种语言展开思维链，然后再推理作答。训练分两步：先用Qwen3-32B作为教师生成7,301条多语言推理轨迹，对Qwen3-4B做LoRA SFT冷启动，教会模型遵循语言选择标签；随后在OpenR1-Math-220k的51,200条样本上做GRPO，奖励在答案正确性之外加入语言遵循、语言多样性和“按语言统计的Pass@k”项。RL过程被划分为前1/4步的探索阶段（鼓励尝试多种思考语言，扩大解空间）和之后的利用阶段（收敛到对当前题目最有效的语言）。评测使用MATH-500、AIME 2025和OlymMATH en-easy，生成长度限制在4096 token。结果上，自动选择语言时ExpLang在三个基准上分别达到91.5、31.9、24.2，均优于朴素RLVR（91.4/30.8/23.4）和强制语言控制的基线（91.0/26.4/23.2），AIME上提升最明显；更突出的是在强制用非英语思考的设定下，MATH-500准确率达85.6，远高于朴素RLVR的57.8和控制基线的67.6，且语言遵循率高达99.3%–99.9%。论文说明多语言思考不只是“公平性”议题，还能作为RL中天然的探索维度，为多语言推理与RLVR的结合提供了新视角，代码已开源（RiverGao/ExpLang）。",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-19",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-19-02",
+    "paper_id": "arxiv:2601.15158",
+    "title": "Outcome-Based RL Provably Leads Transformers to Reason, but Only With the Right Data",
+    "year": 2026,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "RL theory",
+      "chain-of-thought emergence",
+      "policy gradient",
+      "data distribution"
+    ],
+    "link": "https://arxiv.org/abs/2601.15158",
+    "brief": "这篇来自以色列特拉维夫大学Nadav Cohen组（Yuval Ran-Milo、Yotam Alexander、Shahar Mendel、Nadav Cohen）的NeurIPS 2026论文，试图从理论上回答当下RLVR热潮背后的一个核心问题：只用“最终答案是否正确”这种结果奖励做强化学习，为什么能让Transformer自发学会一步一步推理？作者构造了一个可分析的合成任务——链识别（chain identification）：输入两条互不相交的有向链和一个起点，模型需要输出起点所在链的终点，本质上是多步图遍历。模型是单层线性Transformer，用只看最终答案的策略梯度训练。理论结果分几层：首先在TC0≠NC1的复杂度假设下证明固定深度模型单步直接输出答案必然失败，必须借助思维链式的逐步生成；其次指出“高效地沿链逐步遍历”和“低效的长随机游走”都能拿到高奖励，因此RL并不天然偏好好的推理算法；最关键的结论是：训练分布必须在“简单样本”（只需少数推理步的实例）上保有不随规模消失的概率质量，此时策略梯度可在多项式时间内学到高效的逐步遍历算法；一旦简单样本质量趋于零，学习会变得指数级缓慢，实际上不可行。实验部分验证了理论：在合成任务上链长n=4、8、12时准确率分别约100%、100%、99.3%，且模型确实学会了沿链遍历；作者还用打乱顺序的仿射方程数学题对Qwen2.5-3B做GRPO，发现训练数据中包含足够多简单题的“均匀难度”分布（15-Uniform）在困难测试集上达到95.7%，而只含少量难度层级的5-Uniform仅1.2%。这项工作为“课程学习/难度混合对RLVR至关重要”这一经验现象提供了严格的理论支撑，对设计推理RL数据配比很有启发。",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-19",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-19-03",
+    "paper_id": "arxiv:2605.06660",
+    "title": "Verifier-Backed Hard Problem Generation for Mathematical Reasoning",
+    "year": 2026,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "math",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "problem generation",
+      "self-play",
+      "verifier",
+      "setter-solver"
+    ],
+    "link": "https://arxiv.org/abs/2605.06660",
+    "brief": "这篇NeurIPS 2026论文由香港城市大学（Ning Miao为通讯作者）、北京大学与牛津大学（Yee Whye Teh）合作完成，关注的是数学推理RL训练中越来越突出的“题目枯竭”问题：高质量难题有限，而让模型自己出题的自博弈方法（如R-Zero）常常生成无效或无解的题目，出题者通过“出错题”就能轻易让解题者失败，从而奖励作弊。作者提出VHG框架，在出题者（setter）与解题者（solver）的自博弈循环中引入第三方验证器：只有被验证器判定为有效、且解题者答不出来的题目，出题者才获得奖励，从机制上堵住了“靠无效题刷奖励”的漏洞。验证器分两种：硬验证器以不定积分为场景，用SymPy对求出的原函数求导来严格校验；软验证器面向一般数学题，用LLM评判加上硬编码过滤规则。setter与solver均基于Qwen3-4B-Base。评测方面，作者自建了人工编写的Integral Stress Test，并使用AntiderivBench的Qualifier与Competition子集，以及MATH、GSM8K、AMC、Minerva、OlympiadBench、AIME 2024–2026等通用数学基准，还在HumanEval+、LiveCodeBench、GPQA-Diamond、MMLU-Pro等域外任务上检验泛化。结果显示，VHG-Hard迭代3轮后，Competition集Pass@1从28.8%提升到51.0%（vanilla GRPO为38.8%，R-Zero最好仅31.9%），Qualifier从52.5%到74.6%，Stress Test从43.3%到67.8%，均大幅领先基线；通用数学上整体pass@1从56.8%提升到69.0%，略优于GRPO（67.6%）和R-Zero（66.2%）。这项工作说明“可验证性”是自生成训练数据能否持续提升难度的关键，为数学推理的数据自进化提供了一个简洁而有效的方案。",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-19",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-19-04",
+    "paper_id": "aclanthology:2021.emnlp-main.845",
+    "title": "Semi-Supervised Exaggeration Detection of Health Science Press Releases",
+    "year": 2021,
+    "venue": "EMNLP 2021 (Main Conference)",
+    "topics": [
+      "summarization"
+    ],
+    "keywords": [
+      "exaggeration detection",
+      "science communication",
+      "few-shot learning",
+      "PET"
+    ],
+    "link": "https://aclanthology.org/2021.emnlp-main.845/",
+    "brief": "这篇EMNLP 2021主会论文来自哥本哈根大学计算机系的Dustin Wright与Isabelle Augenstein，研究科学传播中一个现实而重要的问题：健康科学新闻稿（press release）在“转述”论文结论时是否夸大了研究发现。作者把任务形式化为：给定一篇新闻稿及其对应论文摘要，判断新闻稿对主要结论是低估（0）、准确反映（1）还是夸大（2），并在结论句级别上进行评估。可以把它看作科学摘要/转述的“忠实性”判别问题——新闻稿本质上是面向大众的论文二次摘要，夸大因果关系（如把相关性说成因果）是最常见的失真形式。数据方面，作者基于Sumner et al.(2014)与Bratton et al.(2019)的心理学与健康传播研究，整理出663对带有声明强度与夸大标签的新闻稿-摘要金标准数据，其中100对用于少样本训练、553对用于测试；另爬取了7,741对ScienceDaily无标注新闻稿-摘要对用于半监督学习；声明强度辅助任务则使用Yu et al.(2019, 2020)的2,076条标注结论句。方法上，作者提出MT-PET，是对Pattern Exploiting Training（PET，Schick & Schütze）的多任务扩展：把夸大检测和声明强度预测（相关性/条件因果/直接因果等）都写成完形填空式的pattern-verbalizer对，并让辅助任务的模式与主任务联合训练，从而把声明强度这一互补知识迁移到数据极少的夸大检测上，再结合无标注数据做软标签蒸馏。实验结果（5个随机种子平均macro-F1）显示：仅用100条标注样本时，夸大检测上监督学习为29.05，PET为39.12，MT-PET达到47.35，提升显著；在声明强度任务上，MT-PET仅用200条样本即达57.44，接近监督学习用4,500条样本的58.66。该工作较早地将LLM时代之前的少样本提示学习用于科学传播失真检测，构建的数据集和“摘要-转述忠实性”视角对今天的科学摘要幻觉/夸大评测仍有参考价值。",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-19",
+    "read": true,
+    "read_at": "2026-11-19T08:54:04+00:00",
+    "deep_read": true,
+    "deep_read_at": "2026-11-19T08:54:04+00:00",
+    "interest": null
+  },
+  {
+    "id": "2026-11-20-01",
+    "paper_id": "arxiv:2602.11908",
+    "title": "When Should LLMs Be Less Specific? Selective Abstraction for Reliable Long-Form Text Generation",
+    "year": 2026,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "reasoning"
+    ],
+    "keywords": [
+      "factuality",
+      "uncertainty estimation",
+      "selective prediction",
+      "long-form generation"
+    ],
+    "link": "https://arxiv.org/abs/2602.11908",
+    "brief": "这篇NeurIPS 2026论文来自Technion与NVIDIA（Shani Goren、Ido Galil、Ran El-Yaniv），关注长文本事实性生成中的一个老问题：模型不确定时该怎么办？以往的选择性预测（selective prediction）思路要么整体拒答，要么把不确定的陈述直接删掉（selective redaction），代价是大量有用信息一起丢失。作者提出“选择性抽象”（Selective Abstraction）的新范式：不确定时不必闭嘴，而是“说得笼统一点”——例如不确定某人出生于“1987年3月”，就退而说“1980年代后期”。具体方法Atom-wise Selective Abstraction先把回答拆成原子陈述，让模型对每个原子给出口头化置信度，再对低置信度原子逐级生成更抽象的替代表述，保留置信度超过阈值θ的最具体版本。为了同时衡量“风险”和“覆盖”，论文用基于Wikipedia的事实核查agent判断正确性（人工验证精度0.922、召回0.905），并用Wikidata实体集合上的熵来量化保留下来的信息量，从而在risk-coverage曲线上计算AURC。实验在FactScore（183个传记提示）和LongFact-Objects（76个提示）上进行，覆盖GPT-5.2、gpt-oss-120b/20b、Qwen3-30B-Thinking和Qwen3-4B-Thinking五个模型，并与选择性删除、自我修订、Chain-of-Verification等七个基线比较。结果显示，相比直接删除，选择性抽象在FactScore和LongFact上平均AURC分别提升20.68%和13.24%，在GPT-5.2+FactScore上最高提升35.61%；相比原子级自我修订也平均提升7%–8%。这项工作把“精度与具体性的权衡”形式化为可评估的问题，对构建可信的长文本生成和推理系统很有启发：模型的诚实不一定意味着拒答，也可以是有分寸地降低具体度。",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-20",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-20-02",
+    "paper_id": "arxiv:2607.16072",
+    "title": "Frontier Language Models Struggle to Copy: Text Can Be Better Viewed in 2D",
+    "year": 2026,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "reasoning"
+    ],
+    "keywords": [
+      "positional encoding",
+      "2D-RoPE",
+      "length generalization",
+      "copying"
+    ],
+    "link": "https://arxiv.org/abs/2607.16072",
+    "brief": "这篇来自清华大学（Haodong Wen、Yiran Zhang、Yingfa Chen、Kaifeng Lyu）的论文被NeurIPS 2026录用，题目本身就很抓人：最强的前沿模型居然不会“抄写”。作者发现，即使输入完全放得进上下文窗口，GPT-5.5、Gemini 3.1 Pro、DeepSeek V4 Pro等模型在逐字精确复制较长字符串时准确率常常远低于50%，这暴露了Transformer在“按位置精确检索”这种看似最简单的算法任务上的根本缺陷，也与多步推理中保持中间状态精确的能力密切相关。论文的核心洞见是：文本其实可以被看作二维的——以换行符为行分隔，每个token都拥有(行, 列)坐标。基于此，作者提出2D-RoPE，在行和列两个轴上分别施加旋转位置编码，使“复制下一行”变成在固定列位置上的检索，大大降低了学习难度；对没有换行的文本，还提出了能自动学习二维坐标的Auto-2D-RoPE，并与BiPE、HiRoPE、Segatron-XL等层次化位置编码进行对比。实验设计了Binary Copy（均匀、不平衡、递归翻转三种分布）和Python List Conversion等九组合成任务：在合成数据上，2D-RoPE在1层模型上实现最高约1000倍、12层模型上约100倍的长度外推。在DCLM语料上从头预训练350M–1.4B模型时，1.4B模型在8K长度的不平衡复制任务上达到61.8%，而标准RoPE为0%；递归翻转任务上多个设置也从接近0提升到36%–100%。同时，ARC、HellaSwag、MMLU等常识基准成绩与RoPE基本持平，说明这种改造几乎没有代价。论文在社交媒体上引发了“LLM为何连复制都做不好”的讨论，为位置编码设计和长度泛化研究提供了一个简单而有力的新视角。",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-20",
+    "read": true,
+    "read_at": "2026-11-23T13:41:01+00:00",
+    "deep_read": true,
+    "deep_read_at": "2026-11-23T13:41:01+00:00",
+    "interest": null
+  },
+  {
+    "id": "2026-11-20-03",
+    "paper_id": "arxiv:2609.37861",
+    "title": "One Threshold Does Not Fit All Languages: Language-Conditional Deferral for Reliable and Efficient Low-Resource Text Classification",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Affinity Event: GlobalSouthAI)",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "low-resource languages",
+      "conformal prediction",
+      "African languages",
+      "human deferral"
+    ],
+    "link": "https://arxiv.org/abs/2609.37861",
+    "brief": "这篇论文来自University of Missouri等（Bhanu Prakash Vangala、Vangala Navya），作为NeurIPS 2026 GlobalSouthAI affinity event的poster展示，切入点是多语言系统中常被忽视的“可靠性公平”问题。任务是低资源语言文本分类，并带有一个明确的“可靠性契约”：自动给出的标签错误率不超过10%，其余样本转交人工处理（deferral）。数据使用MasakhaNEWS（16种非洲语言、7类新闻主题）和AfriSenti（12种语言、3类推特情感），其中Oromo和Tigrinya只有dev/test数据，被当作未见语言。方法上，作者刻意采用极其廉价的模型——字符n-gram TF-IDF加逻辑回归——并配合split conformal prediction，比较“所有语言共用一个阈值”和“每种语言单独校准阈值”（Mondrian conformal）两种做法。与需要改动模型的learning-to-defer方法不同，该方案无需重新训练，每种语言只需约100–200条标注即可校准。核心发现是：共享阈值在总体上看似达标（覆盖率0.902/0.901），却掩盖了严重的语言间不公平——Somali只有0.775，Tigrinya只有0.837，即这些语言的用户实际承担了远超契约的错误率。改为按语言设阈值后，所有语言覆盖率都落在0.891–0.910之间，真正兑现了契约；代价是部分语言的转人工比例显著上升（如Somali新闻从9.5%升至42.9%，Amharic和Xitsonga推文高达约85%），这也如实揭示了哪些语言最缺乏模型能力、最需要投入资源。整个流程在单核CPU上只需几分钟训练。论文提醒我们，多语言评测只看聚合指标会系统性地掩盖低资源语言的风险，“按语言条件化”的可靠性保证是部署多语言系统时简单却必要的一步。",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-20",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-21-01",
+    "paper_id": "arxiv:2605.21768",
+    "title": "Memory-R2: Fair Credit Assignment for Long-Horizon Memory-Augmented LLM Agents",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Poster)",
+    "topics": [
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "memory-augmented agents",
+      "credit assignment",
+      "GRPO",
+      "long-horizon"
+    ],
+    "link": "https://arxiv.org/abs/2605.21768",
+    "brief": "这篇论文来自LMU Munich、Munich Center for Machine Learning、TU Munich与华为慕尼黑Heisenberg研究中心（Sikuan Yan与Ahmed Bahloul共同一作，Volker Tresp、Yunpu Ma等参与），已被NeurIPS 2026主会录用为Poster，是Memory-R1的续作。任务是让LLM agent在跨越数十个会话的长程对话里自主构建和维护外部记忆：从每轮对话中抽取事实，再决定对记忆库执行ADD/UPDATE/DELETE/NOOP等操作，最终由下游问答的正确性给出奖励。核心难点在于信用分配不公平：一个早期会话里的错误记忆操作，可能要到很多轮之后才在问答中暴露，标准GRPO只用整条轨迹的最终回报，会把功劳或责任平均摊给轨迹上所有决策，长程场景下信号极其稀疏且噪声很大。作者提出LoGo-GRPO（Local-Global GRPO）：在常规的全局轨迹rollout之外，从共享的中间记忆状态出发做局部的“重新rollout”（rerollout），让同一记忆状态下的不同操作在相同起点上直接比较，从而得到更细粒度、更公平的局部优势估计；同时事实抽取器与记忆管理器共享一个Qwen2.5-7B-Instruct骨干，并采用8→16→32个会话的课程式训练逐步拉长视野。数据方面，以LoCoMo作为训练与同分布测试集（按2:1:7切分，仅用两段对话训练，数据效率很高），并在LongMemEval、MSC-Self-Instruct、MemBench上做分布外评测。结果上，Memory-R2在LoCoMo上整体F1达到50.60、BLEU-1为44.01、LLM-as-a-Judge得分80.99，相比Memory-R1的43.14/36.44/61.51有大幅提升，Judge分数提高近20个点。消融显示：把LoGo-GRPO换回普通GRPO，F1降到46.62；去掉课程训练则F1暴跌到24.12，说明在长程记忆任务里“由短到长”的课程几乎是训练能否成功的前提。这篇工作的看点在于把agentic RL中常被忽视的“长程信用分配”问题落到记忆管理这一具体场景，并给出简单可复用的局部重采样方案，对做长期对话agent、个人助理记忆以及agent RL的读者都很有参考价值。",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-21",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-21-02",
+    "paper_id": "arxiv:2504.18589",
+    "title": "Benchmarking Multimodal Mathematical Reasoning with Explicit Visual Dependency",
+    "year": 2025,
+    "venue": "NeurIPS 2026 (Poster)",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "multimodal math",
+      "benchmark",
+      "multi-image reasoning",
+      "LVLM evaluation"
+    ],
+    "link": "https://arxiv.org/abs/2504.18589",
+    "brief": "这篇论文来自阿里巴巴达摩院（DAMO Academy）与湖畔实验室（Zhikai Wang、Jiashuo Sun、Wenqi Zhang、Zhiqiang Hu、Xin Li、Deli Zhao等），最早于2025年4月挂上arXiv，经过四个版本迭代后被NeurIPS 2026录用为Poster。论文关注的任务是评测大型视觉语言模型（LVLM）的多模态数学推理能力，但切入点与MathVista、MathVerse等已有基准不同：作者认为现有基准大多偏“知识密集型”，考的是高等数学知识或单张图表的读数，而图像本身往往并非解题的必要条件——很多题只看文字也能做出来，因此无法真正衡量模型“依赖视觉信息进行推理”的能力。为此他们构建了VCBench：一个面向小学难度、但必须显式依赖视觉信息的数学基准，共1,720道题、6,697张图片（平均每题约3.9张图），覆盖六个认知领域（如时间与日历、空间方位、几何形状、物体计数与模式识别、物理常识等），每道题都要求模型在多张图片之间建立对应关系，并结合常识进行多步推理才能得到答案。换言之，它刻意把数学知识门槛降到最低，把考察重点放在“看懂多张图并跨图推理”上。实验评测了26个当时最先进的LVLM（包括闭源与开源模型），结果显示即便是最强的模型，准确率也无法超过50%，而这些题对人类小学生来说相当简单；作者进一步分析发现，模型的主要失败模式集中在跨图像的信息整合、空间关系理解与持续的视觉注意上，而非数学计算本身。这篇论文的价值在于揭示了一个反直觉的现象：LVLM在高难度数学竞赛题上不断刷新纪录，但在需要真正“用眼睛做题”的初等问题上却明显吃力，说明当前多模态数学推理的进步很大程度上来自语言侧而非视觉侧。对研究多模态推理、视觉-语言对齐以及数学基准设计的读者，这是一个值得关注的诊断型基准。",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-21",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-21-03",
+    "paper_id": "arxiv:2510.14466",
+    "title": "Toward Robust Multilingual Adaptation of LLMs for Low-Resource Languages",
+    "year": 2025,
+    "venue": "ICML 2026 (Poster)",
+    "topics": [
+      "multilingual",
+      "reasoning"
+    ],
+    "keywords": [
+      "low-resource languages",
+      "cross-lingual alignment",
+      "multilingual retrieval",
+      "actor-critic"
+    ],
+    "link": "https://arxiv.org/abs/2510.14466",
+    "brief": "这篇论文（arXiv初版名为LiRA: Linguistic Robust Anchoring for Cross-lingual Large Language Models，作者Haolin Li、Haipeng Zhang、Mang Li、Yaohua Wang、Lijie Wen、Yu Zhang、Biqing Huang）已作为Poster发表于ICML 2026。任务是在不重新预训练的前提下，提升LLM在低资源语言上的检索、句子排序、问答与数学推理能力。作者观察到，低资源语言的输入直接送进以英语为主的LLM时表征质量差，而简单“先翻译成英语再处理”又会引入翻译偏差与语义丢失。为此提出即插即用的LiRA框架，只需在现有骨干上做轻量微调，包含两个模块：其一是Arca，一个actor-critic式的锚定对齐模块——先让LLM生成多个英语翻译候选，由翻译critic从语义、情感与语用三方面打分，由嵌入critic施加多语路径与英语路径之间的特征锚定余弦损失，再由一个用REINFORCE训练的小型MLP actor融合两路信号，把低资源语言输入“锚定”到共享的英语语义空间；其二是LaSR，一个语言感知的表征融合头，用Transformer融合多语与英语提示得到的嵌入，并借助两个FIFO队列分别计算排序用的相关性损失和检索用的软nDCG@k损失（使用同语言负样本），以增强跨语言一致性。论文还给出了在有界锚定误差和翻译偏差假设下的理论分析，并构建了新的电商检索数据集LazRetrieval，覆盖越南语、泰语、印尼语、马来语、他加禄语五种东南亚语言以及乌尔都语、孟加拉语两种南亚语言。实验以Qwen3-Embedding-8B做检索/排序、Qwen3-8B做推理：在LazRetrieval上平均nDCG@10从68.05提升到77.71（LiRA-Max），远超最强基线E5-Mistral-7B的64.51；在MLQA、Belebele、STS22等公开基准上平均从79.57升至81.35；在多语言数学推理MGSM上从69.4升至71.1，在X-CSQA上从62.9升至65.5，均优于MindMerger等多语推理方法。消融显示去掉嵌入critic或FIFO队列会使nDCG@10分别跌到65.77与64.29。这项工作的看点在于把“翻译即锚点”的思路与强化学习式的候选选择结合起来，并以真实电商场景的低资源语言数据做验证，兼具方法与应用价值。",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-21",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-23-01",
+    "paper_id": "arxiv:2610.03695",
+    "title": "Language Models that Play Chess and Explain Their Moves",
+    "year": 2026,
+    "venue": "arXiv",
+    "topics": [
+      "reasoning"
+    ],
+    "keywords": [
+      "chess",
+      "encoder-decoder",
+      "iterative distillation",
+      "explanation generation"
+    ],
+    "link": "https://arxiv.org/abs/2610.03695",
+    "brief": "这篇论文来自普林斯顿语言与智能中心（Princeton Language and Intelligence，作者Adithya Bhaskar、Jeffrey Cheng、Danqi Chen），2026年10月2日发布于arXiv，项目页上的名字是ChessLM，论文里的模型叫Queen，目前尚未确认被顶会收录，代码与模型已开源。任务是让语言模型既能下出接近特级大师水平的棋，又能用自然语言解释自己的着法与计划。作者指出现有方案各有短板：Transformer国际象棋引擎棋力超人却是“沉默的专家”，不会解释；此前训练语言模型解释棋局的工作大多只在孤立的谜题局面上训练和评估，连选出强着法都困难，解释的价值有限；GPT-5.6-Sol、Gemini-3.1-Pro这类前沿模型能写出像样的解释，但成本很高、棋力也不够。方法上有两个互补的部分。其一是编码器-解码器架构：把一个Lc0国际象棋Transformer网络作为“沉默专家”编码器，通过类似Flamingo的cross-attention模块接入一个SmolLM3-3B指令微调语言模型解码器（整个模型约4B参数），在领域适配阶段编码器与解码器都冻结，只训练cross-attention桥和新增的token embedding，并用一个问答课程（从静态棋盘理解逐步过渡到对未来局面的动态走子推演）让语言模型学会从编码器表示中读出象棋概念。其二是受Bellman更新启发的迭代蒸馏算法，分两步：先用GPT-5.6-Sol为约1.5万个局面生成解释（含最佳着法、主变例、三个候选着法、评估和文字）做SFT冷启动，得到Pawn-1；再重复约七轮自蒸馏。每轮从约40万个根局面出发，由当前模型给出三个候选着法，走完后让同一个模型分别分析三个子局面（若子局面里出现错着或评估与Stockfish偏差超过10%胜率，就递归下钻到出错的子局面，最多五次），再交给Qwen3.8-27B严格基于三份子解释合成根局面的解释（说明为什么选这步、为什么其他着法更差），数值评估用Stockfish覆盖；经Stockfish过滤后每轮约25万条，对根局面做SFT。因此训练时模型只看根局面、直接输出合成好的解释，三个子局面的解释是数据生成阶段由上一轮模型产生的，相当于自然语言版的价值迭代，把“往下看一层”的搜索压进一次生成。需要注意的是，这个循环里的训练数据是靠Stockfish筛选的（丢弃含非法着法或主变例比原模型更差的样本），优化的是着法与变例的正确性，从而提升模型隐式的搜索与前瞻能力，并没有针对解释文字本身（概念使用、幻觉）设置训练信号；作者认为这一思路可推广到任何受益于MCTS或alpha-beta剪枝这类树搜索的领域。评测沿准确性、论证充分性（substantiation）和连贯性三个维度展开。经过七轮迭代，模型棋力估计从1782 Elo升到2697，增幅超过900，大幅超过GPT-5.6-Sol（2071）和Gemini-3.1-Pro（2201），接近Lichess闪电战中位特级大师的2730，而参数量比前沿模型小三个数量级；在战术谜题的无错误率上高于所有基线。解释质量用GPT-5.6-Sol (high)打分（1到5分）：结构连贯性3.51，与Sol持平；流畅度4.45，略低于其他模型的约4.9以上；但概念连贯性只有2.76（Sol 3.61、Gemini 3.30），作者承认迭代搜索蒸馏教不会模型描述它没见过的棋型，幻觉还可能在合并过程中被传播，摘要里“接近Sol的连贯性”的说法比表格乐观。解码器消融比较了SmolLM3-3B、Qwen3-4B和Gemma3-4B三个同量级模型。这项工作的看点是给出了一套“语言模型 + 领域沉默专家编码器”的通用配方，作者提到可用于游戏、机器人和计算机操作等有专家编码器的场景，对想让模型在专业领域里既强又能说清理由的研究者有参考价值。",
+    "model": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-23",
+    "read": true,
+    "read_at": "2026-11-23T10:22:51+00:00",
+    "deep_read": true,
+    "deep_read_at": "2026-11-23T10:22:51+00:00",
+    "interest": null
+  },
+  {
+    "id": "2026-11-23-02",
+    "paper_id": "arxiv:2606.01861",
+    "title": "A Theoretical Framework for Self-Play Theorem Proving Algorithms",
+    "year": 2026,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "math",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "self-play",
+      "formal theorem proving",
+      "conjecturer-prover",
+      "spectral graph theory"
+    ],
+    "link": "https://arxiv.org/abs/2606.01861",
+    "brief": "这篇论文由Thomas Chen与Zhiyuan Li撰写，2026年6月1日发布于arXiv（cs.LG），被NeurIPS 2026录用，是一篇纯理论工作。它关注的任务是近年在Lean等形式化语言中很火的“自博弈定理证明”：一个conjecturer（猜想生成器）不断提出新命题，一个prover（证明器）尝试证明，证明成功的样本再被用来训练prover，以STP（Dong & Ma, 2025）为代表的这类方法在实践中效果很好，但为什么能持续扩展可证明定理的集合、什么时候会停滞，一直缺少理论解释。论文不构建新数据集，而是把整个过程形式化为一张“定理图”：节点是定理，若两个定理在假设类中任何prover下的成功率都足够接近（相差不超过p/2）就连边；并给出冷启动数据分布、同分布泛化、成功率沿边连续以及邻居预言机等四条基本假设。基线conjecturer被建模为图上的可逆随机游走，训练循环是“在当前定理分布上训练prover → 用conjecturer把分布向外推 → 保留prover通过率高于阈值的定理（拒绝采样）”。核心结果（Theorem 1.1）表明：若随机游走满足强等周不等式（常数κ），且训练误差低于与κ相关的阈值（约ε<1/(2κ²)），那么以成功率不低于p被证明的定理数量会随迭代轮数指数增长。论文的第二个创新点是多样性：作者定义了prover知识集的τ步扩张和训练分布的多样性度量，并证明知识集扩张可由该度量下界；据此提出改进的conjecturer，用“扩散相似度”局部最大化多样性，而这一相似度可以通过谱对比学习估计——节点嵌入的内积能在旋转意义下恢复扩散嵌入。在K个大小为M的团、以r-正则方式相连的聚类图模型上，简单随机游走停留在簇内的概率为(M−1)/(M−1+r)，改进后降到约1/(r+1)，谱隙提升Ω(M/r²)倍，达到给定多样性所需迭代数相应降为基线的O(r²/M)。论文没有Lean实验，看点在于第一次给自博弈定理证明的“指数式自我提升”和“猜想多样性为什么重要”提供了可证明的解释，并为设计更好的conjecturer（例如用对比学习嵌入来挑选远离已知区域的猜想）指出了方向。",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-23",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-23-03",
+    "paper_id": "aclanthology:2026.emnlp-main.1854",
+    "title": "PINGPONG: A Natural Benchmark for Multi-Turn Code-Switching Dialogues",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "multilingual",
+      "summarization"
+    ],
+    "keywords": [
+      "code-switching",
+      "multi-party dialogue",
+      "dialogue summarization",
+      "benchmark"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.1854/",
+    "brief": "这篇EMNLP 2026主会论文由万隆理工学院（ITB）、Monash University Indonesia、爱丁堡大学、MBZUAI、帝国理工、卡迪夫大学、Bayero University Kano、微软印度研究院、IIIT Hyderabad和Capital One等机构合作完成（通讯作者包括Alham Fikri Aji、Genta Indra Winata、Sunayana Sitaram等）。它关注的任务是多语混用（code-switching）对话理解：现实中大量用户在聊天时会在两三种语言之间来回切换，但现有code-switching基准大多是单轮、两人或由LLM合成的文本，和真实聊天差距很大。为此作者构建了新基准PINGPONG：由真人在Discord上进行15分钟的多人自由聊天（2-4位说话人），回复可以引用较早的消息，从而保留真实群聊中“隔几轮再回应”的结构。数据覆盖五种语言组合——印尼语-英语、爪哇语-印尼语-英语、巽他语-印尼语-英语、豪萨语-英语，以及阿尔及利亚阿拉伯语-法语，每种100段对话，其中不少是低资源语言。基准定义了三个任务：带“无正确答案”选项的多项选择问答、对话摘要和话题分类。方法上的一个亮点是系统比较了真人对话与GPT-4o生成对话的差异：例如在2人设置下，真人对话的平均回复距离为2.729，而GPT-4o生成的仅0.048，几乎总是直接回应上一句，说明合成数据无法替代真实code-switching群聊。实验在零样本、关闭推理模式下评测了多种开源模型和区域模型：印尼语-英语问答的最好准确率只有27.67（Sailor2-8B），豪萨语-英语最好为81.81（Gemma2-9B），差异悬殊；摘要的BERTScore-F集中在0.88-0.91，区分度有限；话题分类最好为62.63（Sahabat-AI-Gemma）。打开推理模式能带来提升（如印尼语-英语问答升到约35.55%），但整体仍远未解决。这项工作的价值在于提供了一个真实、多方、多轮且包含低资源语言的code-switching基准，同时暴露出当前LLM在跨轮指代与多语混用理解上的明显短板，对研究多语言对话摘要与理解的同学很有参考价值。",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-23",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-23-04",
+    "paper_id": "aclanthology:2026.emnlp-main.698",
+    "title": "Internalizing the Future: A Unified Agentic Training Paradigm for World Model Planning",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "reinforcement learning",
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "world model",
+      "agentic training",
+      "verbalized Q-value",
+      "calibration reward"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.698/",
+    "brief": "这篇EMNLP 2026主会论文来自复旦大学、上海创智学院、腾讯优图实验室和上海科学智能研究院（作者包括Xuan Zhang、Zhijian Zhou、Chao Qu、Yuan Qi等）。它研究的任务是让LLM智能体在行动前具备“世界模型式”的前瞻规划能力：现有agent大多走一步看一步，既不会显式预想后续路线，也不知道自己成功的把握有多大。论文的核心想法是让模型在每次行动前先写出一个foresight块，里面包含对后续步骤的预测路线图（roadmap）以及一个用语言表达的Q值（即对本次成功的置信度），把“想象未来”内化为策略本身的一部分。为此作者设计了统一的三阶段训练范式：第一阶段WM-AMT（世界模型智能体中期训练）把从真实轨迹中总结出的未来信息块插入训练轨迹，让模型在中期训练里就学会预测未来；第二阶段FE-SFT（格式引导SFT）教会模型稳定输出foresight结构；第三阶段FC-RL（以foresight为条件的强化学习，基于GRPO）在任务奖励之外加入关键词落地奖励（要求路线图与后续实际行为对应）和基于Brier分数的校准奖励（让口头Q值与真实成功率对齐）。实验以Youtu-LLM-2B-Base为主干：搜索问答任务在NQ和HotpotQA上训练、在七个数据集上测试，数学任务在DAPO-17K上训练、在AIME 2024/2025/2026上测试。结果显示，FE-SFT+FC-RL的搜索平均分为50.6，高于普通SFT+RL的46.1；WM-AMT使SFT起点从39.9提升到41.8；数学上mean@30为29.5、pass@30为60.0，对比基线的28.0和52.2，pass@k提升尤为明显。模型输出的Q值与最终正确性的相关系数在数学上达到0.772、搜索上为0.601，说明它确实学会了“知道自己会不会做对”；在Qwen3-1.7B-Base上搜索平均分也从40.1提升到43.4，格式遵循率约99.9%，回复长度增加不到19%。这项工作的看点是把世界模型预测、规划与置信度校准统一进agent的训练流程，小模型上也能见效，对做agent强化学习和可校准推理的研究者有启发。",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-23",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
