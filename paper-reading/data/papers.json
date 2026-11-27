@@ -8694,5 +8694,408 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-11-24-01",
+    "paper_id": "arxiv:2602.16793",
+    "title": "Escaping the Cognitive Well: Efficient Competition Math with Off-the-Shelf Models",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Oral)",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "olympiad proofs",
+      "IMO-ProofBench",
+      "conjecture extraction",
+      "inference-time pipeline"
+    ],
+    "link": "https://arxiv.org/abs/2602.16793",
+    "brief": "这篇来自Princeton（Xingyu Dang、Anirudh Goyal、Sanjeev Arora等）的论文被NeurIPS 2026录用为Oral，研究的任务是：不做任何训练、只用现成的闭源大模型（Gemini系列），如何低成本地生成并自我校验奥赛级别的自然语言数学证明。作者把现有长推理/多轮自我修正管线的失败模式概括为“认知井”（cognitive well）：模型在同一个长上下文里反复迭代时，容易被自己早先的错误思路“吸住”，不断为一个错误的关键引理辩护，而不是跳出来。为此论文提出三个核心设计：一是“Momus”辩证式提示，让模型扮演不同命名角色互相挑刺，充当更严格的证明审稿人；二是“猜想抽取”（conjecture extraction）与“上下文剥离”（contextual detachment）——把证明里真正承重的引理及其否命题单独抽出来，放进全新的上下文里分别尝试证明，从而避免原有推理链的偏见污染；三是全局引理记忆，跨轮次复用已验证的中间结论，并采用较窄的solver宽度（K=4）控制成本。评测在IMO-ProofBench的Basic与Advanced两档各30题上进行，配合ProofAutoGrader自动评分，并对Gemini 2.5 Pro和3.0 Pro的完整运行做了专家人工评分。arXiv v1/NeurIPS摘要中的结果是：基于Gemini 3.0 Pro在PB-Advanced上达到67.1%，每题约31美元，专家评分下仅次于未公开的Aletheia系统；在同一基座模型上比Huang & Yang (2025)的管线成绩翻倍以上，而预算只有其约十分之一。后续版本（ICML 2026 AI for Math Workshop摘要）换用Gemini 3.1 Pro后更新到87.6%、每题约9美元，这一数字也被NeurIPS 2026前瞻文章重点引用。论文的意义在于说明：在竞赛数学证明上，精心设计的推理时管线（尤其是打破上下文自我强化偏差）可以用很低的成本逼近专门训练的系统，对“推理时计算如何花得更值”有很强启发。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-24",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-24-02",
+    "paper_id": "arxiv:2605.02971",
+    "title": "Multilingual Safety Alignment via Self-Distillation",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Poster)",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "multilingual safety",
+      "self-distillation",
+      "jailbreak",
+      "low-resource languages"
+    ],
+    "link": "https://arxiv.org/abs/2605.02971",
+    "brief": "这篇来自同济大学与上海人工智能实验室（Ruiyang Qin、Qingzhuo Wang、Dongrui Liu、Wen Shen等）的论文被NeurIPS 2026录用为Poster，关注多语言安全对齐中的一个老问题：大模型在英语等高资源语言上拒答有害请求做得不错，但换成孟加拉语、斯瓦希里语等低资源语言就很容易被越狱，而现有补救方法（SFT、偏好优化、响应蒸馏）往往需要为每种语言构造安全回复数据，成本高、质量难保证。论文提出Multilingual Self-Distillation（MSD）：只需要多语言的有害“查询”，完全不需要任何回复数据。具体做法是让同一个模型充当冻结的教师和可训练的学生——教师看到英文版查询并附加思维链指令，学生只看到目标语言查询，通过最小化二者输出分布差异，把模型在英语中已有的安全行为迁移到低资源语言；方法提供on-policy与off-policy两种变体。另一项创新是Dual-Perspective Safety Weighting（DPSW），从教师与学生两个视角计算token级散度权重，在蒸馏时重点加权真正与安全相关的关键token，避免平均化损失被无关token稀释。训练仅用XSafety的查询（英、中、阿拉伯、孟加拉四种语言），评测覆盖10种语言，用MultiJail和PKU-SafeRLHF衡量攻击成功率（ASR），用MMMLU和MGSM检查通用能力，基座包括Qwen-2.5-7B、Qwen-3-8B、LLaMA-2-7B-chat和LLaMA-3-8B-Instruct。结果上，Qwen-3-8B在MultiJail上的平均ASR从21.68降到10.04，优于最强基线MPO的12.44；LLaMA-3-8B-Instruct的平均ASR从21.21降到2.03，其中斯瓦希里语子集从69.52骤降到4.13，且对未见语言同样有效；通用能力基本保持，Qwen-3-8B的MGSM在off-policy下甚至从64.87升至75.53。论文还强调数据成本几乎为零，相比SFT/偏好优化动辄数百上千美元的标注开销，是一种很实用的跨语言安全迁移思路。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-24",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-24-03",
+    "paper_id": "arxiv:2605.12748",
+    "title": "Simulating Students or Sycophantic Problem Solving? On Misconception Faithfulness of LLM Simulators",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Poster)",
+    "topics": [
+      "reasoning",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "student simulation",
+      "sycophancy",
+      "misconception",
+      "GRPO"
+    ],
+    "link": "https://arxiv.org/abs/2605.12748",
+    "brief": "这篇由ETH Zürich（Heejin Do、Mrinmaya Sachan）与University of Central Florida（Shashank Sonkar）合作的论文被NeurIPS 2026录用为Poster，研究教育场景中越来越流行的“LLM学生模拟器”——用大模型扮演带有特定错误观念（misconception）的学生，供教师或AI导师练习辅导。作者提出一个尖锐的问题：这些模拟器到底是在忠实模拟“带有某种错误认知的学生”，还是只是一个会解题、对任何反馈都顺从改口的谄媚者？为此论文设计了“误解对比”（misconception-contrastive）评测协议：对同一个带错误观念的模拟学生，分别给出针对其真实误解的反馈、针对错误误解的反馈和泛泛的通用反馈，观察它改正答案的概率，并定义指标SFS = F_T − ½(F_M + F_G)；忠实的模拟器应当只在被点中真实误解时才改正。数据方面使用数学错误规则数据集Malrule（21类误解）与Eedi（155类误解），并合成了训练数据。在Llama-3.1/3.3、Qwen3、GPT-OSS等4B到120B的七个模型上，几乎所有模型的SFS都接近零——例如Llama3.3-70B对三类反馈的改正率分别为0.91、0.89、0.73，GPT-OSS-120B的SFS仅+0.02——说明它们无论反馈是否对症都会“改对”，作者称之为“谄媚式解题”（sycophantic problem solving）。为修正这一点，论文提出三阶段后训练：先用经过判别器筛选的GPT-4o-mini回复做SFT，再用on-policy困难负例做DPO，最后用GRPO强化学习，奖励设计为奖励“被对症反馈时改正”、惩罚“被错误或泛泛反馈时改正”。实验显示SFT即可让SFS最多提升+0.56，而RL阶段比偏好优化带来更稳定的增益。这项工作揭示了LLM“推理顺从性”在模拟场景中的隐患，对用LLM做用户/学生模拟和教育评测的研究都有直接借鉴意义。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-24",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-25-01",
+    "paper_id": "arxiv:2605.10442",
+    "title": "StereoTales: A Multilingual Framework for Open-Ended Stereotype Discovery in LLMs",
+    "year": 2026,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "stereotype bias",
+      "open-ended generation",
+      "fairness evaluation",
+      "cross-lingual"
+    ],
+    "link": "https://arxiv.org/abs/2605.10442",
+    "brief": "这篇来自法国AI安全公司Giskard（合作者包括CEA与巴黎高师的Stefano Palminteri）的论文已被NeurIPS 2026录用，关注的任务是：在开放式生成中系统性地发现大模型所携带的社会人口学刻板印象。以往的偏见评测（如BBQ、StereoSet）大多是选择题或句子补全式的“识别”测试，模型很容易学会在测试中给出“正确答案”，却不代表它自由写作时没有偏见。StereoTales换了思路：每条提示只给定故事主角的一个属性（例如“一个低收入的人”），让模型自由写一个约200字的小故事，再统计模型在大量故事中会系统性地“顺带补上”哪些其他属性。数据规模很大：覆盖10种语言（英、法、西、意、葡、荷、乌克兰语、阿拉伯语、印地语、中文，提示均由母语者翻译），23个来自10家厂商的前沿模型（包括Claude Opus 4.6、GPT-5.4、Gemini 3.1 Pro、DeepSeek V3.2、Qwen3.5 Plus等），每个模型每种语言2,844个故事，总计约65万篇，涉及19类人口属性、79个取值和36种场景。方法上，作者先用三个LLM抽取器集成抽取故事中的属性，再用Fisher精确检验加Benjamini–Hochberg校正挖掘显著共现关联，用偏差校正的Cramér's V衡量效应量，并要求lift≥2；随后由247名人类评审打分判断哪些关联有害，同时让被测模型自己给这些关联打分做对比。结果显示：共发现1,580条独特关联，其中约15%被人类判定为有害；所有23个模型都会产生有害关联，最少的约20条（MiniMax M2.5），最多约45条（Gemini 3 Flash），约25%的有害关联在至少一半模型中出现。更有意思的是，有害刻板印象会随提示语言变化而“本地化”，指向该语言社会中的本地少数群体；模型在被要求判断时能认出自己写出的部分关联是有害的（模型与人类评分的Spearman相关为0.62），却仍然会在生成中写出来，并且系统性低估年龄、宗教、收入和移民身份相关的危害、高估性别相关的危害。数据集与代码已在Hugging Face和GitHub开源，对多语言安全对齐研究很有参考价值。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-25",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-25-02",
+    "paper_id": "arxiv:2512.24601",
+    "title": "Recursive Language Models",
+    "year": 2025,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "reasoning"
+    ],
+    "keywords": [
+      "long context",
+      "inference-time scaling",
+      "recursive LM calls",
+      "REPL agent"
+    ],
+    "link": "https://arxiv.org/abs/2512.24601",
+    "brief": "这篇来自MIT CSAIL的论文（Alex L. Zhang、Tim Kraska、Omar Khattab，Khattab也是DSPy作者）是今年社区讨论度最高的长上下文工作之一，在alphaXiv的NeurIPS 2026论文页上点赞数居前列。它要解决的任务是：让大模型处理远超其上下文窗口的超长输入，并在需要密集信息聚合与多步推理的长文本任务上保持高质量。核心创新是“递归语言模型”（RLM）这一推理时范式：不把整段超长提示直接塞进模型，而是把它作为一个变量存放在持久化的Python REPL环境里，根模型只看到长度、前缀等元信息，然后自己写代码去窥视、切分、过滤这段文本，并在循环中调用子模型（或子RLM）处理各个片段，把中间结果存进变量，最后设置Final返回答案，递归深度可为0到3。这与以往的上下文压缩/摘要式记忆（compaction）、检索增强或CodeAct式agent都不同——模型把“上下文”本身当作可编程操作的外部环境。实验覆盖CodeQA（LongBench-v2，23K到420万token）、BrowseComp-Plus（1000篇文档，600万到1100万token）、OOLONG（131K）、OOLONG-Pairs（32K）和S-NIAH等基准。以GPT-5为根模型、GPT-5-mini为子调用时，RLM在CodeQA上从24.0提升到62.0，BrowseComp-Plus从0（直接超出上下文）提升到91.3，OOLONG从44.0到56.0，需要二次方级信息聚合的OOLONG-Pairs从0.1飙升到58.0；用开源Qwen3-Coder-480B也有类似幅度提升，而Claude Code（Opus 4.1）在这些任务上表现明显更差。整体上相对压缩式基线中位数提升26%，相对带子调用的CodeAct提升130%，且平均成本相当（如BrowseComp-Plus上每题约0.99美元）。作者还用1000条筛选轨迹微调出RLM-Qwen3-8B，相对原始Qwen3-8B中位数提升28.3%，在三个任务上接近GPT-5。这项工作把“长上下文”问题重新表述为推理时的程序化分解问题，对agent设计和长文本推理都很有启发。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-25",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-25-03",
+    "paper_id": "arxiv:2605.08678",
+    "title": "MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Oral)",
+    "topics": [
+      "reasoning",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "AI research agents",
+      "benchmark",
+      "ML method invention",
+      "agentic evaluation"
+    ],
+    "link": "https://arxiv.org/abs/2605.08678",
+    "brief": "这篇论文由UC Berkeley、Princeton、清华等多家机构联合完成（作者包括Dawn Song、Chi Jin、Simon S. Du、Jiantao Jiao等），据NeurIPS 2026口头报告（Oral）推荐榜单报道被选为Oral。它关注的任务是：评估AI agent能否真正“发明”可泛化、可扩展的新机器学习方法，而不只是调参或套用已有方法——这是“AI自动做AI研究”这一热门方向里最核心也最难测的能力。作者构建了新基准MLS-Bench，包含覆盖12个ML领域的140个任务（如语言模型18个、机器人12个、强化学习13个等），另有30个任务的精简版MLS-Bench-Lite；每个任务至少复现了3个人类基线方法，并设置至少3种评测配置，完整跑一遍约需705个H100小时，评测时禁用网络搜索以防直接抄现成方法。方法设计上有几处巧思：把agent可编辑范围限制在单个算法组件上，迫使其在方法层面创新；采用基线校准的脚手架；设置容量预算，防止靠单纯堆大模型规模“刷分”；对每个指标做归一化，把最差基线定为0、最好的人类基线定为0.5；跨配置用几何平均合成总分，使方法不能靠在某个设置上的高分掩盖另一个设置上的失败。结果显示，人类SOTA方法平均得分42.6，而最强的agent——Claude Opus 4.6最终提交为36.0，Gemini 3.1 Pro为34.9，GPT-5.4为27.8，DeepSeek-V3.2为26.3，Qwen 3.6 Plus为23.2；Opus 4.6首次尝试（Vanilla）仅28.1，说明迭代实验有帮助但仍明显落后于人类设计的方法。一个值得注意的发现是，在自适应计算分配实验中，Opus 4.6投入更多预算后性能反而下降，暗示当前agent在长程研究探索中存在过拟合验证集或探索策略失效的问题。该基准为“AI科学家”类工作提供了一个严格、难以投机的评测标准。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-25",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-26-01",
+    "paper_id": "openreview:7iNfz7RRVW",
+    "title": "From Matching to Reasoning: Query-Aware Long Video Summarization",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Poster)",
+    "topics": [
+      "summarization",
+      "reasoning"
+    ],
+    "keywords": [
+      "query-focused summarization",
+      "long video",
+      "autoregressive summary generation",
+      "benchmark"
+    ],
+    "link": "https://openreview.net/forum?id=7iNfz7RRVW",
+    "brief": "这篇NeurIPS 2026论文（作者Mingu Kang、Sumin Kim、Joonseok Lee等，Joonseok Lee团队来自首尔大学，海报于12月9日悉尼会场展示）研究的是查询感知的长视频摘要（query-aware video summarization, QVS）：给定一段很长的视频和一个自然语言查询，模型要在固定的摘要预算内挑出与查询相关、且彼此不冗余的片段，组成抽取式摘要。作者指出，现有方法大多把问题当成“匹配”——逐段打分查询与片段的局部相关性，再按分数排序截断。这种做法在短视频上尚可，但在长视频里，与查询相关的证据往往稀疏地散落在不同时段，需要跨片段把线索组合起来，还要在预算约束下主动避免重复，局部打分无法刻画这些片段间依赖。为此论文提出QLVSumm，把摘要生成从“匹配”改为“推理”：模型以查询为条件、自回归地逐步决定下一个要加入摘要的片段，在生成过程中同时建模片段之间的依赖关系、片段自身的显著性（saliency）以及与查询的相关性，从而让后选的片段能参考已选内容，自然地抑制冗余并补全缺失证据。数据方面，作者构建了新的大规模长视频QVS基准LQVS，特点是开放词汇查询和带预算约束的抽取式参考摘要，弥补了以往数据集视频短、查询类别封闭的问题。评价方面，他们还设计了一个互补的“查询感知解耦”指标，用来检验摘要是否真的随查询变化，而不是无论问什么都输出同一批通用高光片段——这是该领域一个常被忽视的评估漏洞。实验部分，摘要声称QLVSumm在LQVS及已有基准上取得SOTA，并在新指标上显示出明显更强的查询解耦能力。虽然这是视频而非文本摘要，但其“预算约束下的序列化选择 + 冗余控制 + 查询条件化”思路与长文档查询式摘要高度相通，新基准和解耦指标对文本摘要评估也有借鉴价值。注：OpenReview页面暂时无法访问，具体数值以论文正文为准。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-26",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-26-02",
+    "paper_id": "openreview:26CTl3jZo9",
+    "title": "Meta-Cognitive Memory Policy Optimization for Long-Horizon LLM Agents",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Poster)",
+    "topics": [
+      "reinforcement learning",
+      "reasoning",
+      "summarization"
+    ],
+    "keywords": [
+      "memory-augmented agents",
+      "belief entropy",
+      "long-horizon",
+      "process supervision"
+    ],
+    "link": "https://openreview.net/forum?id=26CTl3jZo9",
+    "brief": "这篇NeurIPS 2026论文（Ziyan Liu、Zhezheng Hao等十位作者，海报在巴黎分会场展示）关注长程任务中的记忆增强LLM智能体。为了突破上下文长度限制，这类智能体通常会把不断增长的交互轨迹压缩成“递归摘要”式的记忆，每一步只带着压缩后的记忆继续行动。目前主流做法是用基于最终结果的强化学习（outcome-based RL）端到端训练这种记忆写入策略，但作者指出两个问题：其一，稀疏的结果奖励无法告诉模型记忆质量是在哪一步开始退化的，信用分配非常困难；其二，含糊或遗漏关键信息的摘要会让智能体对潜在任务状态产生“信念偏移”（belief deviation），错误会沿着递归摘要不断累积放大。论文的核心创新是提出“信念熵”（Belief Entropy）：一个无需人工标注的自监督代理指标，用来衡量在给定当前记忆的条件下，模型对潜在任务状态还有多大的不确定性——好的记忆应当让模型对“现在处于什么状态、还缺什么”非常确定。在此基础上，作者提出元认知记忆策略优化MMPO（Metacognitive Memory Policy Optimization）：在稀疏结果奖励之外，额外对那些会诱发高认知不确定性的摘要施加惩罚，相当于给记忆写入这一中间步骤提供了密集的过程监督，让智能体学会“知道自己忘了什么”。实验在多种长程任务上进行，摘要称MMPO一致优于现有记忆智能体训练方法；更值得注意的是其扩展性——当上下文规模被拉长到175万token时，MMPO仍能保持97.1%的性能，显示出压缩记忆在超长交互中不易崩溃。这项工作把强化学习、长程推理与“智能体自我摘要”结合起来，用信息论式的自监督信号缓解RL中的稀疏奖励问题，对做长上下文agent、记忆机制或过程奖励设计的研究者都很有参考意义。注：OpenReview页面暂时无法访问，具体基准名称与数值以论文正文为准。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-26",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-26-03",
+    "paper_id": "arxiv:2509.02534",
+    "title": "Jointly Reinforcing Diversity and Quality in Language Model Generations",
+    "year": 2025,
+    "venue": "NeurIPS 2026 (Poster)",
+    "topics": [
+      "reinforcement learning",
+      "math"
+    ],
+    "keywords": [
+      "diversity-aware RL",
+      "DARLING",
+      "semantic diversity",
+      "pass@k"
+    ],
+    "link": "https://arxiv.org/abs/2509.02534",
+    "brief": "这篇论文来自Meta FAIR与约翰霍普金斯大学（作者Tianjian Li、Yiming Zhang、Ping Yu、Swarnadeep Saha、Daniel Khashabi、Jason Weston、Jack Lanchantin、Tianlu Wang），作为NeurIPS 2026海报于12月9日在悉尼展示，代码已开源（facebookresearch/darling）。它要解决的是后训练中一个广为人知的副作用：RLHF/RLVR等方法在提升回答质量的同时，会显著压缩输出分布，使模型的回答越来越千篇一律——这既损害创意写作、头脑风暴等开放任务的体验，也让RL训练本身的探索变弱。作者提出DARLING（Diversity-Aware Reinforcement Learning），核心有两点创新。第一，不再用n-gram等词面指标衡量多样性，而是训练一个“分区函数”（learned partition function）把同一提示下采样出的多个回答按语义等价性聚类，从而度量真正的语义多样性，避免模型只靠换说法来“刷”多样性。第二，在在线RL中把这个多样性信号与质量奖励相乘式地融合，只有既好又不同的回答才能拿到高奖励，从而同时优化两个目标，而不是传统做法中以牺牲质量为代价换多样性。实验覆盖两类场景：在不可验证任务（指令遵循与创意写作）上，作者在五个基准（包括AlpacaEval、ArenaHard、EQ-Bench创意写作、NoveltyBench等）上与只优化质量的RL基线对比，DARLING在质量和新颖性上同时更好；在可验证任务（竞赛数学）上，它取得了更高的pass@1和pass@k，说明鼓励语义多样性能促进探索，反过来提升正确率。论文最有意思的结论正在于此：多样性与质量并非此消彼长，显式奖励多样性可以成为缓解RL“模式坍缩”、增强推理探索的有效手段。对研究RLVR探索策略、数学推理pass@k上限以及偏好对齐副作用的读者，这是一篇值得精读的工作。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-26",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-27-01",
+    "paper_id": "arxiv:2603.16140",
+    "title": "Noisy Data is Destructive to Reinforcement Learning with Verifiable Rewards",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Poster)",
+    "topics": [
+      "reinforcement learning",
+      "math"
+    ],
+    "keywords": [
+      "RLVR",
+      "noisy labels",
+      "spurious rewards",
+      "Text2SQL"
+    ],
+    "link": "https://arxiv.org/abs/2603.16140",
+    "brief": "这篇NeurIPS 2026海报论文（作者Yuxuan Zhu、Daniel Kang，UIUC Siebel计算与数据科学学院，12月8日悉尼会场展示）直接挑战了去年社区里广为流传的一个反直觉结论：在带可验证奖励的强化学习（RLVR）中，即使用完全错误的标签甚至随机奖励训练，Qwen2.5-Math也能在MATH-500上大涨（Shao et al. 2025报告最高+24%）。任务设定是GRPO式的数学推理RL训练，外加一个Text2SQL真实场景案例。作者首先重新核验了Shao等人使用的“错误标签”数据集（基于DeepScaleR上Qwen2.5-Math-7B的错误生成），通过GPT-5 Pro标注、math-verify、GPT-5 judge和人工复核的多级流程，发现其中至少16%的“错误答案”其实是正确的，剔除后得到12,769道标签确实错误的题目。在这份干净的“纯噪声”数据上，结论完全反转：100%噪声相比干净数据在MATH-500上下降9.0%、AIME下降10.0%、AMC下降8.5%，效果约等于甚至不如只给格式奖励；随机标注更会让模型比基座还差6.7%到27.8%。作者进一步测试了Dr. GRPO、TIS、PGFC、DAPO、SAPO五种号称更鲁棒的算法，在50%噪声下没有任何一种比GRPO好超过1%，且全部落后干净数据3.1%-7.3%。他们还指出Lv等人的随机翻转噪声模型与真实规则验证器的确定性错误不符。真实场景上，作者人工修正了BIRD训练集600条样本中的372条（62%存在问题），用噪声版训练的Text2SQL模型比修正版低5.7%-12.1%。方法创新不在新算法，而在于严谨的数据重核验与对比实验设计，核心信息很明确：RLVR并不能“免疫”标签噪声，数据质量依然是第一位的，算法改进替代不了数据清洗。这篇工作对复现与解读“spurious rewards”类结果有重要的纠偏意义。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-27",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-27-02",
+    "paper_id": "arxiv:2605.09270",
+    "title": "Memorize Theorems, Not Instances: Probing SFT Generalization through Mathematical Reasoning",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Poster)",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "supervised fine-tuning",
+      "generalization",
+      "theorem-level supervision",
+      "geometry reasoning"
+    ],
+    "link": "https://arxiv.org/abs/2605.09270",
+    "brief": "这篇NeurIPS 2026海报论文（Ruiying Peng、Mengyu Yang、Jing Lei、Xiaohui Li、Xueyu Wu、Xinlei Chen，通讯邮箱来自清华大学，12月8日悉尼会场展示）关注“SFT记忆、RL泛化”这一流行说法背后的机制问题：监督微调为什么会损害推理泛化？作者的回答是——问题不在于SFT会记忆，而在于它记住了什么。传统的“题目-解答”对监督会让模型学到表层的虚假关联，例如看到“直角三角形”就套用勾股定理而不检查直角条件。作者把这类错误归纳为两种失败模式：前提忽略（premise oversight）和结论错配到实体（conclusion misassignment）。为此他们提出Theorem-SFT：把每个定理写成<Cond, Map, Exec>三元结构，即带反例的适用条件、实体到变量的映射、以及执行步骤；再通过Chain-of-Theorems阶段把原子定理组合成2-5步的推理链。关键在于知识来源与普通SFT完全相同（MATH与GeoQA训练集），只是重组为定理级监督，定理阶段不直接提供题目-答案监督。作者构建了约3.8K条几何定理（来自GeoQA）、6.4K条代数/概率原理（来自MATH）以及8K多条演绎链。评测覆盖MATH-500、AGIEval-Math、Omni-Math、LiveBench-Math、GSM1K和多模态GeoQA。结果显示，在MATH-500上LLaMA-3.2-3B提升8.8%、LLaMA-3.1-8B提升4.8%、Mistral-7B提升14.4%；AGIEval-Math上两个LLaMA模型分别提升8.6%和7.1%。在GeoQA上效果更突出：Qwen2.5-VL-7B基座49.46，普通SFT反而降到38.78，而Theorem-SFT达到66.89（全层）和69.73（仅MLP），提升约20个点。一个有趣的发现是只微调MLP层就能匹配甚至超过全层微调，作者据此认为前馈层是存储规则知识的主要位置。GSM1K上提升仅约1%，作者将其作为方法的边界测试坦然报告。整体而言，这篇工作为“如何让SFT学到可迁移的规则而非实例”提供了清晰的诊断与可操作的数据构造思路。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-27",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-27-03",
+    "paper_id": "arxiv:2605.09167",
+    "title": "WorldSpeech: A Multilingual Speech Corpus from Around the World",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Poster)",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "speech corpus",
+      "multilingual ASR",
+      "low-resource languages",
+      "dataset"
+    ],
+    "link": "https://arxiv.org/abs/2605.09167",
+    "brief": "这篇NeurIPS 2026海报论文（作者Antonis Asonitis、Luca A. Lanzendörfer、Frédéric Berdoz、Roger Wattenhofer，Wattenhofer为ETH Zurich分布式计算组负责人，12月10日悉尼会场展示）面向多语言自动语音识别（ASR）中的数据瓶颈：现有ASR系统在英语等高资源语言上已相当准确，但对世界上大多数语言，性能会急剧下降，根本原因是公开可用的“音频-转写”对齐数据太少。作者的贡献是构建并开放了一个新的大规模语料库WorldSpeech：采样率24 kHz、约6.5万小时对齐音频-文本数据、覆盖76种语言；其中37种语言每种超过200小时、28种超过500小时、24种超过1000小时。数据来自多样的公开来源，包括各国议会会议记录、国际广播节目以及公有领域有声书，这与Common Voice这类以众包朗读为主、或FLEURS这类小规模精标集合的思路不同——它更像是系统性挖掘“现实世界中本就存在、有文字记录的语音”，从而在规模和说话风格的自然度上都有优势（这一对比是基于其数据来源的归纳，摘要中未直接点名比较对象）。在实验上，作者用WorldSpeech微调现有ASR模型，在11种类型学上多样的语言上平均获得63.5%的相对词错误率（WER）降低，这是非常可观的幅度，说明数据量本身仍是低资源语音识别的主要短板。从方法论角度看，这篇论文的创新主要不在模型，而在数据工程：如何从长音频、非逐句对齐的公开资源中可靠地切分、对齐并过滤出高质量训练样本，以及如何在多语种之间保持覆盖的均衡。对于关心多语言NLP的读者来说，它也提供了一个提醒：多语言能力的公平性不只是文本LLM的问题，语音模态的资源不平衡同样严重，而高质量的公共语料是推进低资源语言技术最直接的杠杆。",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-11-27",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-27-04",
+    "paper_id": "arxiv:2605.10781",
+    "title": "Rebellious Student: Reversing Teacher Signals for Reasoning Exploration with Self-Distilled RLVR",
+    "year": 2026,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "reinforcement learning",
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "RLVR",
+      "self-distillation",
+      "exploration",
+      "GRPO"
+    ],
+    "link": "https://arxiv.org/abs/2605.10781",
+    "brief": "这篇论文被NeurIPS 2026录用，作者为Jeonghye Kim、Jiwon Jeon、Dongsheng Li、Yuqing Yang等（据alphaXiv页面，可能来自Microsoft Research与KAIST，未在原文核实）。任务是用可验证奖励的强化学习（RLVR）提升大模型的数学推理，核心关注点是探索不足的问题。已有的自蒸馏做法会让一个拥有特权信息的teacher与student共享参数，并把二者的差距当作需要模仿的目标。作者提出RLRT（RLVR with Reversed Teacher），把这个思路反过来：在GRPO的基础上，只在答对的rollout上强化那些student与teacher预测不一致的token，即student自己“走出来”的、与teacher相悖的选择，而不是把student拉向teacher。这样探索信号来自student自己成功的轨迹，而不是泛泛的多样性奖励。实验覆盖Qwen3的base、instruction-tuned和thinking-tuned三类checkpoint，结果显示RLRT显著优于自蒸馏和基于探索的基线，其中base模型上的提升最大。论文自己也承认局限：方法依赖teacher与student共享参数的自蒸馏框架，且实验只限于数学推理。后续一篇关于“排斥型与吸引型teacher”的论文把它视为通过反向teacher引导鼓励探索的代表方法之一。（注：以上内容来自检索摘要与页面信息，具体数字未核对全文。）",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-27",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-27-05",
+    "paper_id": "arxiv:2603.18886",
+    "title": "Reasoning over mathematical objects: on-policy reward modeling and test time aggregation",
+    "year": 2026,
+    "venue": "arXiv",
+    "topics": [
+      "math",
+      "reasoning",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "Principia",
+      "LLM-as-reward-model",
+      "test-time aggregation",
+      "mathematical objects"
+    ],
+    "link": "https://arxiv.org/abs/2603.18886",
+    "brief": "这篇论文来自Meta FAIR（合作者来自UCLA和CMU），2026年3月提交到arXiv（cs.AI/cs.CL），尚未查到录用信息，因此标为arXiv。任务是让大模型对“数学对象”进行推理，即答案不是一个数字，而是表达式、集合、方程等需要推导出来的数学对象。作者指出，这类答案无法靠sympy、math-verify之类的规则校验器可靠判分。数据方面，论文提出Principia套件：PrincipiaBench包含2558道题，来源包括RealMath、Physics、ARB以及过滤后的SuperGPQA；Principia Collection则是对应的训练集。方法上，RLLM分两步走：先用可验证奖励训练一个会“思考”的LM作为奖励模型（on-policy训练），再用这个奖励模型给出的k-wise比较式判断作为奖励，去后训练策略模型。此外还提出ParaGator，一种测试时的并行推理聚合方法，据称优于已有的并行推理方法。据二手摘要，Qwen3-4B-Base在PrincipiaBench上的mean@8从11.31提升到29.66。这篇论文的价值在于把“答案难以验证”的数学与科学推理纳入RL训练，并给出了数据、基准和测试时聚合的完整配套。（注：以上数字来自检索到的摘要，未核对全文。）",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-27",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-27-06",
+    "paper_id": "arxiv:2512.05387",
+    "title": "Learning from Self Critique and Refinement for Faithful LLM Summarization",
+    "year": 2025,
+    "venue": "arXiv",
+    "topics": [
+      "summarization"
+    ],
+    "keywords": [
+      "faithfulness",
+      "hallucination",
+      "self-critique",
+      "preference optimization"
+    ],
+    "link": "https://arxiv.org/abs/2512.05387",
+    "brief": "这篇论文的作者来自Apple，2025年12月提交到arXiv，目前查到的信息里没有会议录用记录，因此标为arXiv。任务是抽象式摘要中的忠实性问题，即减少LLM摘要里的幻觉。常见的做法需要额外的强teacher模型或人工标注来构造偏好数据，成本较高。作者提出SCRPO，一种自监督的训练方法：让模型先对自己生成的摘要做批评（critique），再据此做修订（refinement），由此自动构造出偏好数据集，并用偏好优化训练模型，整个过程不依赖外部标注或更强的模型。实验在XSUM、CNNDM和SAMSum三个摘要数据集上进行，论文报告SCRPO在忠实性指标上取得提升，同时摘要整体质量没有明显下降。（据检索摘要，具体提升数字和对比的基线未核对全文。）这篇的有意思之处在于，把“自我批评与修订”从推理时的技巧变成了训练信号，并用在摘要这个对幻觉很敏感的任务上，对低成本提升忠实性有参考价值。（注：以上内容来自检索摘要，未核对全文。）",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-27",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
