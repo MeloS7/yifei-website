@@ -9178,5 +9178,89 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "paper_id": "arxiv:2609.33781",
+    "title": "Surprising Success, Repeated Failure: Entropy-Guided Credit Assignment for Exploration in LLM Reasoning",
+    "year": 2026,
+    "venue": "arXiv",
+    "topics": [
+      "reinforcement learning",
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "RLVR",
+      "credit assignment",
+      "policy entropy",
+      "exploration"
+    ],
+    "link": "https://arxiv.org/abs/2609.33781",
+    "brief": "这篇论文研究 RLVR（可验证奖励的强化学习）中的信用分配问题：GRPO 只有回答级别的结果奖励，所有 token 共享同一个 advantage，而已有的细粒度方法通常需要额外的奖励模型、额外采样或特权信息。作者提出一个免费的信号——策略熵，并观察到“不确定位置上的成功很难复现，而自信的失败却会反复出现”。据此提出 EAPO（Entropic Advantage Policy Optimization）：把归一化的策略熵与 advantage 的正负号结合，对成功回答中的高熵决策给予更强的强化，对失败回答中的低熵（自信错误）决策给予更强的惩罚，而对失败回答中不确定位置只做较轻的惩罚，以免压制探索。整个过程只用已有 rollout 即可得到 token 级信用，不需要任何额外监督或辅助模型，这与以往需要过程奖励模型或额外 rollout 的做法形成对比。实验使用 Qwen3-4B-Base、Qwen3-8B-Base、Qwen3-4B 和 Olmo-3-7B-Think-DPO，训练数据为 DAPO-Math-17k-Processed，评测包括 AIME24/25/26、HMMT26、AMC23 和 MATH500 level-5 子集，另有 Reasoning Gym 的分布外任务；基线包括 GRPO、EntropyAdv、HAPO、80/20 和 RLRT。在 Qwen3-4B-Base 上，六个数学基准的 avg@32 为 31.0，而 GRPO 为 24.5、EntropyAdv 为 25.4，AIME 三个基准相对 GRPO 提升约 6.7–8.2 个点。作者还报告该方法扩大了问题覆盖率，并让成功的推理策略更多样。作者来自 KAIST 等机构（另有 DeepAuto.ai），目前为 arXiv 预印本（v2，2026 年 11 月），未标注录用会议。",
+    "id": "2026-11-29-01",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-29",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "paper_id": "arxiv:2608.30463",
+    "title": "More Capable, Less Faithful: A Multilingual Analysis of Mathematical (Un)Solvability Detection in LLMs",
+    "year": 2026,
+    "venue": "arXiv",
+    "topics": [
+      "multilingual",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "unsolvability detection",
+      "faithfulness",
+      "probing",
+      "multilingual math"
+    ],
+    "link": "https://arxiv.org/abs/2608.30463",
+    "brief": "这篇论文关注一个很少被研究的问题：LLM 能否判断一道数学题其实是“无解/条件不足”的，而且是在多语言场景下。以往的可解性检测只在英语上做过，作者因此把 ReliableMath 基准扩展到法语和希腊语，构建了首个多语言的可解/不可解数学题配对基准，译后数据包含 313 道可解题和 1,102 道不可解变体（翻译由 Claude Sonnet 5 完成）。方法上，他们训练了一个 L1 正则化逻辑回归探针，从最佳层的隐状态中预测模型内部的“Solvability Belief”，并从行为、表征和忠实度（模型的文字判断是否与内部信念一致）三个层面评估模型，文本判断由 Llama-3.3-70B-Instruct 作为裁判。评估模型包括 Qwen3-30B-A3B-Instruct-2507、Qwen3-4B-Instruct-2507、Llama-3.1-8B-Instruct、Gemma-4-31B-IT，以及希腊语和法语专用模型。主要发现有两点：第一，Solvability Belief 基本是语言无关的通用特征；第二，英语等高资源语言虽然数学推理成绩更强，但可解性检测的忠实度反而更低。例如在可解题上 Gemma-4-31B 的准确率为英/法/希 61.3/55.6/56.5，而 Qwen3-4B 在英语上的忠实度（0.691）低于法语和希腊语（均为 0.728）。使用“可解性感知”提示后，不可解题上的忠实度大幅提升（Gemma 英语从 0.271 升到 0.762）。作者来自希腊 Athena Research Center 的 Institute for Language and Speech Processing，目前为 arXiv 预印本（2026-08-31，10 页），未标注会议。",
+    "id": "2026-11-29-02",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-29",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "paper_id": "arxiv:2606.20068",
+    "title": "Process-Verified Reinforcement Learning for Theorem Proving via Lean",
+    "year": 2026,
+    "venue": "arXiv",
+    "topics": [
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "theorem proving",
+      "Lean",
+      "process reward",
+      "GRPO"
+    ],
+    "link": "https://arxiv.org/abs/2606.20068",
+    "brief": "这篇论文面向自动定理证明：现有 RLVR 通常只给一个二值的“证明是否通过”信号，而 Lean 这样的证明助手其实能给出细粒度反馈。作者把 Lean 当作“过程预言机”，把证明解析成 tactic 序列，Lean 会标出局部合法的步骤以及最早出错的步骤，由此得到结果级和 tactic 级两种奖励。方法上把这些奖励放进 GRPO 风格的目标：采用 first-error propagation（首个错误及之后的 tactic 全部受惩罚）和 first-token credit（tactic 优势只作用于每个 tactic 的第一个 token），回答级优势与 tactic 级优势相加，惩罚系数为 -0.05 和 -0.10。与以往依赖昂贵树搜索或人工过程标注的方式不同，这里的过程信号是验证器免费提供的。实验以 STP-Lean（7B）为主，另测 DeepSeek-Prover-V1.5（7B），在 STP 数据集的 1 万条样本上训练，Lean 超时 15 秒，在 MiniF2F-Test 和 ProofNet-Test 上报告 pass@32/64。STP-Lean 在 MiniF2F 上从基线的 55.9/56.7 提升到 57.1/59.2（仅结果奖励的 GRPO 为 55.7/57.9），ProofNet pass@32 从 17.2 到 18.6，但 pass@64 为 19.0，与基线 19.1 基本持平；DeepSeek-Prover 也有约 1 个点的提升。可见增益是稳定但幅度不大的，tactic 级监督在多数设置下优于只看结果的基线。作者 Minsu Kim 和 Se-Young Yun 来自 KAIST AI，2026 年 6 月发布于 arXiv，未标注录用会议。",
+    "id": "2026-11-29-03",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-29",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
