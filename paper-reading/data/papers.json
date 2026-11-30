@@ -9262,5 +9262,85 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-11-30-01",
+    "paper_id": "arxiv:2603.17310",
+    "title": "InfoDensity: Rewarding Information-Dense Traces for Efficient Reasoning",
+    "year": 2026,
+    "venue": "EMNLP 2026",
+    "topics": [
+      "reasoning",
+      "reinforcement learning",
+      "math"
+    ],
+    "keywords": [
+      "efficient reasoning",
+      "entropy reward",
+      "RLVR"
+    ],
+    "link": "https://arxiv.org/abs/2603.17310",
+    "brief": "InfoDensity 针对大推理模型（LRM）推理链冗长、计算成本高的问题。现有强化学习方法大多只优化最终回答长度，忽视中间推理步骤的质量，因此容易被 reward hacking 利用（比如靠缩短而非提高质量来拿奖励）。作者认为冗长不只是长度问题，而是中间推理质量差的症状。为此他们先做了实证研究：追踪大推理模型在推理轨迹中逐 token 的预测熵，发现高质量推理链有两个稳定特征，一是低不确定性收敛（最终熵很低），二是不确定性快速下降，即推理步骤能尽早把不确定性压低，相对总长度而言“信息密度”高。基于这一观察，论文提出 InfoDensity 奖励框架：对熵轨迹取单一的 suffix-max envelope，同时刻画这两个性质，再乘以一个长度缩放项，鼓励用更简洁的方式达到同等质量。与以往只看长度或答案对错的奖励相比，它直接对推理过程的信息进展给出稠密信号。实验在数学推理和通用推理基准上进行，结果显示 InfoDensity 在准确率与效率（token 用量）的权衡上优于现有最先进基线。作者来自新加坡 A*STAR 的 I2R/CFAR 等机构（Chengwei Wei、Jung-jae Kim、Nancy F. Chen 等），并列在 A*STAR 公布的 EMNLP 2026 录用论文中（具体是主会还是 Findings 未能确认）。",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-30",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-30-02",
+    "paper_id": "arxiv:2603.10767",
+    "title": "mAceReason-Math: A Dataset of High-Quality Multilingual Math Problems Ready For RLVR",
+    "year": 2026,
+    "venue": "MRL 2026 (Workshop)",
+    "topics": [
+      "multilingual",
+      "math",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "multilingual math",
+      "RLVR",
+      "GRPO",
+      "dataset"
+    ],
+    "link": "https://arxiv.org/abs/2603.10767",
+    "brief": "这篇论文关注多语言数学数据在 RLVR（可验证奖励强化学习）训练中的缺口。现有 RLVR 研究和训练数据几乎都以英语为中心；已有的多语言数学数据集规模小（每种语言不到 600 条），难度也偏低，不足以为当前模型提供有效训练信号，更无法支撑多语言 GRPO 训练。作者构建了 mAceReason-Math：把专为 RLVR 筛选的 AceReason-Math 中的高难度数学题翻译成 14 种语言，每种语言 10k 以上样本，其中 7,620 条在所有语言间平行对齐。与一般机器翻译数据不同，作者特别做了清洗和修复：发现源数据里存在损坏样本，例如题干直接带有答案，或夹杂 “Task 5.4:”、“[21st Math Olympiad]” 之类的任务标注，并对可挽救的样本做了修复、对不可用的做了剔除。因此该数据集可以直接用于多语言 RLVR 训练，也可作为多语言数学推理评测。代码和数据已在 github.com/apple/ml-macereason-math 开源。作者为 Konstantin Dobler 等，来自 Apple 与 Hasso Plattner Institute。论文被第六届 Workshop on Multilingual Representation Learning（MRL 2026，布达佩斯）接收（ACL Anthology 2026.mrl-1.8），属于 workshop 论文，不是主会。",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-30",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-11-30-03",
+    "paper_id": "arxiv:2505.15276",
+    "title": "When Can Large Reasoning Models Save Thinking? Mechanistic Analysis of Behavioral Divergence in Reasoning",
+    "year": 2025,
+    "venue": "EMNLP 2026 (Findings)",
+    "topics": [
+      "reasoning"
+    ],
+    "keywords": [
+      "overthinking",
+      "attention intervention",
+      "large reasoning models"
+    ],
+    "link": "https://arxiv.org/abs/2505.15276",
+    "brief": "这篇论文研究大推理模型（LRM）的“过度思考”问题。人们常用 “save-thinking” 提示（让模型别想太多、直接答）来提效，但作者发现 LRM 在难题上仍经常进入 “Still-thinking” 模式，而不是预期的 “No-thinking” 模式。为分析这种行为分歧，论文从三个角度剖析模型：思考终止边界处的置信度、内部注意力分布的差异，以及注意力在 prompt 各段之间的分配。发现是：高困惑度与之后出现 Still-thinking 行为相关，且 Still-thinking 的样本会把更多注意力放在原始问题上。基于这些观察，作者提出一种注意力干预方法来调节该行为。干预确实能抑制显式思考，但同时带来准确率下降，说明被压制的推理行为往往对答案正确性有用。这让论文的结论比“如何省 token”更微妙：它给出了置信度与注意力层面的机制性证据，指出指令遵循、推理效率与推理正确性之间存在权衡，并不存在免费的省思考。与多数只提出新提示或新奖励的效率类工作不同，本文的贡献偏向机制分析。作者为 Rongzhi Zhu、Wei Hu 等（Zhu et al.），论文收录于 Findings of EMNLP 2026（ACL Anthology 2026.findings-emnlp.761），arXiv 初版为 2025 年 5 月。",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-11-30",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
