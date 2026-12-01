@@ -9342,5 +9342,85 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-01-01",
+    "paper_id": "aclanthology:2026.findings-emnlp.4",
+    "title": "Register-based data selection for multilingual LLMs",
+    "venue": "EMNLP 2026 (Findings)",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "data selection",
+      "web register",
+      "multilingual pretraining",
+      "HPLT"
+    ],
+    "link": "https://aclanthology.org/2026.findings-emnlp.4/",
+    "brief": "任务：多语言大模型的预训练数据质量取决于对网络爬取语料的过滤，但现有过滤方法主要针对英文、中文等高资源语言，多语言场景研究不足。数据：作者基于 HPLT 3.0 数据集，覆盖 15 种欧洲语言。方法创新：提出两类数据选择策略，一是按互联网 register（体裁，如观点类、新闻类等文本类型）筛选，二是按 Web Document Score (WDS) 筛选，并研究二者单独使用与组合使用的效果；不同于只看文档质量分的过滤方式，这里把文本体裁作为显式的选择维度。实验设置：对每种语言训练并评测四个小型生成式语言模型，使用五类通用评测任务，覆盖语言能力、知识和推理能力，并逐语言分析各策略的影响及平均表现。结果与结论：把 register 选择与 WDS 结合后，评测表现优于单独使用任一策略，且这两类信号可以在多种语言之间泛化，为多语言数据过滤提供了一条新路径。这项工作延续了同一团队（图尔库大学等，Pyysalo、Laippala 等）此前关于 register 对预训练影响的研究（Register Always Matters）。录用情况：EMNLP 2026 Findings。具体数值需看全文，摘要未给出。",
+    "year": 2026,
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-01",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-01-02",
+    "paper_id": "arxiv:2505.14412",
+    "title": "PRL: Prompts from Reinforcement Learning",
+    "venue": "arXiv",
+    "topics": [
+      "reinforcement learning",
+      "summarization"
+    ],
+    "keywords": [
+      "prompt generation",
+      "reinforcement learning",
+      "few-shot",
+      "summarization"
+    ],
+    "link": "https://arxiv.org/abs/2505.14412",
+    "brief": "任务：自动 prompt 生成。好的 prompt 往往依赖专家直觉，且最有效的 prompt 常含人类难以察觉的细微语义线索，因此作者希望让模型自己学出 prompt。方法创新：提出 PRL (Prompts from Reinforcement Learning)，用强化学习训练一个 prompt 生成器（二手来源称其基于 Qwen2.5-7B-Instruct），在生成 prompt 前加入推理步骤。与 APE、EvoPrompt 等基于搜索或进化的方法不同，PRL 能产生训练中从未出现过的全新 few-shot 示例，而不是只在已有示例里挑选或改写。数据与基准：覆盖文本分类、文本简化 (simplification) 和摘要 (summarization) 三类任务。结果：分类任务上比 APE 高 2.58%、比 EvoPrompt 高 1.00%；摘要任务平均 ROUGE 比 APE 高 4.32、比 EvoPrompt 高 2.12；简化任务 SARI 比 APE 高 6.93、比 EvoPrompt 高 6.01，整体达到 SOTA。作者来自德国杜塞尔多夫海因里希·海涅大学 (Batorski、Kosmala、Swoboda)，代码已开源 (Batorskq/prl)。录用情况：检索结果称其被 EMNLP 2026 Findings 收录，但我没能在官方页面核实，因此 venue 暂记为 arXiv。",
+    "year": 2026,
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-01",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-01-03",
+    "paper_id": "arxiv:2606.03303",
+    "title": "LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks",
+    "venue": "arXiv",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "formal theorem proving",
+      "Lean 4",
+      "agentic framework",
+      "Lean-IMO-Bench"
+    ],
+    "link": "https://arxiv.org/abs/2606.03303",
+    "brief": "任务：自动形式化定理证明。LLM 的非形式数学推理很强，却很难直接写出能被 Lean 等形式语言机器验证的证明。方法创新：提出 LEAP，一个 agentic 框架，让通用基础模型而非专门训练的证明模型来做形式证明。它利用模型已有的非形式推理、指令遵循和迭代自我修正能力，把复杂问题拆成较小单元，用非形式 blueprint 衔接形式证明，并持续与 Lean 编译器交互、根据报错修改。基准：作者新构建 Lean-IMO-Bench，由 IMO 风格问题的 Lean 形式化组成，陈述简短但证明非常规、多步，难度跨度大，用来补充已趋饱和的基准。结果：在 2025 Putnam 竞赛上解出全部 12 题，与近期前沿形式数学模型的突破相当；在 Lean-IMO-Bench 上把通用 LLM 的一次性形式解题率从不足 10% 提升到 70%，超过金牌级专用 IMO 系统的 48%。研究级用途：自主形式化了若干开放组合问题的复杂证明，包括 Knuth 关于偶阶 Cayley 图 Hamiltonian 分解的一个关键子问题，并得到验证。作者包括 Po-Nien Kung、Linfeng Song、Chun-Liang Li、Simone Severini 等，机构我没能核实。录用情况未查到，按 arXiv 记录。",
+    "year": 2026,
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-01",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
