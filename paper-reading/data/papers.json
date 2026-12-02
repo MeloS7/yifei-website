@@ -9422,5 +9422,88 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-02-01",
+    "paper_id": "aclanthology:2026.findings-emnlp.2042",
+    "title": "Cross-lingual Self-Consistency for Multilingual Reasoning with Language Models",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Findings)",
+    "topics": [
+      "multilingual",
+      "reasoning",
+      "reinforcement learning",
+      "math"
+    ],
+    "keywords": [
+      "cross-lingual self-consistency",
+      "unsupervised RL",
+      "MGSM",
+      "multilingual reasoning"
+    ],
+    "link": "https://aclanthology.org/2026.findings-emnlp.2042/",
+    "brief": "任务：提升大模型在多语言场景下的推理能力。现有方法受限于多语言推理数据稀缺，对训练时没见过的语言泛化也差。数据与基准：在 MGSM（覆盖 10 种语言的数学应用题）上评测，另外还测了 3 个分布外（OOD）基准，具体名称摘要里没有给出。方法创新：提出一种无监督的强化学习方法，核心是 cross-lingual self-consistency，即同一道题的不同语言版本，模型应给出相同的最终答案，以此一致性作为奖励信号。这个方法不需要金标答案，也不需要平行数据，与依赖多语言监督数据或蒸馏英文推理轨迹的以往做法不同。实验结果：作者报告在 MGSM 的 10 种语言上平均提升最高达 21.7%，在训练中未出现的 MGSM 语言上平均提升 18.2%，在 3 个 OOD 基准上最高提升 6.2%。我没能读到全文，基座模型、基线和分语言明细未核实。录用：Findings of EMNLP 2026（Budapest，2026 年 10 月），作者 Ahmed Elhady、Eneko Agirre、Mikel Artetxe（机构页面未列出，未核实）。我认为有意思的点是用一致性替代标注，把 RL 的奖励来源从答案对错换成跨语言一致性，对低资源语言很有吸引力。",
+    "model": "Claude Sonnet 5.5",
+    "reasoning_effort": "low",
+    "date_added": "2026-12-02",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-02-02",
+    "paper_id": "arxiv:2601.08427",
+    "title": "Silence the Judge: Reinforcement Learning with Self-Verifier via Latent Geometric Clustering",
+    "year": 2026,
+    "venue": "arXiv",
+    "topics": [
+      "reinforcement learning",
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "Latent-GRPO",
+      "self-verifier",
+      "latent clustering",
+      "GRPO"
+    ],
+    "link": "https://arxiv.org/abs/2601.08427",
+    "brief": "任务：GRPO 类强化学习后训练中的奖励信号。规则校验器只适用于可验证领域，LLM-as-Judge 则昂贵且慢。方法创新：提出 Latent-GRPO，不用外部裁判，而是利用模型自身隐状态的几何结构：正确推理轨迹的最后一个 token 隐表示会聚成紧密的簇，错误轨迹则散落成离群点。具体做法是对每条 rollout 的末 token 隐状态做 L2 归一化，再用 Iterative Robust Centroid Estimation (IRCE) 通过高斯软加权迭代估计“真值质心”，奖励为到质心的负距离并归一化到 [0,1]，得到稠密、无需训练的奖励。数据与模型：用 GSM8K、MATH、Open-Platypus 训练，Qwen3-0.6B/1.7B/4B；留出评测包括 MATH-500、AIME24/25、MMLU、BBH。结果：表 1 中 GSM8K 上 0.6B/1.7B/4B 分别为 61.25%/73.88%/82.34%，高于 LLM-as-Judge 的 53.52%/64.20%/72.12%；Open-Platypus 4B 为 78.06% 对 65.21%；训练速度约快 2 倍。但留出集上优势有限，如 0.6B 平均 37.24，低于 Base 的 39.54，MATH-500 也低于 Base。作者来自 Meituan（含北大、哈工大实习合作者）。有报道称其列入 EMNLP 2026 主会长文，但我没在原文核实，故 venue 按 arXiv 记录。",
+    "model": "Claude Sonnet 5.5",
+    "reasoning_effort": "low",
+    "date_added": "2026-12-02",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-02-03",
+    "paper_id": "arxiv:2505.15291",
+    "title": "Hallucinate at the Last in Long Response Generation: A Case Study on Long Document Summarization",
+    "year": 2026,
+    "venue": "AACL 2026 (Long Paper)",
+    "topics": [
+      "summarization"
+    ],
+    "keywords": [
+      "hallucination",
+      "long document summarization",
+      "faithfulness",
+      "long-form generation"
+    ],
+    "link": "https://arxiv.org/abs/2505.15291",
+    "brief": "任务：长文档摘要中的幻觉定位，即长输出里不被原文支持的内容集中出现在哪里。数据与模型：主数据集为 Wikipedia，另用 arXiv、PubMed、GovReport 做跨领域检查（各抽 20 例），CNN/DM 用于和人工参考摘要对比；模型包括 Llama3.1-8B/70B-Instruct、Gemma3-12B、Qwen2.5-7B 和 GPT-4o mini。方法：这是一项分析研究，不提出新模型。作者用 MiniCheck-Flan-T5-Large 在原子事实粒度上判断忠实度，并定义敏感度指标：输出前四个五分位的平均忠实度减去最后五分位，越大说明结尾越不忠实。以往工作多关注输入位置的 lost-in-the-middle 或短输出，很少看幻觉在输出序列里的位置。发现：模型生成的摘要越到结尾越不忠实，长摘要敏感度 Llama3.1-8B 为 5.50、70B 为 5.25、Gemma3-12B 与 GPT-4o mini 均为 4.75，只有 Qwen2.5-7B 为 -0.50；输入拉长到 12K 时 Llama3.1-8B 标准摘要的敏感度升到 17.65；人工评测中 8B 长摘要的敏感度为 16.25；而人工参考摘要的忠实度是在中段下降后恢复，没有这种尾部衰减。人工核对 543 条原子事实，一致率 94.8%。另据摘要还测试了 BooookScore 等缓解方法，称分块方法并未根本解决问题，这部分未在原文核实。作者来自 Chung-Ang University 和 Adobe Research，录用于 AACL-IJCNLP 2026 长文，无奖项标记。",
+    "model": "Claude Sonnet 5.5",
+    "reasoning_effort": "low",
+    "date_added": "2026-12-02",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
