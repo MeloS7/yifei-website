@@ -9505,5 +9505,83 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-03-01",
+    "paper_id": "aclanthology:2026.emnlp-main.403",
+    "title": "ArgSum-X: A Structure-Aware Benchmark for Argument Summarization and Key Point Analysis",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "summarization"
+    ],
+    "keywords": [
+      "argument summarization",
+      "key point analysis",
+      "benchmark"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.403/",
+    "brief": "任务是论点摘要（argument summarization）：摘要既要保留语义内容，也要保留原文的论证结构，这是普通新闻式摘要容易丢掉的部分。论文提出新数据集 ArgSum-X，同时支持 argumentative text summarization（ATS）和 key point analysis（KPA）两个任务。数据集通过多阶段标注框架构建，采用 LLM 与人工混合标注，并划分质量层级（quality tiers），文中还给出了标注质量的详细分析。方法上的区别在于评测：作者提出覆盖结构、忠实度（faithfulness）和语义三个层面的综合评测框架，而不是只看 ROUGE 之类的表层相似度。在此基础上，作者对 structure-aware modeling 做了实证分析，指出论点摘要有其独特性质和难点。以往工作多把 ATS 与 KPA 分开处理，也缺少对论证结构的显式评估，ArgSum-X 把两者放进同一基准。需要说明：我只核对到论文摘要，摘要里没有给出具体的实验数字，所以这里不写模型得分。作者为 Zhiqiang Shi 和 Oana Cocarascu（后者我记得在 King's College London，未逐一核实机构）。该文收录于 EMNLP 2026 主会（Main Conference）。对做 summarization 评测和 argument mining 的人，这篇的价值主要在新数据集和结构感知的评测思路。",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-03",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-03-02",
+    "paper_id": "aclanthology:2026.emnlp-main.674",
+    "title": "Source-Grounded Semantic Reinforcement Learning for Low-Resource Target-Language Generation",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "multilingual",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "low-resource generation",
+      "cross-lingual reward",
+      "reference-free RL"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.674/",
+    "brief": "任务是低资源目标语言生成：平行数据稀缺，而高资源源语言的单语数据很多，却很难直接用于标准 SFT。论文提出 Source-Grounded Semantic Reinforcement Learning（SG-SRL），把源语言单语数据转成跨语言语义监督。具体做法分两步：先在源语言数据上做不需要参考答案的 RL，奖励是跨语言语义相似度；再做轻量的监督式恢复（supervised recovery）。作者发现直接优化该奖励会出现基于冗长的 reward hacking，恢复阶段能恢复流畅性、简洁性和任务格式，同时不会抹掉已学到的语义对齐。这和以往依赖平行语料的 SFT、或只做继续预训练的路线都不同。实验主要在中文到泰语生成上，SG-SRL 优于 cold-start SFT、仅源语言的 continued pretraining 和合成数据 SFT，人工偏好与不依赖训练的指标也支持这个结论。消融显示，语义保留与形式恢复由恢复数据和强度共同控制。另有中文到藏语的域内实验：没有可用的多语言 reranker 时，可以用对比学习训练的编码器充当奖励，同时也说明该框架依赖奖励模型的区分能力。摘要未给出具体分数，所以不写数字。作者包括 Zeli Su、Ziyin Zhang、Wentao Zhang 等，机构未核实。该文收录于 EMNLP 2026 主会（Main Conference）。",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-03",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-03-03",
+    "paper_id": "aclanthology:2026.emnlp-main.535",
+    "title": "Expanding the Solvable Frontier: Policy-Adaptive Curriculum Learning for Reasoning RL",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Main Conference)",
+    "topics": [
+      "math",
+      "reasoning",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "curriculum learning",
+      "GRPO",
+      "solvable frontier"
+    ],
+    "link": "https://aclanthology.org/2026.emnlp-main.535/",
+    "brief": "任务是推理强化学习中的课程学习（curriculum learning）。作者的出发点是：问题难度不是题目本身的静态属性，而取决于当前策略。超出当前策略能力的题目提供的学习信号很稀疏，而贪心解码已经能答对的题目，在 RL 中仍可能产生有信息量的随机轨迹。论文提出 PAD-Curriculum，一个面向 GRPO 的策略自适应课程框架，用学生模型自己生成的轨迹估计其不断变化的 solvable frontier。对当前已解出的题目，用一个冻结的更强 scorer 计算归一化的 Scorer-to-Student KL 差异来排序；尚未解出的题目先延后，等策略进步后再定期重新评估。与以往基于静态难度或静态 scorer 的课程方法相比，区别就在于难度估计随策略动态更新。实验在 GSM8K、MATH 和 NuminaMath-CoT 上进行，使用 Llama-3.1 和 Qwen3 模型。结果是相对标准 GRPO 以及课程学习/蒸馏基线都有一致提升，在更难的数学推理基准上提升尤其明显。分析还表明，自适应的差异估计比静态的 scorer 难度更有效。摘要没有给出具体数值，所以这里不写。作者包括 Guocong Li、Jian Wu 等，机构未核实。该文收录于 EMNLP 2026 主会（Main Conference）。",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-03",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
