@@ -9583,5 +9583,88 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-04-01",
+    "paper_id": "arxiv:2605.07579",
+    "title": "Your Language Model is Its Own Critic: Reinforcement Learning with Value Estimation from Actor's Internal States",
+    "year": 2026,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "RLVR",
+      "value estimation",
+      "internal states",
+      "POISE"
+    ],
+    "link": "https://arxiv.org/abs/2605.07579",
+    "brief": "任务是面向大推理模型的 RLVR（可验证奖励强化学习），尤其是多领域训练通用推理模型时的方差缩减问题。作者指出现有做法各有缺陷：GRPO 用同一 prompt 多条 rollout 的组均值作 baseline，baseline 越准，每个 batch 里不同 prompt 就越少；PPO 训练与策略同规模的 critic，训练成本大约翻倍。论文提出 POISE（Policy Optimization with Internal State Value Estimation），把模型自身前向传播中已经算出的内部状态当作价值模型：用一个轻量 probe 读取这些信号来预测 baseline，并与策略在线联合训练。为了保证梯度无偏，作者设计了 cross-rollout 构造，即用另一条独立 rollout 的内部状态来预测当前 rollout 的价值。实验在 Qwen3-4B 和 OLMo3-7B-Instruct-DPO 上，使用覆盖六个领域的可验证奖励语料。结果是 POISE 优于其他 RLVR baseline，训练更稳定；probe 的效果可以媲美单独的 LLM 规模价值模型，能泛化到多种任务，并且随策略变大仍然准确。作者为 Yunho Choi、Yohan Jo 等，arXiv 评论栏标注 Accepted to NeurIPS 2026（未查到更细的录用类别，机构未核实）。摘要没有给出具体提升数字。",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-12-04",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-04-02",
+    "paper_id": "arxiv:2611.05942",
+    "title": "Reward Budgeting Reduces Premature Convergence in Reinforcement Learning for LLM Reasoning",
+    "year": 2026,
+    "venue": "NeurIPS 2026",
+    "topics": [
+      "reinforcement learning",
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "reward budgeting",
+      "premature convergence",
+      "policy entropy",
+      "GRPO"
+    ],
+    "link": "https://arxiv.org/abs/2611.05942",
+    "brief": "任务是解决 LLM 推理 RL 训练过早进入平台期的问题：策略变尖锐后性能早早不再提升。以往工作把策略熵当作诊断和控制信号，但作者发现单纯提高熵并不能可靠改变最终的平台。论文用 sharpness factor κ 和有效版本 κ_eff 来分析 RL 隐含的目标策略，刻画奖励或优势差距如何转化成概率比差距。在此基础上提出 reward budgeting：一种即插即用的优势构造方式，给每个 prompt 分配固定的总奖励预算。对二值奖励和独立 on-policy rollout，其期望的未裁剪 score-function 更新恰好是一个有边际收益递减的有限 G 凹目标的梯度，答对的 rollout 越多，优势差距越小；对一般奖励则在正则条件下渐近成立一个 shifted log-mean 解释。这与以往靠保持熵来防止早熟收敛的思路不同，强调的是更新动力学。实验在 Qwen3-8B 和 Llama3.2-3B-Instruct 上，reward budgeting 稳定提升 RL baseline，在 AMC23 上最多 +12.50，在 AIME24 和 AIME25 上最多 +10.00。论文标注 Accepted to NeurIPS 2026，并提供了代码；作者为 Mengni Jia 等，机构未核实。",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-12-04",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-04-03",
+    "paper_id": "arxiv:2606.02465",
+    "title": "Learning When to Translate for Multilingual Reasoning",
+    "year": 2026,
+    "venue": "arXiv",
+    "topics": [
+      "multilingual",
+      "reasoning",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "multilingual reasoning",
+      "selective translation",
+      "GRPO",
+      "Luar"
+    ],
+    "link": "https://arxiv.org/abs/2606.02465",
+    "brief": "任务是多语言推理：推理语言模型（RLM）在英文上表现很强，但对非英文输入仍有明显差距，作者认为主要原因是模型对非英文输入的理解失败，而不是推理本身出错。把输入先翻译成英文可以缓解，但对每个输入都翻译会带来不必要的推理开销，因为模型直接理解原文时本来就能推理得很好。论文提出 Luar（Language Understanding Boundary-aware Reinforcement Learning），一个让 RLM 学会“何时该翻译”的强化学习框架：模型要么直接解原始输入，要么先对英文译文进行推理，训练信号鼓励只在“借助翻译明显优于直接推理”时才调用翻译。与以往无差别翻译或固定翻译流程的做法不同，Luar 让模型根据自己理解能力的边界选择性地调用 translator。实验在多个多语言推理基准上进行，Luar 超过各 training-based baseline，在低资源语言上收益尤其大；在 Qwen3-4B 上，平均准确率比标准 GRPO 高 8.4 个百分点。进一步分析显示，translator 调用集中在翻译确实有帮助的查询上，因此能降低推理成本。作者为 Deokhyung Kang、Hyounghun Kim，机构未核实；arXiv 页面标注为 preprint（v2），未查到录用信息，venue 记为 arXiv。",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "low",
+    "date_added": "2026-12-04",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
