@@ -9666,5 +9666,89 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "paper_id": "aclanthology:2026.findings-emnlp.1232",
+    "title": "M-GOAL: Toward Accurate and Language-Consistent Reasoning in LLMs via English-Only Post-Training",
+    "year": 2026,
+    "venue": "EMNLP 2026 (Findings)",
+    "topics": [
+      "multilingual",
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "multilingual reasoning",
+      "language consistency",
+      "model merging",
+      "GRPO"
+    ],
+    "link": "https://aclanthology.org/2026.findings-emnlp.1232/",
+    "brief": "任务：推理型语言模型继承了预训练中强烈的英语偏置，且英文-only 后训练会进一步放大，导致模型在非英语问题上既推理不准，又无法用查询语言输出推理链（accuracy 与 language consistency 双重失败）。本文系统研究英文-only 后训练下这两个目标的表现。基准：以 MGSM 为主，并在非数学推理任务以及非英语题目为原生撰写（而非翻译）的基准上验证。观察：SFT 主要提升语言一致性，但准确率提升有限甚至不稳定；GRPO 则大幅提升准确率，却牺牲语言一致性。已有的翻译式多语言 GRPO 虽能同时改善两者，但需要把推理后训练数据翻译成多种语言，带来翻译噪声和信息损失。方法创新：作者发现 SFT 学到的语言一致性能力与 GRPO 学到的准确率能力在模型参数更新空间中近似正交，于是提出 M-GOAL——把同一基座上训练的英文 LoRA-SFT adapter 与英文 GRPO checkpoint 合并，不需要任何翻译的推理监督。结果：MGSM 准确率从 39.1 提升到 57.8，语言一致性从 17.1 提升到 75.2；该合并优于顺序训练，合并系数还提供了一条可调的 accuracy–consistency 前沿操作点，并且结论在数学之外和原生多语言基准上同样成立。结论是多语言推理后训练未必需要多语言后训练数据。作者：Dingyuan Dai, Yuxi Chen, Jiayuan Wang（机构未能从 ACL Anthology 页面确认）；发表于 Findings of EMNLP 2026。",
+    "id": "2026-12-05-01",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-05",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "paper_id": "arxiv:2603.21065",
+    "title": "LongCat-Flash-Prover: Advancing Native Formal Reasoning via Agentic Tool-Integrated Reinforcement Learning",
+    "year": 2026,
+    "venue": "arXiv",
+    "topics": [
+      "math",
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "Lean4",
+      "theorem proving",
+      "agentic RL",
+      "HisPO"
+    ],
+    "link": "https://arxiv.org/abs/2603.21065",
+    "brief": "任务：用大模型在 Lean4 中做原生形式化推理（native formal reasoning），即从非形式化数学题出发完成自动形式化（auto-formalization）、草图（sketching）与证明（proving）。本文发布 560B 参数的开源 MoE 模型 LongCat-Flash-Prover（美团 LongCat 团队），通过 agentic tool-integrated reasoning（TIR）调用 Lean 检查器。基准：MiniF2F-Test、ProverBench、PutnamBench 等。方法创新有三点：一是把形式化推理拆成三种独立能力，并用 Hybrid-Experts Iteration Framework 扩充高质量任务轨迹，包括由非形式题生成形式化命题、由命题直接生成整篇证明、以及生成 lemma 风格草图；二是在 agentic RL 阶段提出 Hierarchical Importance Sampling Policy Optimization（HisPO），在序列和 token 两个层级用 gradient masking 处理策略陈旧（policy staleness）和训练/推理引擎不一致问题，以稳定 MoE 模型的长程训练；三是加入定理一致性与合法性检测，防止模型通过引入虚假公理等方式 reward hacking。结果：在开源权重模型中刷新 SOTA，MiniF2F-Test 上仅用每题 72 次推理预算就达到 97.1% 通过率，ProverBench 解出 70.8%，PutnamBench 在每题不超过 220 次尝试下解出 41.5%，样本效率很高。该工作目前是 arXiv 预印本，未查到具体会议录用信息。对想了解大规模 MoE 上长程 agentic RL 如何稳定训练、以及如何在可验证奖励中防止作弊的读者很有参考价值。",
+    "id": "2026-12-05-02",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-05",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "paper_id": "arxiv:2602.02377",
+    "title": "ProofVerifier: A Scalable, Diversity-Driven Framework for Natural-Language Proof Verification",
+    "year": 2026,
+    "venue": "arXiv",
+    "topics": [
+      "math",
+      "reasoning",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "proof verification",
+      "reward model",
+      "verifier RL",
+      "data pipeline"
+    ],
+    "link": "https://arxiv.org/abs/2602.02377",
+    "brief": "任务：大模型在有可验证答案的数学题上已经很强，但许多高阶数学题是证明题，需要评判整篇自然语言证明是否正确，而 RLVR 依赖的简单答案匹配在这里失效。本文（arXiv 标题已由早期版本 Proof-RM 更名为 ProofVerifier，当前标注 Under review）关注如何训练可扩展、泛化好的证明验证器。难点在于缺少大规模、多样且可信的 question-proof-check（QPC）三元组。方法创新：首先构建一个人工审核、LLM 辅助的数据管线，通过系统性地变化题目来源、生成策略和生成模型，产出覆盖多难度、多语言风格和多种错误类型的题目-证明对，并用多 LLM 一致性加分层人工审核获得准确的正确性标签。其次，用这些数据训练生成式证明验证器，并引入辅助的 fluency filter 与 balanced token weighting，来稳定二元奖励下的长文本验证 RL 训练。结果：验证器在不同证明风格下提升了证明判断准确率，并能为测试时选择（test-time selection）提供有用指导。整体贡献是一套面向自然语言证明验证的实用数据与训练框架，可用于给证明型数学题提供奖励信号。作者包括 Haotong Yang, Zitong Wang, Shijia Kang 等（机构未能确认）。目前为预印本，未查到会议录用信息，具体数字请以论文为准。",
+    "id": "2026-12-05-03",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-05",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
