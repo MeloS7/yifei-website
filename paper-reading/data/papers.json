@@ -9750,5 +9750,88 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-06-01",
+    "paper_id": "arxiv:2601.21225",
+    "title": "MGSM-Pro: A Simple Strategy for Robust Multilingual Mathematical Reasoning Evaluation",
+    "year": 2026,
+    "venue": "IJCNLP-AACL 2026 (Main Conference)",
+    "topics": [
+      "multilingual",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "MGSM-Pro",
+      "robustness",
+      "low-resource languages",
+      "GSM-Symbolic"
+    ],
+    "link": "https://arxiv.org/abs/2601.21225",
+    "brief": "这篇论文关注多语言数学推理评测的稳健性问题。GSM-Symbolic 已经表明，同一道题换名字、换数字后模型成绩波动很大，但这一现象只在英语上被研究过。作者构建了 MGSM-Pro，它在 MGSM 和 AfriMGSM 的基础上沿用 GSM-Symbolic 的思路，为每道题生成五个实例，变化人名、数字以及无关上下文（参考 GSM-IC），题量从 248 扩展到 1,240。覆盖九种语言：英语、中文、法语、日语四种高资源语言，以及斯瓦希里语、阿姆哈拉语、伊博语、约鲁巴语、契维语五种低资源语言。构建流程是先在英语中写模板，用 Gemini 2.0 Flash 翻译，再经母语者和自动对齐检查校验。与以往只报告单次实例准确率的多语言基准不同，这里强调对同一题的多个实例取平均。实验发现：低资源语言在数字变化的实例上掉点明显，在高资源语言上稳健的模型在低资源语言上不一定稳健；Gemini 3.0 Pro 最稳，在无关上下文设置下平均只掉约 1.8 个点，DeepSeek V3 掉 4.7，GPT-OSS 120B 掉 4.0，而除 Gemini 3.0 Pro 外的所有模型在另一种数字扰动设置下至少掉 6.5 个点。单实例评测会让排名不稳定，例如 Gemini 2.5 Flash 在平均五个实例后从第 3 掉到第 7。作者建议每道题至少评测五个数字变化实例，扩到十个收益很小。作者来自 McGill University、Mila、Masakhane 等机构，论文被 IJCNLP-AACL 2026 主会接收。",
+    "model": "Claude Sonnet 5.5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-06",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-06-02",
+    "paper_id": "arxiv:2611.03627",
+    "title": "Not All Reasoning Generalizes: A Case Study on Learning Generalizable Reasoning Strategies in RLVR",
+    "year": 2026,
+    "venue": "arXiv",
+    "topics": [
+      "reinforcement learning",
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "RLVR",
+      "out-of-distribution generalization",
+      "reasoning strategies",
+      "GRPO"
+    ],
+    "link": "https://arxiv.org/abs/2611.03627",
+    "brief": "这篇论文研究 RLVR（可验证奖励强化学习）在什么情况下无法泛化到分布外。任务是一个受控的“逆函数”题：给定非双射的字符串函数 f 和输出 y，模型要找出所有满足 f(x)=y 的数字串 x，并由代码验证器打分。训练集含 18 个函数、5 万个任务，保留 6 个函数做测试，基座模型是 Qwen2.5-7B-Instruct，用 GRPO 加 DAPO 式过滤训练。它扩展了此前基于函数组合的合成任务，但与只看准确率的工作不同，作者把推理策略分类为“推导（derivation）”和“暴力枚举（brute-force）”，并用 bits-per-token 的视角解释为什么只看结果的奖励会偏向推导。分布外设置包括更多答案、更长输出、二者组合和长度变化。结果显示：单任务训练的模型分布内准确率约 91%，但在更难的分布外集合上推导比例从 85% 降到 50% 以下，在长度变化设置下准确率只有 6%。把双射逆函数任务按 1:1 混合训练后，长度变化设置的准确率升到 25.2%，推导比例升到 91.6%；多次运行下准确率为 5.3±1.0% 对 21.7±3.5%。3:1 混合推导使用最多，但 1:1 准确率最高。零样本数学六个基准平均从 35.1%（基座）、35.9%（单任务）提升到 39.8%（混合）。结论是泛化来自训练数据间接引导模型学到可迁移的策略。作者来自 UIUC（Ziqi Pang、Yu-Xiong Wang），暂未查到录用信息，代码已开源。",
+    "model": "Claude Sonnet 5.5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-06",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-06-03",
+    "paper_id": "arxiv:2608.26334",
+    "title": "ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving",
+    "year": 2026,
+    "venue": "arXiv",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "theorem proving",
+      "Lean 4",
+      "evolutionary search",
+      "proof reuse"
+    ],
+    "link": "https://arxiv.org/abs/2608.26334",
+    "brief": "这篇论文关注神经定理证明器能否跨问题保留已验证的进展。作者提出 ProofEvolve：冻结 LLM，不更新权重，而是演化 Lean 4 的证明 DAG（由 tactic 状态组成的 AND-OR 图）。LLM 负责提出分解、修复和 schema 重组，Lean kernel 对每一步转换做接受或拒绝。有两个新机制：一是 verified closure，即根据已被 kernel 接受的子目标计算适应度，使未完成的证明也能被排序；二是持久化的 schema 库，保存经 kernel 检查的已闭合子 DAG，供后续问题复用，另外用 MAP-Elites 式存档保持结构多样性。相比 LEAP 只在单个目标内共享引理、AlphaProof 把经验存进权重，ProofEvolve 在推理时结合 verified closure 与带类型的 schema 重组。评测使用 PutnamBench、IMO-LeanProofBench（60 题）和 CombiBench，另用互不相交的 Lean Workbook 切分（744 个定理）测跨问题复用，基座为 Claude Opus 4.8，并用 Qwen3.5-397B-A17B-FP8 做开源模型研究。平均解题率为 57.8%，高于 LEAP 的 50.5%、Hilbert 的 45.9%、AxProver 的 37.1%、Aristotle 的 32.8% 和 ReAct 的 25.7%；分基准为 Putnam 71.2%、IMO-Lean 53.3%、Combi 49.0%。在 Lean Workbook 上复用自己生成的 5,546 条已验证证明，比零样本提高约 4 个点，而从同一库随机检索则没有提升。作者来自 University of Virginia 与 Meta AI，暂未查到录用信息。",
+    "model": "Claude Sonnet 5.5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-06",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
