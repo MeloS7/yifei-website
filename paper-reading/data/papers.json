@@ -9833,5 +9833,85 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-07-01",
+    "paper_id": "arxiv:2606.19399",
+    "title": "VERITAS: Verifier-Guided Proof Search for Zero-Shot Formal Theorem Proving",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "Lean 4",
+      "theorem proving",
+      "proof search",
+      "verifier feedback"
+    ],
+    "link": "https://arxiv.org/abs/2606.19399",
+    "brief": "任务是在 Lean 4 + Mathlib 中做零样本（不训练、不微调）的自动定理证明。作者指出现有 LLM 证明器把 Lean 验证器的输出压缩成通过/不通过，浪费了错误位置、已验证的部分证明和剩余 goal 等丰富信息。VERITAS 的设计原则是让验证器报告流入搜索的每个阶段。评测基准是 miniF2F（validation 243 题用于调设计，test 244 题只跑一次出全部数字），次要评测为 CombiBench（55 道组合数学题），检索库为 176,873 条 Mathlib 声明。方法分两阶段：Phase 1 做 N=5 的 best-of-N 并批量交给 Lean 验证；Phase 2 仅对失败的定理做树搜索，把失败证明中已验证的前缀变成新的搜索状态，并带上 Lean 自己的 goal。系统包含 Tactician（LLM，每次扩展写 K=6 个 tactic 块）、Critic（给状态打分并对低概率定理分配更小预算）、基于 BM25 的 Retriever、按 goal 语法选择六种证明策略的规则式 Strategist，以及 linarith/nlinarith/omega/simp 等固定自动化步骤。论文还证明了单调性命题：最终解出集合是 Phase 1 解出集合的超集，因此收益可归因于搜索。实验中在同一 harness 内重实现 COPRA、Reflexion、DSP+ 三类基线。用 Haiku 5.5 时 VERITAS 解出 212/244（86.9%），best-of-5 为 71.7%，COPRA 风格 85.7%；用 GPT-6 Luna 时 202/244（82.8%），超过 COPRA 的 79.1%（p=0.004）。搜索成本只有 0.77/1.36 美元，基线为 2.3–3.5 美元，LLM 调用数 400–540 次，基线 1,300–4,900 次。消融显示去掉 Lean 错误反馈会少解 4–5 题。CombiBench 上从 10 题提升到 17 题。作者来自 Vanderbilt University（含 Amazon 的作者），论文暂无录用信息，为 arXiv 预印本（v2，2026-11-21）。作者自陈局限：只用了一个主基准、两个闭源模型，且部分 miniF2F 形式化命题本身有误。",
+    "year": 2026,
+    "venue": "arXiv",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-07",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-07-02",
+    "paper_id": "arxiv:2609.10445",
+    "title": "Building Multilingual Bridges: Data Mixing as the Pillar of Generalization for In-Language Reasoning",
+    "topics": [
+      "multilingual",
+      "reasoning"
+    ],
+    "keywords": [
+      "in-language reasoning",
+      "data mixing",
+      "Tiny Aya",
+      "multilingual SFT"
+    ],
+    "link": "https://arxiv.org/abs/2609.10445",
+    "brief": "任务是让推理型语言模型用用户提问的语言来思考（作者称 L2 reasoning），而不是默认切回英文推理。工作以数据为中心，研究 SFT 数据的构成与调度，基座是 3.35B 的 Tiny Aya（扩展到 32K 上下文），最终得到覆盖 45 种语言的 Tiny Aya L2-Thinker，摘要称在 60 种语言上 L2 推理率超过 93%。数据分三类：英文推理（AM-Thinking 提示配 gpt-oss-120b 轨迹）、多语言推理（把英文长轨迹用 command-a-translate 和 DeepSeek-V3 翻译成 44 种语言，每种约 5K 条）、以及约 490 万条空 thinking 块的多语言非推理指令数据。评测覆盖 MGSM、PolyMath（数学）、GlobalPIQA、Macaron-MCQ（文化推理）、Marco-Bench-MIF 与 MIST-OEG，指标含准确率、用 FastText/GlotLID 判定的 L2 推理率，以及 4-gram 重复率（循环生成的代理指标）。与以往的区别：不靠推理时强制语言前缀、不做模型合并或顺序适配，而是直接用翻译后的长轨迹和双模式数据混合训练，且没有 RL 阶段。主要结果：L2-Thinker 在 MGSM 上准确率 68.0、L2 率 96.5%，而同数据训练的英文版本 L2 率只有 0.8%；训练语言数从 1 种、2 种区域到全部时，未见语言的 MGSM L2 率从 14 升到 35 再到 60。加入约 10% 非推理数据可把未见语言的 L2 率从 46% 提到 89%、准确率从 49% 提到 67%，最佳比例约 20–30%。诚实的局限是：在 PolyMath 上 Qwen3.5-4B 加 user-prefix 强制达到 40.3，远高于本文的 11.1，作者将差距主要归因于缺少 RL。作者来自 Cohere Labs，暂无录用信息，为 arXiv 预印本，模型权重和多语言推理数据集已发布到 Hugging Face。",
+    "year": 2026,
+    "venue": "arXiv",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-07",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-07-03",
+    "paper_id": "arxiv:2605.30788",
+    "title": "XLGoBench: Detecting cross-lingual skill gaps with algorithmic tasks",
+    "topics": [
+      "multilingual",
+      "reasoning"
+    ],
+    "keywords": [
+      "cross-lingual gap",
+      "synthetic benchmark",
+      "algorithmic tasks"
+    ],
+    "link": "https://arxiv.org/abs/2605.30788",
+    "brief": "任务是检测 LLM 在不同语言之间的能力差距。现有多语言评测多依赖翻译基准或 LLM 裁判，翻译误差和评分噪声会污染结论。XLGoBench 的基准是一组新构建的合成算法任务，同一个底层任务在多种语言中运行，因此跨语言可比。作者强调四个设计目标：跨语言可比（commensurate）、可扩展（复杂度可调）、可量化（有客观正确性判据，无需 LLM 裁判）、透明（由简单模板生成，便于审计翻译错误）。方法上的创新在于，不去翻译已有的知识类或推理类基准，而是用模板化的算法任务把语言因素与任务难度、知识储备分离。论文还有一个概念性观点：不同语言上的表现差异是存在跨语言能力差距的充分条件，但不是必要条件，也就是说各语言得分相同并不能证明没有差距。作者报告该基准在若干最先进模型上暴露出持续存在的跨语言差距。论文正文加附录共 8+37 页，作者为 Purvam Jain、Preethi Jyothi、Vihari Piratla、Suvrat Raju，摘要页未列出机构，暂无录用信息，为 arXiv 预印本（2026-05-29）。说明：这篇的 HTML 版本无法获取，本简报只依据摘要页，具体语言集合、任务族、被测模型和关键数字我没有核实，所以没有写数字。",
+    "year": 2026,
+    "venue": "arXiv",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "standard",
+    "date_added": "2026-12-07",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
