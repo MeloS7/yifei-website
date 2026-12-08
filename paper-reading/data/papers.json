@@ -9913,5 +9913,87 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-08-01",
+    "paper_id": "arxiv:2611.12825",
+    "title": "MaxIM: Maximally Informative Incremental Summarization via Reinforcement Learning",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "summarization",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "incremental summarization",
+      "bounded memory",
+      "mutual information",
+      "reward shaping"
+    ],
+    "link": "https://arxiv.org/abs/2611.12825",
+    "brief": "任务是面向流式长交互历史的容量受限增量摘要（incremental summarization），即在固定 token 预算内持续更新工作记忆，以服务下游冻结行动智能体的决策。以往依赖启发式记忆缓冲或仅用稀疏终端任务奖励做强化学习（RL）的方法，在长程更新中面临严重的信用分配瓶颈，而 SFT 容易在多轮更新中累积暴露偏差。作者提出 MaxIM（Maximally Informative Incremental Memory），将增量摘要形式化为信息论约束下的奖励塑形问题。基于值函数次优界分析，方法设计了两项互补的稠密步级互信息（PMI）塑形奖励：predictive sufficiency 通过预测未来任务相关目标的变分下界提升下游效用；recursive consistency 通过最大化摘要与已观测历史间的互信息来保证事实忠实度、抑制幻觉。二者由一个在合成数据上离线训练的统一非对称 critic 计算，推理期零额外开销，且无需昂贵的人类偏好标注，并结合训练中期的余弦退火将优化重心平滑过渡回任务奖励。评测在两个新构建的流式基准上进行：arXiv Scientific Reading（2,196 篇近期 ar5iv 论文、25 个 500-token 分块、Abstain-MCQ 与早期章节压力测试）和 WildChat Multi-Turn User Simulation（基于 10 键 JSON 信念状态的闭环多轮对话，测试集 500 组）。实验基于 Gemini 2.5 Flash 并由跨家族 GPT-4.1 评审：在 arXiv（K=500 预算）上 MaxIM 达到 66.39% Abstain-MCQ 准确率，较 Task-Only RL（54.44%）和 MemAgent RL（52.90%）分别提升 11.95 和 13.49 个百分点，弃答率降至 32.0%，早期章节压力测试领先 Task-Only 50.6% 相对增幅；即便在 K=100 预算下（34.26%）也超过 Prompt-Only 在 K=500 下的表现（31.30%）。在 WildChat 上，MaxIM 是唯一在所有指标上超越无记忆基线的方法，将矛盾率降至 4.27%（较 MemAgent 下降 54%），长对话（T≥10）偏好保持提升 +0.30。作者来自 Google Research、Google DeepMind 与 Noetive，本文被 NeurIPS 2026 主会录用（Poster）。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-08",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-08-02",
+    "paper_id": "arxiv:2611.11901",
+    "title": "Adaptive Entropy-Sparing for Efficient Reasoning",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "reinforcement learning",
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "efficient reasoning",
+      "overthinking",
+      "high-entropy tokens",
+      "GRPO"
+    ],
+    "link": "https://arxiv.org/abs/2611.11901",
+    "brief": "任务是缓解大型推理模型（LRMs）在链式思维推理中的“过度思考（overthinking）”问题，即在保持甚至提升推理准确率的同时压缩冗长低效的思维链。以往基于 RL 的高效推理方法往往对长序列施加全局统一的长度惩罚，导致信用混淆（credit confounding）——无法区分关键推理步骤与冗余验证分支，从而在缩短长度时损伤准确率。作者通过对推理轨迹的实证分析发现，高熵 token 往往对应模型重新进入验证或无效分叉的表面转折点，并建立局部熵与残余推理长度的理论关联。基于此，论文提出基于 GRPO 的后训练方法 Adaptive Entropy-Sparing（AES）：首先按轨迹内分位数阈值（q=0.9，即前 10% 高熵位置）自适应识别高熵 token；其次依据正确性与长度将同组采样轨迹分为三类，完全保留“正确且简洁”及“错误”轨迹的原始优势信号；仅对超过组内最短正确参考长度 T_ref 的“正确但冗长”轨迹，对其超出 T_ref 后缀区间内的高熵 token 施加结合轨迹超长程度与后缀位置的层级优势惩罚，同时保护 T_ref 之前的高熵探索 token。实验在 DeepSeek-R1-Distill-Qwen-1.5B（R1-1.5B）与 R1-7B 上覆盖 8 个基准，包括数学推理（GSM8K、MATH-500、AMC、OlympiadBench）、竞赛数学（AIME24、AIME25）及域外推理（LSAT、GPQA），对比 Efficient Reason、LC-R1、Laser、ThinkPrune、Thinkless、GRPO-LEAD 和 VeriThinker 等基线。结果显示，在四个数学基准上 AES 将 R1-1.5B 和 R1-7B 的平均长度分别压缩 52.9% 和 46.7%，同时平均准确率分别提升 3.8%（64.9%→68.7%）和 1.1%（74.1%→75.2%）；在竞赛与域外基准上，R1-1.5B/7B 平均长度分别减少 52.4%/48.9%，准确率提升 2.9%/2.0%（如 R1-7B 在 AIME25 上由 37.3% 升至 38.4% 且长度减半，GPQA 提升 2.4%）。消融实验表明，随机选 token 惩罚会使 MATH-500 准确率由 91.7% 跌至 88.5%，验证了高熵筛选与层级缩放的有效性。作者来自哈尔滨工业大学（深圳）与深圳河套学院（Shenzhen Loop Area Institute），本文被 NeurIPS 2026 主会录用（Poster），代码已开源。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-08",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-08-03",
+    "paper_id": "arxiv:2602.05216",
+    "title": "Semantic Search over 9 Million Mathematical Theorems",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Evaluations and Datasets Track)",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "theorem retrieval",
+      "semantic search",
+      "mathematical information retrieval",
+      "RAG"
+    ],
+    "link": "https://arxiv.org/abs/2602.05216",
+    "brief": "任务是构建面向科研级数学知识的大规模语义定理检索系统（TheoremSearch），解决现有 Google Scholar 或 arXiv 搜索只能返回整篇论文、无法精准定位具体定理/引理/命题/推论的痛点，同时服务人类数学家与定理证明智能体。作者首先构建了目前公开规模最大的科研级定理语料库：通过 plasTeX 节点树解析、定制 LaTeX 日志编译与正则兜底三级流水线，从 arXiv 八个学科大类（math、stat、cs 等）及 ProofWiki、The Stacks Project、HoTT Book 等七个开源数学库中共抽取 920 万条定理陈述（含 328 万条 Lemma、286 万条 Theorem、207 万条 Proposition 和 103 万条 Corollary）。方法上的核心创新在于不直接嵌入符号密集的原始 LaTeX，而是结合论文引言等上下文由 LLM 为每条定理生成简短的自然语言“slogan”描述，再使用指令微调的稠密向量模型编码，并配合 4096-bit 二值量化 HNSW 初筛与余弦/交叉编码器精排的两阶段检索架构，使单次查询端到端延迟控制在约 3 秒（对比 LLM 联网检索需 60 秒以上）。评测依托三位专业数学家盲写并经双阶段校验的 111 条真实数学查询集（覆盖代数几何、分析、PDE 等 14 个 arXiv 方向），对比 Google Search、arXiv Search、ChatGPT 5.2（w/ Search）和 Gemini 3 Pro。结果显示，Qwen3-8B 向量模型结合 slogan 检索在定理级/论文级 Hit@20 达到 45.0%/56.8%，引入 Qwen3-Reranker-0.6B 后进一步升至 45.0%/63.1%（定理级 Hit@1 18.9%，MRR@20 27.0%），全面超越论文级基线 Google Search（Hit@20 37.8%）、Gemini 3 Pro（27.0%）和 ChatGPT 5.2（19.8%），而直接嵌入 LaTeX 的 Gemma 0.3B 仅得 9.0%/13.5%。消融证实引入论文引言上下文（Hit@10 从 65.8% 升至 73.7%）与更强的 slogan 生成模型（Claude Opus 4.5 达 Hit@20 84.2%）能显著提升效果；在 RAG 案例研究中，接入该库可纠正 Claude Opus 4.5 在 KSBA 紧化边界问题上的幻觉论证并给出准确引文。项目已开放网页检索、Hugging Face 数据集、REST API 与面向 AI Agent 的 MCP 服务器。作者来自 University of Washington（Math AI Lab 等），本文被 NeurIPS 2026 Evaluations and Datasets Track 录用。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-08",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
