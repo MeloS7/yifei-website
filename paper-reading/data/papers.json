@@ -9995,5 +9995,85 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-09-01",
+    "paper_id": "arxiv:2608.07437",
+    "title": "Fisher-R1: Training LLM Agents for Reliable Hypothesis Testing",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Oral)",
+    "topics": [
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "hypothesis testing",
+      "agentic RL",
+      "DAPO",
+      "statistical reasoning"
+    ],
+    "link": "https://arxiv.org/abs/2608.07437",
+    "brief": "任务是面向科学数据分析的端到端统计假设检验（hypothesis testing）：给定科学假设与真实 CSV 数据集，LLM 智能体需在沙盒中编写并执行 R 代码、选择合适的统计检验方法、计算 p-value 并给出拒绝或不拒绝原假设的结论。以往数据分析智能体虽然常能写出可运行代码，却极易因忽视数据分布、配对结构或混杂假设而犯隐蔽的统计推断错误，而现有基准很少检验所报告 p-value 的统计有效性。为此，作者首先构建了新基准 P-Bench，包含 425 个源自顶级期刊与经典教材、覆盖经济学、生物学与医学的开放式真实假设检验任务，分为 P-Easy 与 P-Hard 两个子集，并以结论正确率（Raw）及双侧 z-score 误差满足 |Δz|<0.5 的严格准确率（Strict）双重评测。方法上，论文提出 Fisher-R1 训练流程：先按“方法×场景×样本量×效应量×提示风格×随机种子”六维笛卡尔网格自动合成带精确参考答案的模拟任务，通过过滤专家轨迹做 SFT 冷启动，再在可执行 R 环境中采用 DAPO（非对称裁剪 [0.20, 0.28] 与动态采样）进行多轮强化学习。其核心创新在于分布无关的 Fisher reward：在格式与代码可执行硬门控下，将 p-value 映射为双侧标准正态 z-score 并以指数衰减核（权重 0.9）联合结论一致性（权重 0.1）构造可验证统计奖励。基于 Qwen2.5-Coder-7B/14B 的实验表明，Fisher-R1-14B 在 P-Hard 上取得 65.8% Raw pass@1 与 33.0% Strict pass@1（pass@3 达 45.5%），全面超越 GPT-5.4（30.5% Strict pass@1）、DeepSeek-V4-Pro（26.3%，平均单次成功率相对提升 21%、难题最高提升 26%）、GPT-OSS-120B 与 Qwen3-32B；7B 版本也在 P-Easy Strict pass@1 从 36.3% 跃升至 65.7% 且多次运行方差显著收窄。消融实验证实 SFT 热启动与 DAPO 缺一不可，语义嵌入相似度检验也排除了训练记忆。作者来自 Stanford University 与 University of Wisconsin–Madison（含 James Zou 团队），本文入选 NeurIPS 2026 Oral，模型与 P-Bench 已开源。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-09",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-09-02",
+    "paper_id": "arxiv:2607.18264",
+    "title": "MUX: Continuous Reasoning via Multiplexed Tokens",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Spotlight)",
+    "topics": [
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "continuous latent reasoning",
+      "multiplexed tokens",
+      "lossless superposition",
+      "parallel search"
+    ],
+    "link": "https://arxiv.org/abs/2607.18264",
+    "brief": "任务是高带宽、紧凑的连续潜空间推理（continuous latent reasoning），旨在突破自然语言思维链（CoT）逐子词串行展开带来的计算与推理长度瓶颈。以往潜空间推理方法（如 Coconut、CODI、SIM-CoT）或仅依赖全局答案监督、或需要额外自回归解码器做局部对齐，容易出现潜表示坍缩（latent collapse）与捷径学习。作者提出 MUX 框架，核心创新在于将离散推理轨迹切分为局部片段，并通过“位置加权线性叠加（multiplexing）”蒸馏为固定维度的连续复用 token，无需辅助自回归解码器。作者在理论上证明了无损复用的充要条件（子集和分离度 E(α)>0）：只要采用满足无碰撞条件的位置权重（如合适的几何衰减），单个连续 token 就能无损编码整段离散子词并支持完全解复用（demultiplexing），从而根除潜表示坍缩；理论分析还表明复用 token 天然支持在有限步数内并行展开多条搜索分支。实验在 4 个语言模型（GPT-2、LLaMA 3.2 1B/3B、LLaMA 3.1 8B）共 32 组数学推理设置上进行，训练集采用 GSM8K-AUG 与自然语言版 GSM8K-AUG-NL，评测涵盖域内 GSM8K 与域外 SVAMP、GSM-Hard、MultiArith，并在需并行搜索的有向图任务 MNNS 与新构建的 Game of 24 基准上验证。结果显示，在 GPT-2 上 MUX 于 GSM8K-AUG 达 48.1%（超 SFT-CoT 的 44.1% 与 CODI 的 43.7%），在 LLaMA 3.1 8B 上达 68.1%（超越 SIM-CoT 的 64.1% 与 CODI 的 61.1%），结合 Jacobi 迭代后 LLaMA 1B 在 GSM8K-AUG-NL 达 57.2% 超过 SFT-CoT（53.2%）；在并行搜索任务上，MUX 在 MNNS 达 99.6%、Game of 24 达 88.7%，领先 Coconut（92.8%/78.6%）与 CoT2（98.9%/85.0%）。消融与探针实验验证了局部复用损失、随机分块与几何位置加权的关键作用。作者来自 AITHYRA、EPFL、University of Michigan、University of Oxford、TU Wien 与 KAIST（含 Michael Bronstein 等），本文入选 NeurIPS 2026 Spotlight，代码已开源。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-09",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-09-03",
+    "paper_id": "arxiv:2611.11027",
+    "title": "MoTo: Mixture of Tokenizers Towards Fair Multilingual Language Modeling",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Spotlight)",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "multilingual tokenization",
+      "mixture of tokenizers",
+      "superset vocabulary",
+      "tokenizer parity"
+    ],
+    "link": "https://arxiv.org/abs/2611.11027",
+    "brief": "任务是面向公平多语言大语言模型的分词器设计与预训练，解决现有以英语为主导的单一整体式分词器（monolithic BPE）对形态复杂语言和非拉丁文字过度切分、序列冗长及信息密度下降的“分词器税（tokenizer tax）”问题。以往改进方案通常仍在同一共享词表与全局正则预分词框架下调整采样或合并频率（如 mBPE、Parity-Aware BPE），难以兼顾不同文字系统的排版与构词特性，且难以事后扩展新语言。作者提出模块化分词框架 MoTo（Mixture of Tokenizers）：为每种语言独立训练专属 BPE 分词器，允许各自采用语言感知的预分词规则（如为法语保留 l'école 省音整体）、独立归一化策略与词表配额，再通过词表并集与跨语言共享 token 去重构建统一的超集词表（superset vocabulary），推理与训练时按文档语言 ID 路由至对应分词器并映射到共享全局 ID 空间，无需改动 Transformer 模型架构。作者先在 21 种语言可控多语言文字加法任务（3.1M 参数模型、仅 1,999 词表超集）中验证，随后在 100B 词元多语言语料（40B FineWeb-Edu 英语 + 60B FineWeb2-HQ 20 种语言）上从零预训练约 1B 非嵌入参数的 Llama 3.2 风格模型（21×8K 专有词表去重后超集仅 119,716 词元，呈次线性增长），在 MultiBLiMP、Okapi HellaSwag、XCOPA、XStoryCloze、PAWS-X、XWinograd、XNLI、TokSuite 及 7 项英语常识基准上对比 Llama-3.2、mBPE-GPT4、mBPE-Boundless、Parity-Aware BPE 与 ByT5。结果表明，尽管 MoTo 仅分配给英语 8K 词表，仍在英语基准上保持领先（平均相对 Llama-3.2 提升 +0.54 个百分点），并在跨 6 种文字系统的 21 种语言中于 18 种语言取得一致提升，其中波斯语、中文、日语及土耳其语、越南语等非拉丁或低占比语言增益最显著；在 FLORES+ 平行句评测中，MoTo 将相对英语的平均 token 成本从 Llama-3.2 的 1.60 降至 1.35（16K 版降至 1.21），句级跨语言基尼系数由 0.082 降至 0.045。作者来自 University of Toronto 与 Vector Institute（Gül Sena Altıntaş 与 Colin Raffel），本文入选 NeurIPS 2026 Spotlight，模型、分词器与代码均已开源。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-09",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
