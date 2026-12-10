@@ -10075,5 +10075,86 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-10-01",
+    "paper_id": "arxiv:2602.08234",
+    "title": "SkillRL: Evolving Agents via Recursive Skill-Augmented Reinforcement Learning",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "skill library",
+      "agentic RL",
+      "GRPO",
+      "recursive evolution"
+    ],
+    "link": "https://arxiv.org/abs/2602.08234",
+    "brief": "任务是长视野交互与多步推理环境中的 LLM 智能体经验学习与策略优化，解决智能体难以跨任务迁移历史策略的问题。以往记忆型智能体（如原始轨迹检索、Mem0 或 EvolveR）多直接存储冗长带噪的轨迹或固定策略更新记忆，既耗上下文又难提炼泛化策略。作者提出 SkillRL 框架，包含三大创新：一是通过 Experience-based Skill Distillation 同时从基础智能体的成功与失败轨迹中提炼紧凑、可复用的策略与教训；二是构建分层技能库 SkillBank，区分通用原则（General Skills）与任务专属规则（Task-specific Skills），执行时自适应检索注入；三是在冷启动 SFT 后采用基于 GRPO 的 Recursive Skill Evolution，结合验证失败案例动态扩充技能库（由 55 条演化至 100 条），实现技能库与策略协同进化。实验覆盖 ALFWorld、WebShop 及 7 项搜索增强问答基准（NQ、HotpotQA、Bamboogle、TriviaQA、2Wiki 等）。基于 Qwen2.5-7B-Instruct，SkillRL 在 ALFWorld 达 89.9%、WebShop 达 72.7%，平均超强基线逾 15.3%；较同用 GRPO 的无技能基线在 ALFWorld 提升 12.3 个百分点（77.6% 至 89.9%，Cool/Pick2 难题分别高 23.0%/22.8%），显著领先 Mem0+GRPO（54.7%/37.5%）与 EvolveR（43.8%），并反超 GPT-4o（高 41.9%）与 Gemini-2.5-Pro（高 29.6%）；7 项搜索 QA 平均 47.1%（Search-R1 为 38.5%、EvolveR 为 43.1%，Bamboogle 超 EvolveR 19.4%）。消融显示退回原始轨迹性能骤降达 25%，去分层、冷启动 SFT 或动态演化分别下降 11.3%–13.1%、约 20% 与 5.5%。作者来自 UNC-Chapel Hill、University of Chicago、UC Santa Cruz、UC Berkeley、UC San Diego 与 NEC Labs America（Peng Xia、Jianwen Chen、Cihang Xie、Huaxiu Yao 等），录用于 NeurIPS 2026 主会（Poster），代码已开源。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-10",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-10-02",
+    "paper_id": "arxiv:2605.26099",
+    "title": "Do Language Models Need Sleep? Offline Recurrence for Improved Online Inference",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "offline recurrence",
+      "fast weights",
+      "attention-SSM hybrid",
+      "long-context reasoning"
+    ],
+    "link": "https://arxiv.org/abs/2605.26099",
+    "brief": "任务是超长上下文下的高效深层序列推理与记忆巩固，旨在突破标准 Transformer KV cache 随长度线性膨胀、而现有 Attention-SSM 混合架构虽能将旧上下文压入定长快权重（fast weights），却难以对已淘汰历史开展深层多步推理的瓶颈。作者指出其根源不在存储容量不足，而在单次前向压缩的计算深度不够。受生物睡眠巩固启发，论文面向 Attention-SSM 混合架构（GDN-attention 与集成 Jet 层的 SWA-SSM）提出“LLM 睡眠（Sleep）”机制：每当活跃注意力窗口填满、清空 KV cache 前，模型进入离线睡眠阶段，对当前上下文执行 N 次离线循环前向传播，经学习到的局部规则迭代精炼 SSM 快权重，再清空旧缓存。与 CoT 或扩容缓存不同，该设计将深层计算前移至离线阶段，既支持无 CoT 单步直答，又完全保持在线清醒预测的低延迟与固定显存。实验涵盖 P-complete 元胞自动机 Rule 110（预测 t=32 步）、跨 4 个淘汰窗口的多跳有向环检索 Depo（1–16 跳）及无 CoT、含干扰项的长上下文数学推理基准 GSM-Infinite（1,600 题，2,000–3,300 tokens、1–8 步算术运算）。在 4 层 GDN-attention 上，Rule 110（t=32）的无循环基线（N=1）经近 5B tokens 仅约 10% 准确率，N=2 升至约 20%，N=3、N=4 突破 30%（多种子 N=4 达 38.0%±4.5%）；Depo 中 1-loop 止步 4-hop、2-loop 止步 8-hop，仅 4-loop 能在 16-hop 收敛；在 GSM-Infinite 滑动窗口淘汰（L=512，序列长 4–6 倍于窗口）下微调 Ouro 1.4B，离线睡眠循环将准确率由 59.6% 跃升至 90.5%（相对提升约 52%），单张 H200 吞吐显示跨窗口串行开销极低。作者来自 Carnegie Mellon University 与 University of Maryland（Sangyun Lee、Sean McLeish、Tom Goldstein、Giulia Fanti），录用于 NeurIPS 2026 主会（Poster），代码已开源。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-10",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-10-03",
+    "paper_id": "arxiv:2611.12750",
+    "title": "The Narrative Gap: Can LLMs Help Us Navigate Diverse Narratives Across Languages?",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Evaluations and Datasets Track)",
+    "topics": [
+      "multilingual",
+      "summarization"
+    ],
+    "keywords": [
+      "NarrativeBench",
+      "multilingual synthesis",
+      "narrative diversity",
+      "information parity"
+    ],
+    "link": "https://arxiv.org/abs/2611.12750",
+    "brief": "任务是争议性公共议题下的跨语言多文档信息综合与多元叙事摘要（diverse multilingual narrative synthesis），考察 LLM 能否帮助不同语种用户可控导航竞争性报道、避免回音室与语言过滤气泡。以往基准多测单语言事实一致性或静态立场分类，缺乏对多语种叙事可控纳入/排除与跨语言信息对等的系统度量。作者将跨语言多元信息获取形式化为 6 项能力：3 项基础能力——叙事纳入（NI）、叙事排除（NE）、缺失叙事识别（MNI），及 3 项高阶能力——呈现多元叙事（HC-1）、确认偏误提问下的覆盖稳健性（HC-2）与跨语言信息对等（HC-3）。团队据此构建新基准 NarrativeBench，收录 23 个争议议题、23 种发布语言的 1,333 篇真实新闻与 460 条源自 Reddit 的查询（230 条中性、230 条确认偏误），翻译扩展至 24 种查询语言，在 4,800 个测试实例上对 14 个模型共 15 种配置（含 Qwen3.5、GPT-OSS、Gemma 4、DeepSeek V4、Gemini、GPT、Kimi、Command A）完成 72,000 条回答评测。结果表明现有模型普遍存在显著“叙事鸿沟”：基础能力平均 NI F1 仅 19.9%、NE F1 为 49.3%、MNI 召回 56.8%，所有配置中 NI 均弱于 NE（最佳为 Gemini 3.8 Flash 的 NI 52.5%/MNI 82.8% 与 Gemini 2.5 Pro 的 NE 74.2%）；高阶任务中默认提示（BP）平均叙事召回仅 44.3%，显式要求多元（DP）也仅升至 49.2%（最强 Gemini 2.5 Pro 为 70.6%/74.9%，仍遗漏四分之一叙事）；确认偏误查询导致平均 3.23 点波动（Gemini 3.8 Flash 达 10.09 点）；跨语言不平等突出，相对英语平均绝对差距在查询语言达 8.74 点、目标叙事语言达 7.51 点，DP 下 Tigrinya、Nepali、Armenian 来源遗漏率分别比英语高 59.8、57.9 与 54.6 个百分点。作者来自 Johns Hopkins University、Cohere 与 George Mason University（Nikhil Sharma、Kelly Marchisio、Kenton Murray、Ziang Xiao），录用于 NeurIPS 2026 Evaluations and Datasets Track。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-10",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
