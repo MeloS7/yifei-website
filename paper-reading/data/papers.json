@@ -10156,5 +10156,85 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-11-01",
+    "paper_id": "arxiv:2605.22817",
+    "title": "Vector Policy Optimization: Training for Diversity Improves Test-Time Search",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "Vector Policy Optimization",
+      "Test-Time Search",
+      "RL Post-Training",
+      "Solution Diversity"
+    ],
+    "link": "https://arxiv.org/abs/2605.22817",
+    "brief": "任务是面向测试时搜索与推理扩展（test-time search，如 best@k、pass@k 及 AlphaEvolve/OpenEvolve 等进化搜索）的 LLM 强化学习后训练。以往标量奖励后训练（如 GRPO）只优化单一预设标量目标，极易引发熵坍塌与模式坍塌，导致测试时额外采样沦为近乎重复的候选解，浪费推理算力。作者提出 Vector Policy Optimization（VPO），敏锐利用实际任务中奖励天然呈向量形式的特性（如代码生成中逐测试用例通过率、多跳问答子指标或多准则评分），将多答案链式提示（multi-answer prompting，实现上下文内探索）与集合级随机标量化奖励相结合：通过在向量奖励空间上按 Dirichlet 分布随机采样权重，训练策略一次性生成覆盖不同权衡点的帕累托多样候选集，且可作为优势估计器即插即用地替换 GRPO。实验涵盖 Maze（100 个测试迷宫，Qwen3-4B）、MuSiQue（300 题多跳问答，Qwen3-1.7B）、EUREQA、ToolRL 四大核心基准，并在 LiveCodeBench（279 题时间切分竞赛编程，Qwen2.5-Coder-7B-Instruct 于 DeepCoder 训练）与 OpenEvolve（32 道最难未解题、200 轮进化搜索）开展规模化验证。结果表明：在 MuSiQue 上 VPO 的 best@30 达 0.832、F1@30 达 0.678（多样性 0.587），显著超越标量 GRPO（best@30 为 0.728、F1@30 为 0.447，多样性坍塌至 0.054）及 Max@k（0.802 / 0.573）；在 Maze 上 VPO 的 best@30 达 0.593（多样性 1.006），远超 GRPO 的 0.432（多样性 0.003）；在 LiveCodeBench 上虽 GRPO 的 pass@1 略优，但 VPO 在全部 k 值下的 best@k 均反超且优势随 k 扩大，并在 OpenEvolve 中持续解出 GRPO 过早停滞的难题，达到同质量所需采样量减少约 3–10 倍。作者来自 MIT、Improbable AI Lab、Sakana AI 与 MIT-IBM Computing Research Lab（Ryan Bahlous-Boldi、Isha Puri、Omar Khattab、Pulkit Agrawal 等），录用于 NeurIPS 2026 主会（Poster）。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-11",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-11-02",
+    "paper_id": "arxiv:2605.13137",
+    "title": "LeanSearch v2: Global Premise Retrieval for Lean 4 Theorem Proving",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "Formal Theorem Proving",
+      "Lean 4",
+      "Premise Retrieval",
+      "Mathlib"
+    ],
+    "link": "https://arxiv.org/abs/2605.13137",
+    "brief": "任务是 Lean 4 形式化定理证明中的全局前提检索（global premise retrieval），即给定目标形式化定理陈述，从含逾十万条声明的 Mathlib 库中找齐支撑简洁完整证明的分散引理集合。以往工具分属两条割裂路线：语义搜索引擎仅面向孤立查询返回单条声明，而前提选择模型仅逐 tactic 步局部预测引理，两者均难以在全局层面恢复整个定理所需的协同前提组。作者提出双模式检索系统 LeanSearch v2：其标准模式（Standard mode）扩展静态分析工具 Jixia 以抽取 Mathlib 声明（含编译器隐藏生成声明）与依赖图，按依赖层级自底向上完成自然语言非形式化，并结合通用 embedding 与 reranker 流水线实现免领域微调的高精度单查询检索；其推理模式（Reasoning mode）以标准模式为检索底座，通过迭代式“草拟证明思路—检索—反思（sketch-retrieve-reflect）”循环规划证明路径并汇聚全局前提集合。团队新构建两项专家标注 Lean 4 基准：单查询检索基准 MathlibQR（200 条声明、946 条查询）与研究级全局前提检索基准 MathlibMPR（69 个 Mathlib 定理及结构化前提组标注），并在研究生代数基准 FATE-H（100 题）与 MathlibMPR-Prop（50 题子集）上接入固定 8 轮反思证明循环（Claude Sonnet 4.5）评测端到端证明成功率。结果显示：标准模式在无需领域微调下单查询 nDCG@10 达 0.62（次优基线 0.53）；推理模式在 MathlibMPR 上 top-10 恢复 46.1% 的真实前提组，大幅领先强推理检索系统（38.0%）与传统前提选择基线（9.3%）；在受控下游证明中，LeanSearch v2 将证明成功率提升至 20%（次优检索器 16%，无检索仅 4%）。作者来自北京大学数学科学学院与北京国际数学研究中心（BICMR）、IQuest Research、京都大学数理解析研究所（RIMS）、西湖大学、大湾区大学与中关村学院（Guoxiong Gao、Zeming Sun、Bryan Dai、Bin Dong 等），录用于 NeurIPS 2026 主会（Poster），代码、基准及在线 API（leansearch.net）已全部开源。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-11",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-11-03",
+    "paper_id": "arxiv:2605.07249",
+    "title": "MLAIRE: Multilingual Language-Aware Information Retrieval Evaluation Protocol",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Evaluations and Datasets Track)",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "Multilingual Retrieval",
+      "Evaluation Protocol",
+      "Language Preference",
+      "RAG"
+    ],
+    "link": "https://arxiv.org/abs/2605.07249",
+    "brief": "任务是面向混合语种语料库的多语言信息检索（MLIR）语言感知评测，直击真实跨语言搜索与多语言 RAG 场景中的查询—文档语种错配问题。以往 MLIR 评测大多只衡量语言无关的语义相关性，将不同语种的等价相关段落一视同仁，却掩盖了检索结果语言与用户查询语言不一致对可读性、事实核验及下游 RAG 依据溯源造成的损害。作者提出语言感知评测协议 MLAIRE，通过将多语种平行/部分平行语料按等价语义组织为共享内容组，构建受控混合语料池，在存在查询语种等价译文时同时度量语义检索准确度与查询语种偏好。论文新提出两项核心指标——Language Preference Rate（LPR，度量查询语种版本排序是否高于异语种等价段落）与语言感知排序指标 Lang-nDCG，并设计 Top-1 四分法错误拆解（区分完美匹配、语义对但语种错 `lang_fail`、语种对但语义错与双错）。评测套件整合三大基准：Belebele（122 语种、109,800 条查询、59,536 段落）、XQuAD（12 语种、14,280 条查询、2,880 段落）与 MLQA（7 语种、42,245 条查询、35,145 段落），系统评测了 33 个稠密、稀疏与延迟交互（late-interaction）检索器。实验揭示关键现象：标准 Base nDCG 与 LPR 在三大基准上均呈显著负相关（Pearson/Spearman 在 MLQA 为 -0.42/-0.35，XQuAD 为 -0.40/-0.50，Belebele 为 -0.32/-0.33），说明语义匹配与语种保持是彼此独立甚至存在张力的维度；例如 MLQA 上 Qwen3-Embedding-8B 的 Base nDCG（68.64）高于 llama-embed-nemotron-8b（68.31），但因 LPR 偏低（53.00 对 64.55）频繁返回异语种相关段落，导致 Lang-nDCG 反而落后（64.97 对 66.82），而 multilingual-e5 与 BM25 虽语种保持稳定却更易出现语义错配。作者来自 Korea University 与 Sookmyung Women's University（Youngjoon Jang、Seongtae Hong、Hyeonseok Moon、Heuiseok Lim），录用于 NeurIPS 2026 Evaluations and Datasets Track，评测代码与数据集已开源。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-11",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
