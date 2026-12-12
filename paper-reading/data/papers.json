@@ -10236,5 +10236,86 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-12-01",
+    "paper_id": "arxiv:2612.11636",
+    "title": "Many Benign Errors are Better than A Few Severe Ones: Evaluating Hallucination Severity",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Evaluations and Datasets Track)",
+    "topics": [
+      "summarization"
+    ],
+    "keywords": [
+      "Hallucination Severity",
+      "Factuality Evaluation",
+      "Summarization",
+      "LLM-as-a-Judge"
+    ],
+    "link": "https://arxiv.org/abs/2612.11636",
+    "brief": "任务是面向大语言模型摘要生成（summarization）的事实性与幻觉严重程度精细化评估。以往摘要事实性评测普遍将幻觉视为二元属性（片段要么被原文严格支持，要么即判为幻觉），但现代 LLM 摘要常包含超越字面原文的合理推断或隐含推论，二元标签无法区分无害推论与高危误导性捏造。作者提出二维可解释幻觉严重度框架，从不合理性（implausibility：结合原文与常识判断该推论的荒谬程度，分 Likely / Somewhat likely / Not likely 三级）与潜在影响（impact：若被读者信以为真可能造成的误导或危害，分低/高两级）两个概念独立维度进行片段级刻画。团队基于 GenAudit 跨 XSum 新闻、Reddit 帖子与 ACI-Bench 医患对话三个领域的 504 篇摘要（覆盖 GPT-4、Gemini Pro、LLaMA-70B/7B、Mistral-7B、Falcon-7B 六个模型），由经筛选的语言学专业标注员独立重标并开源数据集。结果表明：人工标注在 implausibility 上达中等一致（κ=0.48）、impact 上 κ=0.25，且标注者在更严重错误上高度收敛；幻觉严重度分布极不均匀——34.9% 的幻觉片段属合理且低影响的良性推断，29.2% 为高不合理高影响错误，另有 29% 属中等不合理且其中 57% 具有高影响。引入严重度后模型偏好排序发生反转：GPT-4 虽以每篇 3.63 个错误片段与 Falcon-7B（3.73）相近且高于 Mistral-7B（2.75），但其错误严重度显著更低（不合理度 1.78 vs 2.40、影响度 1.40 vs 1.69）。评测 10 个 LLM-as-a-Judge（含 Qwen 2.5、Llama 3.1、DeepSeek-V3.1、GPT-5.1 及推理变体）进一步揭示：最强检测器 GPT-5.1-reasoning 的片段 F1 仅 0.49，开源家族中更大参数模型反而因过于保守导致召回骤降（如 Llama3.1-405B 仅 0.14 低于 70B 的 0.47），且 LLM 容易发现明显荒谬错误却大量漏检“看似合理但高影响”的隐患（高影响合理/较合理错误平均召回仅 0.28/0.32，远低于明显不合理高影响错误的 0.50），不过其在已识别片段上的严重度打分与人类呈中等一致。作者来自 Northeastern University、Abridge 与 University of Chicago（Sanjana Ramprasad、Pranav Mani、Chenhao Tan、Byron C. Wallace、Elisa Ferracane），录用于 NeurIPS 2026 Evaluations and Datasets Track（Poster）。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-12",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-12-02",
+    "paper_id": "arxiv:2605.22074",
+    "title": "From Reasoning Chains to Verifiable Subproblems: Curriculum Reinforcement Learning Enables Credit Assignment for LLM Reasoning",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "RLVR",
+      "Curriculum RL",
+      "Credit Assignment",
+      "Mathematical Reasoning"
+    ],
+    "link": "https://arxiv.org/abs/2605.22074",
+    "brief": "任务是面向高难度数学与复杂多步推理的可验证奖励强化学习（RLVR）后训练与细粒度信用分配。传统结果式 RLVR（如 GRPO、DAPO）在难题上极易遭遇“梯度死区”：完整答对最终结果的采样极度稀缺，而样本级二元奖励无法利用失败轨迹中已取得的局部推理进展。作者提出子问题课程强化学习框架 SCRL（Subproblem Curriculum Reinforcement Learning）：给定难题及其参考推理链，利用外部模型将中间进展节点改写为 K=4 个难度递增、彼此衔接又可独立客观验证的子问题，并将最后一个子问题固定为原题本身，同时通过 <p1>...</p1> 至 <pK>...</pK> 结构化标签界定各子问题的答案 token 区间。在奖励与优化机制上，SCRL 先施加进度感知前缀截断修正（仅保留从第 1 题起连续答对的前缀奖励，防止跳过前置步骤的 reward hacking），再在采样组内对每个子问题位置独立归一化计算优势值并精确回赋给对应区间 token，无需外部过程奖励模型（PRM）即可实现细粒度 token 级信用分配；同时采用半课程提示、半原题提示的混合组训练（mixed-group training），避免推理评测时的提示分布偏移。实验在 1,024 道高难竞赛数学题 hard_1024 上基于 Llama3.2-3B-Instruct、Qwen3-4B-Base 与 Qwen3-14B-Base 训练 300 步，覆盖 OlympiadBench、Minerva、MATH-500、AIME 2024、AIME 2025、AMC、IMO-Bench 七大数学基准，并在 GPQA、HumanEval、LiveCodeBench v6 上测试域外泛化。结果显示：SCRL 在全部三个规模上均超越 SFT、GRPO、DAPO、QuestA 与 NuRL；在 Qwen3-4B-Base 上七基准均分达 35.0%，较 GRPO（30.9%）提升 4.1 个百分点、较次优基线 QuestA（32.0%）提升 3.0 个百分点，AIME 2025 达 15.3%（QuestA 为 11.7%）；在 Qwen3-14B-Base 上均分达 38.3%（QuestA 36.8%、GRPO 36.4%），AIME 2024 与 IMO-Bench 分别升至 24.4% 与 11.9%，且域外三基准均分达 51.67%（基座 47.20%、GRPO 48.37%）；消融还表明即使改用较弱的 Qwen3-4B-Instruct 生成子问题仍能稳定带来增益。作者来自清华大学 LeapLab 与求真书院（Xitai Jiang、Zihan Tang、Wenze Lin、Yang Yue、Shenzhi Wang、Gao Huang），录用于 NeurIPS 2026 主会（Poster）。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-12",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-12-03",
+    "paper_id": "arxiv:2510.24081",
+    "title": "Global PIQA: Evaluating Commonsense Reasoning Across 100+ Languages and Cultures",
+    "year": 2025,
+    "venue": "NeurIPS 2026 (Evaluations and Datasets Track)",
+    "topics": [
+      "multilingual",
+      "reasoning"
+    ],
+    "keywords": [
+      "Multilingual Evaluation",
+      "Commonsense Reasoning",
+      "Cultural Specificity",
+      "Low-Resource Languages"
+    ],
+    "link": "https://arxiv.org/abs/2510.24081",
+    "brief": "任务是面向大语言模型的大规模多语言与跨文化日常物理及生活常识推理评测。以往主流多语言基准（如 XNLI、XCOPA、Belebele、MGSM、Global MMLU）几乎都通过翻译英文数据集构建，不仅难以反映全球各地的本土生活常识与文化习俗，也无法区分模型在低资源语言上的失误究竟源于语言理解不足还是本土文化知识缺失。作者主导发起全球参与式协作，由来自 65 个以上国家的 350 余名研究者与母语者手工编写并经多重校验，构建出覆盖五大洲、19 个语系、24 种书写系统、共 141 种语言变体的新基准 Global PIQA。数据集在设计上创新性地包含两大互补切分：其一为非平行切分（non-parallel split），涵盖 136 种语言代码（113 个独立 ISO 639-3 语种）、每语种 100 道二选题，其中超过 50% 题目直接涉及本土饮食、服饰、传统习俗等文化特定知识，97.8% 经多位母语者复核；其二为平行切分（parallel split），由 103 道文化中立的日常常识四选题经人工校译覆盖 131 种语言变体，用于跨语种公平横向对比，从而在百语规模上解耦“纯语言推理能力”与“文化语境知识”。团队在 LM Evaluation Harness 框架下系统评测了 GPT-5.4、Claude Sonnet 4.6、Gemini 3.1/3 Flash 等闭源前沿系统，以及参数量从 300M 至 120B 的 Gemma 2/3/4、Qwen 2.5/3/3.5、Llama 3.1/3.2、Aya、Command A/R 等大批开源权重模型。结果表明：头部闭源模型在双切分平均准确率可超过 90%，而开源权重模型在 30–40B 规模附近出现明显平台期，最强开源权重模型 Gemma 4 31B 在平行与非平行切分均分分别为 82.4% 与 84.9%；地区与资源不均衡尤为突出——Gemma 4 31B 在欧洲语言均值达 88.1%，而在撒哈拉以南非洲语言骤降至 60.5%，高资源与低资源语言差距达 16 个百分点（91.0% vs 75.0%）；即便计入最强闭源系统，平行/非平行集仍有 4/8 种语言准确率低于 80%（如 Ekpeye 仅 33%/65%、Idoma 37%/75%），且 Lingala 与 Plateau Malagasy 从平行集切至非平行集时准确率大跌 20 与 19 个百分点，直观揭示模型在日常本土文化知识上的深刻盲区。作者由 UC San Diego（Tyler A. Chang）与 EleutherAI（Catherine Arnett）联合第 5 届 MRL Workshop 全球研究社区共同完成，录用于 NeurIPS 2026 Evaluations and Datasets Track（Poster），数据与评测代码已全部开源。",
+    "model": "Gemini 4 Neon",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-12",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
