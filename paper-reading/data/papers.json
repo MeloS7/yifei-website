@@ -10317,5 +10317,86 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-13-01",
+    "paper_id": "arxiv:2606.00206",
+    "title": "Quantized Reasoning Models Think They Need to Think Longer, but They Do Not",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Oral)",
+    "topics": [
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "post-training quantization",
+      "overthinking",
+      "chain-of-thought",
+      "logit penalty"
+    ],
+    "link": "https://arxiv.org/abs/2606.00206",
+    "brief": "任务是研究后训练量化（PTQ）对推理型大语言模型准确率与思维链（CoT）长度的影响机制，并探索无需重训练的高效纠偏方法。以往人们通常认为量化导致推理模型掉点是因为解题能力被破坏，但作者在 5 个 1.5B–32B 推理模型（DeepSeek-R1-Distill-Qwen-1.5B/7B/14B、DeepSeek-R1-Distill-Llama-8B 与 RL 训练的 QwQ-32B）、3 种 PTQ 方法（3/4-bit 权重量化 GPTQ 与 AWQ、端到端权重-激活-KV 量化 FlatQuant W4A4KV4/W8A8KV8）及 5 大基准（GSM8K、MATH-500、AIME-120、LiveCodeBench、GPQA-Diamond）上系统评测后，发现了一个反直觉现象：激进 PTQ 在拉低准确率的同时显著拉长 CoT（如 Qwen-1.5B 经 3-bit AWQ 量化后，MATH-500 准确率由 85.6% 骤降至 47.0%，平均 CoT 长度却从 5.2K 暴涨 4.5 倍至 23.4K token）。借助经人工校准（一致性 >95%）的 GPT-5 错误分类器解剖发现，3-bit AWQ 高达 52%（139/265）的错题已在中间步骤推导出正确答案，却因过度自我怀疑（overthinking）不断开辟新分支而未能输出正确终答（过思考错误较 BF16 的 19 例激增 7.3 倍，GPTQ 3-bit 翻倍至 39 例，FlatQuant W4A4KV4 增至 64 例）。通过对比量化与 BF16 模型同前缀下的逐 token KL 散度，作者进一步定位出根因：高 KL 位置与高下一 token 熵强相关（Spearman ρ=0.92），量化扰动高度集中在 \"Wait\"、\"But\"、\"Alternatively\" 等犹豫与分支 token 上，而数学计算与格式 token 几乎不变。区别于昂贵的量化感知重训练，作者提出零额外前向开销的推理期 logit 惩罚机制，在每步解码对精选 50 个 overthinking markers 施加固定减项 λ。实验表明，该惩罚在 Qwen-1.5B 六种量化配置与五基准均值上稳定将 CoT 缩短 12%–23% 且维持或提升准确率，取得优于惩罚高/低 KL 及随机 token 的 Pareto 前沿；其中 Qwen-1.5B 3-bit AWQ 五基准均分提升 6.2 个百分点（29.0%→35.2%）同时 CoT 缩短 28.0%，MATH-500 过思考错误下降 58%（139→58 例），FlatQuant W4A4KV4 过思考错误下降 47%（64→34 例）；跨 5 个模型平均缩减 CoT 4.1%–28.0%，甚至对全精度 BF16 模型也能减长 5.6%–10.0% 并提分（如 QwQ-32B BF16 均分 79.0%→80.7%）。作者来自 FAIR at Meta 与 Meta AI（Sanae Lotfi、Polina Kirichenko、Steven Li、Zechun Liu），录用于 NeurIPS 2026 主会 Oral。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-13",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-13-02",
+    "paper_id": "arxiv:2611.17287",
+    "title": "Negative-Only Policy Optimization for One-Sided Verifiable Rewards",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Spotlight)",
+    "topics": [
+      "reinforcement learning",
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "RLVR",
+      "one-sided verifiability",
+      "negative-only policy optimization",
+      "pass@k scaling"
+    ],
+    "link": "https://arxiv.org/abs/2611.17287",
+    "brief": "任务是面向缺乏完备真值验证器（oracle verifier）场景的可验证奖励强化学习（RLVR）策略优化，涵盖代码生成、逻辑推理与数学推理。传统 RLVR 算法（如 GRPO、PPO）默认验证器可双向精准判别正误，但在现实应用中往往只有廉价局部检查，构成“单侧可验证性”（One-Sided Verifiability, OSV）：被证伪的负样本是可靠反例，而通过检查的“正样本”仅是未被证伪的候选解、可能混杂大量钻漏洞的假阳性，直接强化易导致捷径过拟合与熵坍缩。作者提出仅负样本策略优化框架 NOPO（Negative-Only Policy Optimization）：将未证伪响应视作无标签数据而不施加正奖励，仅基于参考策略相对负偏好优化（NPO）损失在线抑制高置信负样本；同时，针对在线 RLVR 纯负更新缺乏概率质量重分配方向的“无约束漂移”缺陷，创新引入组级非证伪支持权重 ω_γ(r)=(c(r)/G)^γ（默认 γ=1），以同组采样中未证伪响应占比动态调制负样本惩罚力度——组内无未证伪解时权重自动归零以避免盲目推离，支持越高则抑制越强。实验在 Qwen3-4B 与 Qwen3-8B 上评测五大基准与三类 OSV 验证器：代码基准 TACO、CodeContests、LiveCodeBench（release_v6）（训练仅用平均 1.7–2.6 条公开单元测试，评测用完整隐藏测试集）、逻辑基准 ZebraLogic（约束检查器）及竞赛数学 OlympiadBench（LLM 自验证器），并测试向未见代码集（含 CodeForces）的迁移。结果显示，在五基准 pass@16 主评测中，NOPO 在 10 项（模型×基准）组合中 9 项居首：Qwen3-4B 均分达 52.86%，超越 Base（46.85%）、GRPO（48.93%）、EM-RL（47.17%）与 w-Reinforce（50.69%），其中 CodeContests 达 50.47%（GRPO 43.75%）、ZebraLogic 达 79.37%、OlympiadBench 达 75.33%；Qwen3-8B 均分达 52.13%（Base 44.94%、GRPO 48.27%、w-Reinforce 48.84%）。推理时扩展（k=1 至 512）进一步表明，GRPO 虽 pass@1 占优却在 k=512 跌破基座（CodeContests 48.54% vs Base 51.05%），而 NOPO 随 k 增大持续拉大优势，在 CodeContests 与 LiveCodeBench 的 pass@512 分别达 66.95%（Base 51.05%）与 50.86%（Base 42.29%）；跨基准迁移中 NOPO 在所有未见目标上均为最优（CodeContests 源迁移三集均分 29.49%，GRPO 仅 23.30%）。作者来自新加坡南洋理工大学（NTU）与 Skywork AI（Jiacheng Xu、Shuo He、Fuxiang Zhang、Chaojie Wang、Bo An），录用于 NeurIPS 2026 主会 Spotlight。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-13",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-13-03",
+    "paper_id": "arxiv:2603.17102",
+    "title": "Knowledge Localization in Mixture-of-Experts LLMs Using Cross-Lingual Inconsistency",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "cross-lingual inconsistency",
+      "Mixture-of-Experts",
+      "knowledge localization",
+      "causal ablation"
+    ],
+    "link": "https://arxiv.org/abs/2603.17102",
+    "brief": "任务是面向大规模稀疏混合专家大语言模型（MoE LLMs）的事实知识定位与可解释性分析。多语言 LLM 普遍存在跨语言不一致现象（同一事实在某些语言能正确回忆而在另一些语言失败），以往研究多将其视作待修复缺陷，而传统知识定位则高度依赖人工构造提示扰动或内部激活修补。作者独辟蹊径，提出将自然涌现的跨语言不一致转化为可解释性“对比显微镜”——XICI（Cross-Lingual Inconsistency for Contrastive Identification）两阶段框架：先用多语并行难事实问答探测模型，将每道题的各语种按回答对错归入“成功”与“失败”激活桶；再对 MoE 路由权重执行统计对比分析以分离知识专职专家。为避免误选通用或语言特定专家，XICI 引入三重去混淆设计（剔除首尾通用层、按全局激活频次黑名单过滤高频通用专家、减去各语言平均路由权重），随后对每层每个专家执行单尾 Mann-Whitney U 检验（p≤0.05）并叠加中位数差异幅度阈值 τ 与每题最多 25 个专家的联合排序截断，最后通过路由 logit 置小（muting）实施因果消融验证。实验在两大深层稀疏 MoE 模型 GLM-4.5-Air（106B 总参/12B 激活、45 MoE 层、5,760 路由专家）与 Qwen3-30B-A3B-Instruct-2507（48 MoE 层、6,144 专家）上，基于三大并行多语言事实基准 ECLeKTic（383 题×12 语）、MultiLoKo 英文源切分（250 题×31 语）与 Global MMLU 史前子集自由问答版（150 题×42 语）展开。结果表明，仅静音约 0.3% 的极稀疏专家（GLM 平均 20.4/5,760 个、Qwen3 平均 16.7/6,144 个），XICI 在 GLM-4.5-Air 上即取得 48.0% 总体消融成功率（ECLeKTic 43.7%、MultiLoKo 50.1%、Global MMLU 47.5%），扣除 3.9% 误增率后净差值达 44.1%（远超随机题洗牌基线 3.5% 与等量随机专家基线 1.1%），并令 69/381（18%）道题在全部语种中彻底失效；在 Qwen3-30B-A3B 上总体消融成功率达 35.5%、净差值 32.0%（两随机基线仅 3.6% 与 1.2%）。与单语英文 11 变体释义对比，MultiLoKo 31 语跨语言翻译在 GLM 上净差值高出 13.7 个百分点（45.9% vs 32.2%）、在 Qwen3 上近乎翻倍（31.6% vs 15.9%），同时揭示稀疏 MoE 中知识呈“小簇专职专家+冗余备用通路”的分散参数化特征。作者来自 Google Research、UCLA 与 University of Melbourne（Lucas Bandarkar、Alan Ansell、Trevor Cohn），录用于 NeurIPS 2026 主会（Poster）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-13",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
