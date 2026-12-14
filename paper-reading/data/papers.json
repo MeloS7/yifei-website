@@ -10398,5 +10398,87 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-14-01",
+    "paper_id": "arxiv:2605.07105",
+    "title": "Theoretical Limits of Language Model Alignment",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Spotlight)",
+    "topics": [
+      "reinforcement learning",
+      "summarization"
+    ],
+    "keywords": [
+      "LM alignment",
+      "KL-reward frontier",
+      "Jeffreys divergence",
+      "reward hacking"
+    ],
+    "link": "https://arxiv.org/abs/2605.07105",
+    "brief": "任务是刻画 KL 正则大语言模型对齐（LM alignment）中期望奖励提升与 KL 散度预算之间的信息论极限，并分析代理奖励引发的 reward hacking 机理。以往研究仅在次高斯奖励假设下给出 √KL 形式的上界，且依赖未知的最优对齐策略 π_{r,λ}，无法在训练前预估极限。作者去除分布假设，首次推导出固定 KL 预算下期望奖励最优增益的闭式精确解，证明其严格由 Jeffreys divergence（前向与反向 KL 之和）决定，即 λ·JD(π_base || π_{r,λ})。为破除对对齐后策略的循环依赖，作者将该式改写为基座模型分布下的协方差形式，提出带收敛保证的蒙特卡洛估计器 Δ̂_n 与 KL̂，仅凭基座采样即可预测完整 KL–reward Pareto 前沿。针对代理奖励 r̃ 与真实奖励 r* 的残差 N=r̃-r*，作者证明 reward hacking 误差随残差幅度与 1/λ 指数放大。论文进一步给出确定性 Lipschitz 上界，证明无偏 reward ensembling 以 O(1/√n) 速率收敛至最优真实奖励，为奖励集成提供严格理论依据。实验覆盖摘要与安全两大任务，分别采用 Reddit TL;DR（Pythia-1B 基座与奖励模型）与 BeaverTails（Zephyr-7B 基座与 PKU-SafeRLHF 奖励模型）。对比方法包括 Best-of-N（N 至 10k）以及经大规模超参搜索的 PPO、GRPO 与 DPO。结果显示，每条查询仅约 1,000 次基座采样即可收敛，所得前沿与 10k 采样曲线几乎重合。在两项任务上，Best-of-N 在全 KL 区间紧贴信息论最优边界，而 PPO、GRPO 与 DPO 均显著次优。5 组随机种子下对齐曲线下面积（AUAC）稳定：Reddit TL;DR 上 PPO 为 1.7–2.4、GRPO 为 1.3–2.0；BeaverTails 上 PPO 为 4.8–5.1、GRPO 为 3.8–4.2。这表明现有参数化 RL 对齐算法存在结构性次优，逼近理论极限仍需算法突破。作者来自 Apple（Lucas Monteiro Paes、Natalie Mackraz、Barry-John Theobald、Federico Danieli），录用于 NeurIPS 2026 主会 Spotlight。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-14",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-14-02",
+    "paper_id": "arxiv:2605.19338",
+    "title": "STAR-PólyaMath: Multi-Agent Reasoning under Persistent Meta-Strategic Supervision",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Spotlight)",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "mathematical reasoning",
+      "multi-agent system",
+      "meta-strategic supervision",
+      "competition math"
+    ],
+    "link": "https://arxiv.org/abs/2605.19338",
+    "brief": "任务是面向高难度竞赛数学的长程多步求解与严谨定理证明。前沿大语言模型与现有多智能体系统在长程推理中仍受困于幻觉累积、跨步记忆碎片化以及推理与代码工具失衡。作者提出 STAR-PólyaMath，将控制流与模型推理彻底解耦，由不含推理能力的 Python Orchestrator 驱动显式状态机（探索、规划分解、逐步执行与质疑循环、最终成文），以确定性的 Advance、Trace-Back、Re-Plan 与 Abort 转移遏制误差传播。系统设置三类专职智能体：Reasoner 结合符号推演与代码执行解题并在辩论中辩护，Verifier 逐步骤严格审查并给出 Accept、Challenge、Trace-Back 或 Propose-Replan 裁决。双方在持久化辩论会话中多轮交锋，避免单一验证器的脆性误判。核心创新在于持久化 Meta-Strategist：不同于可重置的 Reasoner 与 Verifier，它在整道题生命周期内维持单一长会话以保留历次失败尝试与受阻路径。它既可发布策略建议或强制指令以跳出无效循环，也是批准重新规划的唯一裁决者。实验覆盖 8 大顶级数学竞赛基准，包括 5 个终答基准（AIME 2025/2026、HMMT Feb 2026、MathArena Apex 2025 与 Apex Shortlist）和 3 个证明基准（Putnam 2025、IMO 2025、USAMO 2026），证明题由竞赛奖牌得主与数学博士按 MathArena 标准四次独立评测取均值。采用 GPT-5.5（xhigh）配置时，系统在全部 8 项基准刷新 SOTA，在 AIME 2025/2026、Putnam 2025 与 HMMT Feb 2026 均获 100.00% 满分。在 Apex 2025 取得 93.75%（领先最强基线 GPT-5.5 的 80.21% 达 13.54 个百分点），Apex Shortlist 达 94.27%，IMO 2025 达 88.69%（GPT-5.5 为 70.83%），USAMO 2026 达 99.40%。换基座实验表明同构 GPT-5.5 优于与 Claude Opus 4.7 的混合配置，且较弱单基座 GPT-5.2（high）接入后在 Apex 2025 由 13.54% 跃升至 52.08%、IMO 2025 由 58.33% 升至 75.00%。基于 GPT-5.2（high）的组件消融证实各机制均关键：移除回溯与重规划使 IMO 2025 由 75.00% 骤降至 17.86%，移除 Meta-Strategist 降至 33.33%，去除其持久化记忆更降至 25.00%。作者来自清华大学、Microsoft Research、NYU 与 MIT（Jiaao Wu、Xian Zhang、Hanzhang Liu、Sophia Zhang、Fan Yang、Yinpeng Dong），录用于 NeurIPS 2026 主会 Spotlight。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-14",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-14-03",
+    "paper_id": "openreview:I7DeL1MXJc",
+    "title": "Cognitive Firewalls: A Synthetic Account of Cross-Lingual Reasoning Collapse",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "multilingual",
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "cross-lingual reasoning collapse",
+      "policy gating",
+      "activation steering",
+      "model organism"
+    ],
+    "link": "https://openreview.net/forum?id=I7DeL1MXJc",
+    "brief": "任务是探究大语言模型在中文等强监管目标语言下进行思维链（CoT）推理时准确率骤降的内在机理，并检验底层推理能力究竟是被破坏还是被门控隐藏。既有文献多将跨语言推理鸿沟归因于预训练数据失衡、跨语言迁移失败或强化学习导致的语言塌缩回英语。作者提出全新机制假说“认知防火墙”（Cognitive Firewalls）：该性能断崖并非能力丧失，而是强化学习在共享参数的多个条件子策略之间触发策略选择与门控所致。为因果验证该假说，作者构建了可控合成模型有机体（model organism）。方法上，先在 ARC-Challenge 的两个互斥切分上通过监督微调（SFT）植入两种条件策略，二者仅由无监督 CoT 的表层语言区分，且在每个切分上分别被训练为正确作答或拒绝回答。随后仅在其中一个切分上施加终答奖励的强化学习，而另一留出切分全程不接受任何奖励监督。实验在 ARC-Challenge 互斥切分与通用能力基准 MMLU 上跨 5 组随机种子展开。结果显示，单切分 RL 驱动模型在两个切分上的推理语言同时塌缩至受奖策略，致使未受监督的留出切分准确率由 49.6% 骤降至 4.6%。与此同时，模型的通用知识能力毫发无损，MMLU 准确率在 RL 前后均维持在 71.2%。作者进一步在残差流上施加逐层深度激活引导（depth-wise activation steering）干预，成功绕过内部策略门控。该干预将留出切分准确率从 4.6% 强力恢复至 84.4%，同时在表层基本保持中文 CoT 语言输出，并在受奖分布上维持 74.7% 准确率（未引导基线为 83.4%）。这一因果证据表明底层跨语言推理能力从未消失，仅被内部策略门锁住，警示对强监管语言模型的表层评测可能严重低估其隐藏能力。作者来自 University of Virginia、ETH Zurich、University of Cambridge、MATS、Meridian 等机构（Jou Barzdukas、Jack Peck、Paulius Rauba、Julian Schulz、Steven Basart、Lennie Wells），录用于 NeurIPS 2026 主会（Poster）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-14",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
