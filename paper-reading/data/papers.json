@@ -10480,5 +10480,86 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-15-01",
+    "paper_id": "arxiv:2606.23525",
+    "title": "Self-Compacting Language Model Agents",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "summarization",
+      "reasoning"
+    ],
+    "keywords": [
+      "context compaction",
+      "trajectory summarization",
+      "LLM agents",
+      "inference-time scaling"
+    ],
+    "link": "https://arxiv.org/abs/2606.23525",
+    "brief": "任务是面向长程推理与工具调用智能体轨迹的自适应上下文摘要与压缩，以缓解陈旧错误步骤累积引发的“context rot”和上下文溢出。现有脚手架多在固定 token/轮数阈值处触发周期摘要，或在逼近上限时被动压缩，既忽视推理结构、易在推导中途误删关键中间结论，也有工作需依赖 SFT/RL 后训练才能学会压缩。作者提出完全免训练的推理期脚手架 SelfCompact，将“何时压缩”转化为可由脚手架提供的元认知能力。该方法配对两项机制：其一是供模型自主调用的内联摘要工具（由同一模型直接总结历史并硬重置前缀），其二是轻量级核查准则（rubric），按固定探针间隔在复用原 KV cache 前缀的条件下追加判定提示，要求模型引用轨迹原句判断子任务是否已收敛可压缩，或仍处推导中途/卡壳期需抑制压缩。探针与摘要均追加在缓存前缀之后，避免了 O(L²) 重预填充开销。实验在 6 个基准与 7 个开源模型上评测：竞赛数学覆盖 IMO-Answerbench、HMMT Nov 2025 与 HMMT Feb 2026（Qwen3-4B/30B-A3B-Instruct-2507 与 Qwen3.5-4B/9B），智能体检索覆盖 BrowseComp、BrowseComp-Plus 与 DeepSearchQA（GLM-4.7-Flash、MiniMax-M2.5 与 MiMo-V2-Flash）。在等预算数学任务中，SelfCompact 在 12 个模型-基准组合中胜出 11 项，在 Qwen3.5-9B 上较无压缩基线分别提升 16.4、10.0 与 18.1 个百分点（均值由 32.5% 升至 47.3%，高于固定间隔的 40.1%）。对 Qwen3-4B 的轨迹分析发现固定间隔摘要有 40.4% 的答案变化属于正转错，说明时机选择空间显著。在智能体检索三项基准均值上，SelfCompact 将 GLM-4.7-Flash 由 36.6% 提至 46.4%（降本 46%）、MiniMax-M2.5 由 54.6% 提至 63.9%（降本 58%）、MiMo-V2-Flash 由 48.9% 提至 59.2%（降本 48%）。在 BrowseComp-Plus 上较无压缩提升 5.3–9.2 个百分点且单题成本降 33%–67%，最难长轨迹分位段领先固定阈值 5–20 个百分点。消融证实仅保留摘要工具而移除 rubric 会使 GLM-4.7-Flash 均值由 46.4% 跌至 41.0%（IMOBench 上 Qwen3-4B 由 45.5% 跌至 40.9%），证明工具与准则缺一不可。作者来自 Johns Hopkins University 与 Apple（Tianjian Li、Jingyu Zhang、William Jurayj、Xi Wang、Chuanyang Jin、Mehrdad Farajtabar、Eric Nalisnick、Daniel Khashabi），录用于 NeurIPS 2026 主会（Poster）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-15",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-15-02",
+    "paper_id": "arxiv:2610.01984",
+    "title": "Universal Byte-Level Encoding: UTF-8/UTF-16 Routing to Reduce Cross-Script Token-Budget Disparities",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "multilingual tokenization",
+      "byte-level BPE",
+      "UTF-8/UTF-16 routing",
+      "token-budget disparity"
+    ],
+    "link": "https://arxiv.org/abs/2610.01984",
+    "brief": "任务是缓解多语言大语言模型中由 UTF-8 字节级分词（BBPE）底层编码不对称导致的跨文字 token 预算不平等（token-budget disparity），提升非拉丁文字的可用上下文容量与预填充速度。标准 UTF-8 BBPE 存在脚本相关的“编码下界”（encoding floor）：未命中合并时 ASCII 仅需 1 字节，而 CJK、天城文、泰文、藏文等 3 字节基本多文种平面（BMP）字符需 3 字节（含 8 比特同步标记）；全局改用 UTF-16（如 BBPE16）虽可将该下界降至 2，却会将混排文本中的 ASCII 成本抬升至 2。作者提出 Universal Byte-Level Encoding（UBE），采用确定性逐字符双字母表路由：1–2 字节 UTF-8 字符保留在原 GPT-2 256 符号 UTF-8 路径，3–4 字节字符经无 BOM 的 UTF-16LE 映射至互不相交的 Unicode 私用区（U+E100–E1FF）256 符号路径。该 512 符号设计无需语言识别、脚本表或显式切换标记，不改变标准 BPE 合并训练，仅增加 256 个基础槽位（32K 词表下不足 1%），并通过双缓冲按字母表边界刷新实现严格可逆解码。在 Unicode 17 全标量值、三套官方测试集（共 1,155,724 条输入）及 FLORES-200 的 204 种语言上，UBE 实现 100% 精确往返还原（MYTE 仅恢复 1,138,306 条）。评测覆盖 FLORES-200、UDHR、SIB-200、MGSM、mC4 混排文档与 11 语言 SWE-bench/MAPS，并在 mC4 101 语言上从头训练 182M–1.3B 匹配模型评测 held-out BPB 与 XNLI、Belebele、XCOPA、ARC、HellaSwag、PIQA、LAMBADA。在 9 组核心词表配置（16K–64K）中，UBE 将 FLORES-200 token 溢价 Gini 相对降低 6%–14%（101-lang/32K 由 0.2183 降至 0.1979，降 9.4%；189/204 种语言减少 token，Santali、Tamazight、Tibetan 分别减少 34.7%、31.9%、14.9%），且在 6-lang 与 101-lang 各词表规模下连英语 token 也同步减少。UBE 在模拟 GPT-4o 与 Mistral NeMo 配比的 128K–200K 商业词表中仍降 Gini 5.5%–10.0%，并可与 SuperBPE、SCRIPT 预分词及 MYTE 形态映射正交组合。对字节级模型（如 ByT5）收益尤为直接：全部 39 种以 3 字节字符为主的 FLORES-200 语言输入缩短 29.10%–33.13%（同等窗口容纳 1.41–1.50 倍文本），字节级 Gini 降 28% 且无一语言变长。下游语言模型质量与 BBPE 持平（3 种子 101-lang/32K BPB Gini 0.1822±0.0074 vs 0.1819±0.0052），源字节对齐对比中 UBE 获最低 BPB，整模型同内容预填充吞吐在阿姆哈拉语提升 45.0%、英语提升 3.9%，Santali 可用上下文增 53%。作者来自 Samsung Research（Hyunsik Kim、Youngmoon Jung），开源代码位于 Samsung/UBE，录用于 NeurIPS 2026 主会（Poster）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-15",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-15-03",
+    "paper_id": "arxiv:2605.30861",
+    "title": "Distilling LLM Feedback for Lean Theorem Proving",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "feedback distillation",
+      "Lean 4",
+      "theorem proving",
+      "RLVR"
+    ],
+    "link": "https://arxiv.org/abs/2605.30861",
+    "brief": "任务是面向 Lean 4 形式化定理证明的推理模型在策略后训练（on-policy post-training），以突破现有 SFT+GRPO 范式中的分布偏移、奖励稀疏、探索不足与模式坍缩瓶颈。既有形式化证明流水线通常先对专家完整证明做离线 SFT，再以 GRPO 最大化 Lean 校验器的轨迹级二元奖励，但离线 SFT 成本高且易遗忘，GRPO 在全样本失败时无学习信号且容易坍缩到已有高奖励模式，难以探索含逾 30 万条声明的 Mathlib 引理库。作者在自蒸馏框架下提出 Feedback Distillation：学生模型 π_θ 在策略采样含工具调用（lean_write_file、lean_check_file、rg_in_mathlib）的证明尝试 y，由外部强模型（Claude Opus 4.6）或冻结副本结合题目、轨迹与 Lean 编译器报错生成简洁可执行的“Do X / Don’t do X”纠偏反馈 F(y)。与学生同构的教师模型 π_μ（每 5 步按 EMA 系数 α=0.9 追踪学生权重）在提示中注入特权反馈 F(y)，学生按逐 token KL 散度（Top-K=25 截断近似）对齐教师分布。相比标准离线蒸馏或 logit 匹配，该方法全程 on-policy、提供稠密 token 级信用分配，且通过自然语言传递知识，无需托管反馈模型、共享词表或提供完整解答。实验在 8×H200 上基于 verl 与 Kimina Lean Server 执行，在 LeanWorkbook 10,000 条命题上训练，并在 LeanWorkbook 测试集（256 题）与竞赛基准 MiniF2F（244 题）上评测 Qwen3-8B（初始 MiniF2F 仅 2%）与 Qwen3.5-9B（初始 11%）。结果显示，Feedback Distillation 全程保持显著高于 GRPO 的策略熵，并在成功证明中持续发现更多去重 Mathlib 引理。在二者 pass@1 相近的第 400 步检查点上，Feedback Distillation 的 pass@k 测试期扩展曲线明显更优，证实高熵对应有效解路径多样性而非噪声。两种方法高度互补：以 Feedback Distillation 检查点初始化 GRPO（FD+GRPO）稳定超越各自单独训练，使 Qwen3-8B 在 MiniF2F 上的 pass@1 从纯 GRPO 的 23% 跃升至 31%（+8 个百分点）。效率方面，因每题仅采 1 条轨迹（GRPO 采 5 条），前 200 步 rollouts 减少 5 倍（25.6k vs 128k），墙钟耗时缩短 1.8 倍（15.85h vs 27.74h，另含约 1,100 美元反馈 API 成本）。分析还表明 Claude 与真值反馈均优于原始 Lean 报错和自反馈（Self-Feedback Distillation），EMA 系数 α 权衡前期收敛与长期稳定性，且在 Qwen3.5-9B 上 FD+GRPO 取得与基于 9,494 条 Claude 证明 SFT+GRPO 相近的成绩并更少抑制“wait/hmm”等认知反思词。作者来自 FAIR at Meta、Inria、Sorbonne Université、Institut universitaire de France、CERMICS École des Ponts ParisTech 与 ENS/PSL Research University（Gaëtan Narozniak、Gérard Biau、Rémi Munos、Ahmad Rammal、Pierre Marion），录用于 NeurIPS 2026 主会（Poster）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-15",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
