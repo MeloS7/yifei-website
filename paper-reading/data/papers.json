@@ -10561,5 +10561,87 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-16-01",
+    "paper_id": "arxiv:2605.23109",
+    "title": "Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Oral)",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "formal verification",
+      "code-and-proof synthesis",
+      "theorem proving",
+      "Rocq"
+    ],
+    "link": "https://arxiv.org/abs/2605.23109",
+    "brief": "任务是直接从形式化规约出发，联合合成可执行系统代码与机器可检验的形式化证明，以解决分布式系统在任意消息交错与并发更新下需全局正确性保证、测试无法覆盖的难题。基准涵盖两部分：作者在 Rocq 中基于已发表的 Chapar 因果一致性并新建 6 个分布式键值存储一致性规约（RYW、MW、RYW+MW、MR、IDS suite CC 及带标签因果一致性 LCC，共 7 项，可提取为 OCaml 在 5-VM Google Cloud 集群实测性能），同时评估 4 个跨语言验证基准（DafnyBench、miniCodeProps、Verus-Bench、CoqStoq）、3 个真实工程证明基准（VerKer、VeriSoftBench、VeruSAGE-Bench）、3 个代码与证明联合基准（Lean 上的 VERINA 189 题、AlgoVeri 77 题、CloverBench 62 题）及 Dafny/Z3 中的 IronFleet 分布式锁（15 个文件）。以往编程智能体沿袭人工流程，先写完完整实现再做一次性事后验证，既推迟反馈又易因数据结构选型不当令证明陷入死胡同。作者提出 Inductive Deductive Synthesis（IDS），构建协同演化的双循环智能体架构：并行 Deductive Synthesis Agents（DSA）借助占位符递归拆解代码与规约，每步由 Rocq 类型检查器（返回目标、假设与策略回溯）持续验证并结合非空洞审计与性能压测反馈；受阻时 Inductive Synthesis Agent（ISA）介入，由 Proposer 在战术卡壳处补充辅助引理，由 Reloader 在战略死胡同时重构数据布局并重启 DSA。在 7 项分布式键值存储规约上，IDS 全部通过（7/7），为同提示同预算下 Codex（GPT-5.4）与 Claude Code（Opus 4.6）各 2/7 通过率的 3.5 倍；即便在二者均成功的 RYW 与 MW 上，IDS 仍快 1.6 倍且省费 17%。IDS 仅用 10 小时与 148 美元即闭合 Chapar 因果一致性证明（较原 9–12 个月专家工作提速约 200 倍；7 项均值 6.9 小时、106 美元），而纯实现 best-of-100 的 Codex 仅过 1/4（自然语言规约 0/4），给定 IDS 成品代码由 Claude Code 补证明也仅过 4/7。运行性能上，IDS 合成的有界数据结构实现吞吐最高达 Chapar 人工参考的 3 倍、IDS suite CC 与 MR 参考的 1.4 倍（p99 延迟降 1.7 倍），并在参考超时的 MW/RYW+MW 上达 152k/139k ops/s。作为通用证明器，IDS 刷新全部 10 个公开基准 SOTA：miniCodeProps 100/100、Verus-Bench 149/150，DafnyBench/miniCodeProps/CoqStoq 较同提示 Codex 分别增 +10%/+20%/+51%，VerKer 39/60（AutoRocq 18）、VeriSoftBench 432/500（前 SOTA 205）、VeruSAGE-Bench 838/849（797）、VERINA 176/189（38）、AlgoVeri 65/77（31）、CloverBench 62/62，并零公理重现证明 IronFleet 全部 15 个 Dafny 文件。消融表明移除联合发现后 4 项难规约跌至 0/3、VERINA 由 93% 降至 85%；移除结构化 Rocq 诊断令 VERINA 骤降 35 个百分点至 58%；移除性能反馈吞吐慢 1.42 倍。作者来自 UC Berkeley、Google/Google Cloud AI Research、Stanford University、UIUC 与 UC Santa Cruz（Shubham Agarwal、Alexander Krentsel、Shu Liu、Mert Cemri、Audrey Cheng、Rui Meng、Tomas Pfister、Chun-Liang Li、Sylvia Ratnasamy、Aditya Parameswaran、Matei A. Zaharia、Ion Stoica、Mohsen Lesani），录用于 NeurIPS 2026 主会（Oral）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-16",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-16-02",
+    "paper_id": "arxiv:2512.10791",
+    "title": "The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality",
+    "year": 2025,
+    "venue": "NeurIPS 2026 (Evaluations and Datasets Track, Spotlight)",
+    "topics": [
+      "summarization",
+      "reasoning"
+    ],
+    "keywords": [
+      "factuality benchmark",
+      "document grounding",
+      "long-form summarization",
+      "automated evaluation"
+    ],
+    "link": "https://arxiv.org/abs/2512.10791",
+    "brief": "任务是对大语言模型在长文档忠实摘要与依据生成、闭卷参数化知识回忆、网络检索辅助问答及多模态视觉事实推理四个维度上的事实可靠性开展全面统一评测。既往事实性基准多聚焦单一场景，导致擅长文档摘要的模型未必能在闭卷事实问答中表现良好，且公开静态评测集易受数据污染。作者构建并持续维护托管于 Kaggle 的综合性事实评测套件 The FACTS Leaderboard，所有子榜均配对公开集与留出私有集以防过拟合，并以四项均分作为总体 FACTS Score。其四大子榜分别为：（1）FACTS Grounding v2，延续 Jacovi et al.（2025）评测面向最长达 32k token 金融、科技、零售、医疗与法律等企业文档的长文本摘要、问答与改写忠实度，要求严格依据给定上下文作答；（2）FACTS Parametric，含 2,104 道源自真实用户关注且有 Wikipedia 依据的闭卷事实题（公开/私有各 1,052 道），经开源模型对抗采样筛选难题；（3）FACTS Search，含 1,884 道需调用搜索 API 解答的长尾实体与多跳检索题（公开 890、私有 994 道）；（4）FACTS Multimodal，含 1,522 道图像事实问答（公开 711、私有 811 道），涵盖视觉描述、图表解读与视觉逻辑推理。评测方法创新在于结合人工评分细则与去偏自动化裁判：FACTS Multimodal 依据人工区分的 Essential/Non-Essential 事实条目分别判定 Coverage 与 No-Contradiction 两个布尔指标；FACTS Grounding v2 将 v1 裁判（Gemini 1.5 Pro、GPT-4o、Claude 3.5 Sonnet）升级为 Gemini 2.5 Flash 与 GPT-5 双裁判集成并改进 v2 提示模板（在 N=320 留出人工标注集上验证一致性更高），同时将未充分回应用户需求的“不合格”回答判为不准确，有效缓解单模型自我偏好与敷衍拒答漏洞。在公开+私有全量榜单上评测前沿闭源模型显示，目前尚无模型总分突破 70%：Gemini 3 Pro 以 68.8% 居首（Grounding 69.0±2.1%、Multimodal 46.1±3.6%、Parametric 76.4±1.8%、Search 83.8±1.6%，Search F1 达 85.6%、拒答率 4.4%）；Gemini 2.5 Pro 以 62.1% 排第二，并在 Grounding（74.2±2.0%）与 Multimodal（46.9±3.6%）夺冠；GPT-5 以 61.8% 位列第三（Grounding 69.6%、Search 77.7%、Parametric 55.8%）；其后为 Grok 4（53.6%）、o3（52.0%）与 Claude 4.5 Opus（51.3%，Grounding 62.1%、Search 73.2%、Parametric 30.6%）。结果揭示模型跨维度事实能力显著不对称（如 o3 在 Search 达 74.8% 但在 Grounding 仅 36.2%，Gemini 2.5 Pro 在 Grounding 上反超 Gemini 3 Pro 5.2 个百分点），且多模态事实性（最高不足 47%）仍是当前最大短板。作者来自 Google DeepMind、Google Research、Kaggle、Tel Aviv University、Technion 与 Microsoft AI 等机构（Aileen Cheng、Alon Jacovi、Amir Globerson、Ben Golan、Zhaobin Kuang、Chris Alberti、Connie Tao、Slav Petrov、Fernando Pereira、Dipanjan Das 等），录用于 NeurIPS 2026 Evaluations and Datasets Track（Spotlight）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-16",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-16-03",
+    "paper_id": "arxiv:2604.19144",
+    "title": "ReflectMT: Internalizing Reflection for Efficient and High-Quality Machine Translation",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "multilingual",
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "machine translation",
+      "reflection internalization",
+      "GRPO",
+      "efficient reasoning"
+    ],
+    "link": "https://arxiv.org/abs/2604.19144",
+    "brief": "任务是在保持大推理模型（LRM）高质量机器翻译能力的同时，消除显式长链思维（CoT）推理带来的高昂输出 token 开销与推理延迟。既往推理翻译模型（如 DRT-7B、DeepTrans-7B、ExTrans-7B）多采用“先思考后翻译（pre-thinking）”范式，推理时每句动辄生成数百乃至两千余个思考 token，严重限制实际部署。作者首先通过多智能体协作构建反思翻译数据集（主实验英译中含 11,389 训练/1,000 验证/2,000 测试样本，中译英含 8,000 训练/1,000 验证/2,000 测试样本），并在官方域外基准 WMT23、WMT24 与 FLORES-200 上评估英译中及中译英、英译德、英译俄四个语言方向，采用 GPT-4o 无参考评分 GRF、MetricX-24（MX24，越低越好）、COMETKIWI-XL（CK）、句均输出 token 数以及 150 句双盲人工评测。方法上提出基于“先翻译后反思（post-thinking）”范式的两阶段强化学习反思内化框架 ReflectMT：以 Qwen2.5-7B-Instruct 经 LoRA 冷启动 SFT 学会输出 `<answer>`、`<reflection>`、`<need_revision>`、`<final_answer>` 结构化轨迹，再以 DeepSeek-V3 作为 LLM-as-a-Judge 提供格式、反思质量、改写增益与翻译质量四维奖励并用 GRPO 优化。Stage 1 以初译与终译均分 `(s_init + s_fin)/2` 培养高质量 `translate–reflect–refine` 能力；Stage 2 将翻译质量奖励改为仅看初译 `s_init`，同时大幅提高翻译权重并降低改写增益权重（训练期仍保留完整标签以维持 RL 稳定），迫使模型将反思学到的语义与文化适配知识内化至首遍输出；推理期只需在 `</answer>` 处外部早停即可实现零显式反思的直出翻译。在英译中 WMT24 上，7B 规模的 ReflectMT-Stage2 取得 86.16 GRF、2.10 MX24 与 79.86 CK，句均仅耗 47.57 token，不仅高出 DeepSeek-R1（84.03 GRF、605.42 token）2.13 分且输出 token 锐减约 92%，还超越带反思的 DeepSeek-R1（85.61 GRF、1,069.07 token，省 95.5% token）及 ExTrans-7B（81.70 GRF、1,957.79 token）与 DeepTrans-7B（76.22 GRF、2,581.52 token）。在内测集、WMT23 与 FLORES-200 上，ReflectMT-Stage2 分别达 82.55（较基座 Qwen2.5-7B-Instruct 的 73.52 提升 12.3%，30.73 token）、89.48（30.67 token）与 91.42（29.10 token）GRF，且 Stage 2 初译与终译分差收敛至 0.00–0.05（如 WMT24 为 86.16 vs. 86.19），证实反思能力已充分内化。双盲人工评测中 ReflectMT 获 91.34 分，领先带反思 DeepSeek-R1 的 89.99 分（+1.35）；英译德扩展实验在 WMT23/WMT24/FLORES-200 上分别达 80.83/77.10/78.46 GRF（仅 119/59/41 token，对比 DeepSeek-R1 的 79.42/75.80/73.33 及 820/690/840 token）。消融证实跳过显式反思的盲目改写会使 SFT 掉分（76.85→76.49），而完整反思轨迹 RL 较直接翻译 RL 显著高出 1.89 GRF（80.51 vs. 78.62）。作者来自厦门大学与腾讯微信 AI（Kunquan Li、Yingxue Zhang、Zhibin Lan、Fandong Meng、Jinsong Su），录用于 NeurIPS 2026 主会（Poster）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-16",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
