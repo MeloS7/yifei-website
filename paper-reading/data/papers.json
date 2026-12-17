@@ -10643,5 +10643,86 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-17-01",
+    "paper_id": "arxiv:2605.16371",
+    "title": "GeoSym127K: Scalable Symbolically-verifiable Synthesis for Multimodal Geometric Reasoning",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Evaluations and Datasets Track, Oral)",
+    "topics": [
+      "math",
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "multimodal geometric reasoning",
+      "neuro-symbolic synthesis",
+      "RLVR",
+      "GRPO"
+    ],
+    "link": "https://arxiv.org/abs/2605.16371",
+    "brief": "任务是攻克大视觉语言模型（LMM）在多模态几何推理中面临的视觉幻觉、数值近似导致的符号数学偏差，以及多步长程推导时的逻辑断裂问题。作者新构建了难度分层的 GeoSym127K 数据生态，包含 51,480 张高分辨率几何图、127,364 道带精确符号真值的题目与 55,577 条经答案严格验证的 CoT 问答对（GeoSym-Instruct-55K），配套 GeoSym-Caption-51K 与仅保留符号真值供 RLVR 使用的 GeoSym-RL-20K（10K Entry 与 10K Hard），并经人工专家随机抽检 1,000 条样本确认图像拓扑与符号真值准确率均达 100.0%、完整 CoT 通过率 98.4%，从中精选 511 道高难度多步题组成评测基准 GeoSym-Bench；同时在 MathVista、MathVerse（Vision-only）、MathVision 与 WeMath（Strict Score）上经 VLMEvalKit 统一评测。既往几何数据合成多依赖不可靠的 LLM 伪标签或固定启发式模板，易产生浮点累积误差与图文脱节。作者提出全自动神经符号合成框架 GeoSym Engine：以原子点集和 SymPy 解析表达式树构建任意精度符号几何流形，用类型条件概率文法驱动拓扑演化与辅助线生成；再借二值线稿连通分量分析（CCA）将封闭视觉区域严格回溯映射为自洽符号闭环，实现像素到符号的精确对齐；SymGT Solver 结合尾部偏置提问与广义符号鞋带算法推导含混合曲线区域的精确解析解，并以 `Simplify(A_pred - A_GT) == 0` 拒绝采样过滤教师 CoT；训练上结合结构化 SFT 与确定性精确匹配奖励的 RLVR（GRPO）。实验显示，在 GeoSym-Bench 上 Qwen3-VL-8B + GeoSym 取得 18.79%，超越 Doubao-1.8（11.55%）、Qwen3-VL-235B（14.68%）与 Gemini-3-Pro（15.66%）。SFT 阶段，Qwen3-VL-8B 经 GeoSym Hard 训练后四基准均分由 55.94% 升至 63.18%（+7.24%），在 MathVerse Vision-only 上较基座 38.32% 跃升至 60.41%（GeoSym Entry 达 60.53%，+22.21%），在 WeMath 上达 61.52%（+6.19%，超越 Doubao-Seed-1.8 的 58.29% 并大幅领先 TR-GeoMM 的 38.50% 与 GeoTrust-train 的 40.31%）；在 Qwen3-VL-4B 上总分增 +6.08%、MathVerse Vision-only 暴涨 +24.87%（30.33%→55.20%）；在 Qwen2.5-VL-7B 上 WeMath 增 +9.90%，最难三步题（S3）增益达 +10.91%。RLVR 阶段（Qwen2.5-VL-7B），零样本 GRPO-Entry 将总分从 39.19% 提至 42.60%（WeMath +7.24%），而在 GeoSym Hard SFT（43.71%）上叠加 GRPO-Entry 进一步推高总分峰值至 44.99%（WeMath 39.62%、MathVision 28.45%），消融证实结构化 SFT 初始化可显著抬升 RL 性能上限。作者来自香港中文大学（深圳）、商汤研究院、瑞典哈尔姆斯塔德大学、UCLA、马来亚大学与北京大学（Jinhao Jing、Zheng Ma、Jinwei Liang、Qiannian Zhao、Shawn Chen、Jing Yang、Por Lip Yee、Prayag Tiwari、Jingjing Bai、Benyou Wang、Lewei Lu、Zhan Su），录用于 NeurIPS 2026 Evaluations and Datasets Track（Oral）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-17",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-17-02",
+    "paper_id": "arxiv:2605.27788",
+    "title": "Knowing When to Ask: Segment-Level Credit Assignment for LLM Tool Use",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Spotlight)",
+    "topics": [
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "tool-use RL",
+      "segment-level credit assignment",
+      "competence boundary",
+      "SMDP"
+    ],
+    "link": "https://arxiv.org/abs/2605.27788",
+    "brief": "任务是教会大语言模型在工具增强推理中准确识别自身参数化知识边界，做到能独立解答时不盲目调用工具、超出知识范围时及时求助，并在无需外部裁判或逐步标注的条件下提升多跳推理准确率与效率。评测覆盖 Python 计算器与 Pyserini BM25 Wikipedia 检索（top-k=3）两类工具及五个基准：域内训练与评测集 GSM8K（1 跳算术选择性测试）、HotpotQA（2 跳检索）与 2WikiMQA（2 跳检索，7B 上 43% 题目可纯靠参数作答），合并约 170K 训练题（与 Search-R1 规模对齐），以及完全留作域外泛化评测的 FinQA（2–3 跳金融表格数值计算）与 MuSiQue（2–4 跳组合检索）；主表在各基准固定 500 题抽样上评测 Qwen2.5-3B/7B-Instruct，并在全量测试池与 Llama 3.1 8B Instruct 上复验。既往提示法无法教会模型感知自身知识边界，而轨迹级 RL（如 Search-R1 GRPO）对整条轨迹施加单一终端奖励、token 级 PPO（Search-R1 PPO）则因 GAE 平滑难以区分同条轨迹里有效检索、提炼失误与冗余调用。作者提出能力感知强化学习框架 CARL（Competence-Aware Reinforcement Learning）：基于半马尔可夫决策过程（SMDP）沿代码块围栏与 `</context>` 边界将每次工具交互自然拆分为 invoke（查询/代码调用）、assimilate（将原始 stdout 提炼为 `<context>` 并替换原文，免去梯度掩码）与 commit（输出终答）三类片段（option），仅凭二值终端精确匹配奖励与经分层数据热启动的片段级价值函数 `V_phi`，按 SMDP 贝尔曼方程直接计算各片段独立优势（总优势伸缩求和守恒），使同一轨迹内的查询、提炼与作答可获得正负相反的精准信用分配。在三项与 Search-R1 直接可比的检索基准上，7B CARL 均分（Avg3）达 42.2 EM（HotpotQA 47.9、2WikiMQA 48.3、MuSiQue 30.4），领先 Search-R1 PPO（35.5）+6.7 EM（域外 MuSiQue 增幅最大达 +8.3 EM）、领先 Search-R1 GRPO（31.5）+10.7 EM，同时均耗 token 由 2,098 降至 1,614（省 23%，HotpotQA/2WikiMQA 降 35–36%）；五基准均分（Avg5）达 55.5（FinQA 59.3、GSM8K 91.5）。3B 规模增益更突出（为 7B 的 1.4–1.6 倍），Avg3 达 35.4 EM，较 Search-R1 GRPO（25.8）增 +9.6 EM、较 Search-R1 PPO（24.8）增 +10.6 EM（2WikiMQA +12.6、MuSiQue +9.0 EM）；全量评测池增益保持一致（3B +10.5、7B +6.6 EM），Llama 3.1 8B 上亦较 Search-R1 GRPO 提 +8.3 EM 且省 7.8% token。机制分析表明，`V_phi(s_0)` 区分参数可解题（Tier 2）与需工具题（Tier 1）的 AUC 在 7B 达 0.93（3B 为 0.85），在 79.4% 成功提炼后上升、72.1% 遗漏答案时下降；在 7B Tier 2 问题上，CARL 将工具调用率从 Search-R1 PPO 的 82.6%（GRPO 87.5%）锐降至 38.6%（相对降 53%），同时 Tier 2 EM 反超 +9.8 分（87.0 vs. 77.2），且 Tier 1 必要调用率保持 97.8%。作者来自 Microsoft AI（Abhijit Kumar、Zoey Wu、Mohit Suley），录用于 NeurIPS 2026 主会（Spotlight）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-17",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-17-03",
+    "paper_id": "arxiv:2611.10646",
+    "title": "On the Geometric Bottlenecks of Cross-Lingual Knowledge Editing",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "cross-lingual knowledge editing",
+      "multilingual representations",
+      "locate-then-edit",
+      "representation geometry"
+    ],
+    "link": "https://arxiv.org/abs/2611.10646",
+    "brief": "任务是从表示几何机制出发，剖析多语言大语言模型中基于联想记忆的“定位—编辑（locate-then-edit）”知识更新为何难以从源语言零样本迁移至目标语言。实验在 Llama-3.1-8B 与 Gemma-3-4B 上基于多语言版 zsRE 与 CounterFact 基准开展，覆盖 English（en）向类型学跨度递增的 German（de）、Hindi（hi）、Urdu（ur）与 Chinese（zh）四种目标语言的零样本迁移，并用 XNLI 监测对比对齐干预后的通用跨语言能力变化。既往研究多默认多语言模型存在共享“中间语（interlingua）”表征，并将跨语言编辑退化视为可通过外部缓存或参数掩码修补的算法缺陷。作者针对具有闭式权重更新解的 ROME、MEMIT 与 AlphaEdit 三类主流方法，建立了跨语言迁移误差的精确几何分解与理论下界：在键空间，借源语言二阶矩矩阵白化变换证明跨语言传播标量 `alpha_{1,2}` 严格受限于白化转移矩阵对称部的 Rayleigh 商特征值区间，并指出 MEMIT 批量编辑会在远缘语言中诱发严重跨事实干扰；在值空间，将目标语言所需更新残差 `r_2` 沿源残差 `r_1` 精确分解为平行失配与正交残差失配两项，并将内部几何差距经一阶近似映射至下游 logit 迁移惩罚上界；进一步引入条件方差“私有比例（private fraction）”`eta_{1,2}`，证明任意仅输入源语言残差的修正函数均无法突破 `eta * Var(r_2)` 的理论误差下界；最后在第 16–25 层主语末 token MLP 隐状态上施加 InfoNCE 对比对齐微调（辅以 Wikipedia 语言建模正则），检验打开键空间门控后的真实效果。实验表明，键空间传播呈明显类型学分层（de ≫ zh > hi ≳ ur）：Llama-3.1-8B 上德语 `alpha` 在第 12 层峰值约 0.4，而印地语与乌尔都语全层均低于 0.08，底层特征子空间主夹角超 75°，MEMIT 批量编辑中印度语族跨事实干扰比 IR 飙升至 8–20（德语 4–5）。值空间分解揭示正交失配主导迁移误差：即使在第 16–20 层最优“语义谷”，正交分量仍占总误差约 0.90；即便对 82 条事实逐条使用目标语言 oracle 选择最优编辑层，归一化正交失配仍达 0.77–0.80，排除了选层失误解释。在 Llama-3.1-8B 第 20 层用 Ridge、两层 MLP 与 k-NN 测算源残差对目标残差的预测力，各语言对 `R^2 <= 0.0363`，私有比例 `eta_hat` 高达 0.9637–0.9921（en→de 0.9637、zh 0.9719、hi 0.9877、ur 0.9921）。对比对齐虽大幅推高键空间传播（`alpha_{1,2}`：de 0.212→0.858、hi 0.025→0.618、ur 0.015→0.517、zh 0.086→0.579），但正交值空间失配仍居 0.861–0.960 高位，导致 CounterFact 成功率表现分化（ur 46.70%→59.22%、zh 33.59%→39.51%、hi 49.61%→50.19%，而 de 反降 72.62%→61.17%）且各语言 XNLI 降 4–8 分，证实键空间表征对齐只是跨语言编辑迁移的必要而非充分条件。作者来自印度理工学院德里分校（IIT Delhi；Aastha A. K. Verma、Anwoy Chatterjee、Sparsh Jain、Tanmoy Chakraborty，按首字母排序共同贡献），录用于 NeurIPS 2026 主会（Poster）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-17",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
