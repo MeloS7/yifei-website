@@ -10724,5 +10724,86 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-18-01",
+    "paper_id": "arxiv:2610.01458",
+    "title": "Rethinking Probability-Based Reinforcement Learning From Posterior Concentration",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "verifier-free RL",
+      "posterior concentration",
+      "GRPO",
+      "token efficiency"
+    ],
+    "link": "https://arxiv.org/abs/2610.01458",
+    "brief": "任务是在缺乏外部规则或模型验证器的通用推理场景下，解决基于后验概率奖励的无验证器强化学习（verifier-free RL）在长推理链中优化失稳与低效的问题。训练沿用 General Reasoner 经 GPT-4.1 过滤的 77K 非数学推理指令集，评测横跨四项通用推理基准（MMLU-Pro Avg@2、GPQA-Diamond Avg@4、TheoremQA Avg@2 与 WebInstruct 留出集 Avg@2）及三项数学基准（MATH-500 Avg@2、Minerva Avg@4 与 AIME24 Avg@16），基座涵盖 Qwen3-4B-Base 与 Qwen2.5-7B。既往无验证器方法（如 RLPR、VeriFree、NOVER、DARL）直接以模型生成参考答案的条件概率 P(y*|x,z) 作为奖励，默认其能持续区分推理质量。作者在 MMLU-Pro 与 GPQA-Diamond 诊断中首次揭示了随长度加剧的“后验集中现象（Posterior Concentration Phenomenon, PCP）”：当推理轨迹变长时，正误轨迹对应的后验奖励趋于收敛且组内方差萎缩，即便经 GRPO 组内归一化仍会让错误轨迹获得正优势；并从序列对数似然集中理论出发，将不等长轨迹的后验对数比分解为答案窗口熵移与集中残差两项。据此提出 RLCPR 框架，由两大协同模块构成：一是不确定度感知数据采样（UDS），在 rollout 前用固定后缀“In short, the answer is ”估测前 3 个 token 的直接作答熵并缓存（每 20 步刷新），结合线性退火分位数分箱在生成前降采样易集中样本，避免 RLPR 生成后按标准差丢弃的算力浪费；二是集中感知正则化（CR），仅在组内最短轨迹超阈值且后验极差低于阈值时施加冷启动（前 160 步 λ=0、之后 0.5）的相对长度惩罚，抑制无效冗长。在 Qwen3-4B-Base 上，RLCPR 于七项基准中的六项超越全部基线，均分达 57.9%（领先 RLPR 的 56.2% 共 +1.7 分、领先 VeriFree 的 53.1% 共 +4.8 分），其中 TheoremQA 达 61.8%（+4.6）、MMLU-Pro 达 61.3%（+1.7）、WebInstruct 达 79.6%（+1.6）；虽仅在非数学数据训练，仍将 MATH-500 提至 82.9%（+1.9）、Minerva 提至 63.8%（+2.3）、AIME24 提至 16.4%（+0.6，仅 GPQA-Diamond 为 39.6% 略低于 RLPR 的 43.4%），且在 320 步仅耗 1.43B rollout token（较 RLPR 的 3.60B 节省 60.3%）即取得更高精度。在 Qwen2.5-7B 上，RLCPR 以 52.8% 均分不仅超越 RLPR（51.4%，其中 AIME24 +3.1 至 16.9%、Minerva +1.7 至 55.0%），亦反超依赖外部验证器的规则 RLVR（52.6%）与模型验证器 General Reasoner（52.0%）。消融证实 UDS 与 CR 协同效应显著，去除 CR 冷启动会使 MMLU-Pro/TheoremQA/WebInstruct 骤降 4.9/9.3/8.6 分。作者来自新加坡国立大学、香港科技大学与中国科学技术大学（Shiu-Hong Kao、Yubo Zhao、Zhenyu Tian、Pengzhan Sun、Yicong Li*、Angela Yao），录用于 ICLR 2027（OpenReview 预放榜全票 3/3/3，Oral/Spotlight 档位尚未公布，代码开源于 github.com/DanielSHKao/RLCPR）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-18",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-18-02",
+    "paper_id": "arxiv:2612.28808",
+    "title": "Inter-Trajectory Dependence Limits Answer Coverage in Local dLLM Repair",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "diffusion language models",
+      "test-time scaling",
+      "inter-trajectory dependence",
+      "answer coverage"
+    ],
+    "link": "https://arxiv.org/abs/2612.28808",
+    "brief": "任务是系统诊断掩码扩散大语言模型（dLLM）在测试时计算扩展（test-time compute scaling）中，为何反复局部重掩码修复（sequential local repair）难以将额外算力转化为更高的推理准确率，并给出推理算力分配准则。主实验覆盖四款代表性 dLLM（LLaDA-8B-Instruct、LLaDA-1.5、LLaDA-MoE-7B-A1B 与 Dream-Instruct-7B）及三项可验证推理基准——约束符号推理 Countdown、数学推理 MATH500 与代码生成 HumanEval，附录进一步扩展至 MBPP、GSM8K、ARC-Challenge、OpenBookQA、CommonsenseQA 以及开放式任务 IFEval 与 Arena-Hard。既往 dLLM 推理研究主要聚焦单条轨迹内的解码动态或启发式局部重掩码策略，尚未在候选集层面检验连续修复是否真正探索了新的答案状态。作者构建了面向候选集的“轨迹间依赖（inter-trajectory dependence）”诊断框架，结合成对答案一致率 ρ̂、独立答案数 Unique/k、oracle pass@k、正误转移率（W→C 与 C→W）、语义规范化、注意力阻断干预，以及随机重掩码、强制答案跨度重掩码与 Qwen2.5-Math-PRM-7B 引导重掩码等多维消融，并设置跨链采样与单链池化对照实验。匹配算力下（约 16× 贪心前向传播），独立采样 Best-of-16（16 个候选）在全部 12 组模型—任务配对上全面碾压 38 轮局部修复（16.4× 算力、39 个状态）：在 LLaDA-8B 上，Countdown 达 83.2% vs. 27.7%（贪心 25.4%）、MATH500 达 40.1% vs. 33.5%、HumanEval 达 46.7% vs. 34.2%；在 LLaDA-MoE 上，局部修复在 Countdown（41.3% vs. 贪心 43.4%，BoN-16 87.8%）与 MATH500（34.8% vs. 35.4%，BoN-16 45.3%）上甚至逊于贪心；Dream-7B 仅在 Countdown 上修复增至 50.0%（仍落后 BoN-16 的 73.7% 达 23.7 分），而在 HumanEval 上骤降至 23.0%（低于贪心 34.8%，BoN-16 55.9%）。固定 16 候选数诊断表明，LLaDA-8B 修复与独立采样的初始 pass@1 近乎一致，但 oracle pass@16 出现断崖分化：Countdown 仅 29.0%（1.3 个独立答案，ρ̂=0.93）vs. 独立采样 82.8%（11.5 个，ρ̂=0.08），MATH500 仅 37.0%（1.3 个，ρ̂=0.94）vs. 63.8%（6.8 个，ρ̂=0.35），HumanEval 仅 35.6%（2.3 个，ρ̂=0.80）vs. 53.0%（8.8 个，ρ̂=0.30），且显著落后多样性排斥方法 ODD。机制归因显示，跨链池化可完全恢复覆盖率而单链池化落后 18–50 个百分点（单链 64 状态仍不及独立 8 采样），LLaDA-MoE 首轮修复改写 88.7% 文本却在 1–7 轮保持 0% 正误翻转，语义规范化保留 67.5%–94.4% 覆盖差距，且强制重掩码答案区或 PRM 引导均无法弥合鸿沟。作为验证，先独立采样 k=8 条轨迹再各做 3 轮局部修复的混合策略在 Countdown 上保持高覆盖（6.50 个独立答案，ρ̂=0.077）并将 pass@8 从 72.3% 升至 75.0%（净增益 +2.54%），表明 dLLM 测试时算力应优先投入跨轨迹探索，局部修复仅宜用于精炼。作者来自复旦大学、上海人工智能实验室、香港中文大学与中国科学技术大学（Lingshuai Lin、Xinye Li、Yuhui Yao、Hongcheng Guo、Na Zou），录用于 ICLR 2027（OpenReview 预放榜评分 2/3/3/3，均分 2.75；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-18",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-18-03",
+    "paper_id": "arxiv:2602.09789",
+    "title": "When Less is More: The LLM Scaling Paradox in Context Compression",
+    "year": 2026,
+    "venue": "NeurIPS 2026 (Main Conference)",
+    "topics": [
+      "summarization"
+    ],
+    "keywords": [
+      "context compression",
+      "scaling paradox",
+      "knowledge overwriting",
+      "semantic drift"
+    ],
+    "link": "https://arxiv.org/abs/2602.09789",
+    "brief": "任务是系统探究在压缩器—解码器（compressor–decoder）有损上下文压缩范式中，扩大压缩器模型参数规模对源文本事实与关系保真度的真实影响。实验在 4,444,672 条 FineWeb 文本块上统一训练了横跨近三个数量级的 27 套压缩器配置，覆盖 Qwen-3（0.6B/1.7B/4B/8B/32B）与 LLaMA-3.2（1B/3B/11B/90B）两大家族及 4×、16×、64× 三档压缩率，主实验固定 Meta-LLaMA-3.2-8B-Instruct 解码器，并在 Qwen3-0.6B/4B/32B 跨家族解码器与 ArxivCorpus 跨域语料上复验；作者针对性地构建了两类诊断 QA 基准以解耦失真根源——知识覆写（FaithEval 598 题 + ConflictQA 1,356 题）与语义漂移（FineWeb 8,980 题 + FaithEval 11,960 题），并进一步评测下游检索增强问答（MuSiQue、QASPER）与上下文学习（BBH）。既往上下文压缩研究普遍沿用训练损失与表面重构指标（BLEU、ROUGE-L、chrF++、BERTScore-F1），默认参数缩放单调提升压缩质量。本文揭示了反直觉的“规模—保真悖论（Size-Fidelity Paradox）”：更大压缩器虽拥有更低训练损失与相近甚至更高的表面重构分，却显著削弱重建内容的源忠实度，核心源于两大机制——一是知识覆写（用内部参数先验替换反事实或罕见源事实，如将“the white strawberry”改写为“the red strawberry”），二是语义漂移（偏好释义重构而非逐字保真，导致主体/修饰/因果错位，如将“Alice hit Bob”变为“Bob hit Alice”）。在表征机制上，作者借压缩记忆矩阵的有效秩 erank(Z) 与教师强制条件 token 熵 H(Z) 探针发现：扩大压缩器规模会扩张潜在记忆的语义子空间并抬高解码条件熵，恰好与固定规模训练后期子空间收缩、条件熵下降的优化方向背道而驰，使多个先验相容的合理续写相互竞争，削弱了源特异性精确恢复。定量结果十分震撼：4× 压缩下 Qwen3-32B 表面指标最高（BLEU 0.968、ROUGE-L 0.982、BERTScore 0.998），但 16× 诊断 QA 中其知识覆写均分较 4B 骤降 -19.28%（0.67 vs. 0.83）、语义漂移骤降 -20.48%（0.66 vs. 0.83）；LLaMA-3.2-90B 在 16× 下 BLEU 最高（0.86），知识覆写却降 -20.73%（0.65 vs. 3B 0.82）、语义漂移暴跌 -27.71%（0.60 vs. 0.83），在 64× 下 BLEU 仍居首（0.33）而语义漂移重挫 -34.15%（0.28 vs. 3B 0.41），反倒是 3B–4B 中等规模压缩器保真度最优。该悖论跨解码器规模与语料稳健成立，并在 4× 下游任务中造成明显退化：MuSiQue 上 Qwen3-0.6B 获 24.14% F1 / 15.08% EM，而 Qwen3-32B 跌至 14.55% F1 / 0.53% EM；QASPER 上 1.7B 获 29.46% F1 / 19.37% EM，32B 降至 23.94% / 13.18%；BBH 上下文学习中 0.6B 均分 65.2% EM，8B 与 32B 降至 60.8% 与 60.9%。作者来自清华大学、百度 AI Search Team、西安交通大学与香港城市大学（Ruishan Guo、Yibing Liu、Guoxin Ma、Yan Wang、Yueyang Zhang、Long Xia、Kecheng Chen、Zhiyuan Sun、Daiting Shi），录用于 NeurIPS 2026 主会（Poster，OpenReview H9lFJNJ2so）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-18",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
