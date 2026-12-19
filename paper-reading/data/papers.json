@@ -10805,5 +10805,86 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-19-01",
+    "paper_id": "arxiv:2609.35378",
+    "title": "Multilinguality in Hybrid Attention LLMs",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "hybrid attention",
+      "multilingual LLMs",
+      "cross-lingual alignment",
+      "layer ordering"
+    ],
+    "link": "https://arxiv.org/abs/2609.35378",
+    "brief": "任务是首次系统研究将循环/线性注意力（Gated DeltaNet、Mamba-2、Lightning Attention 2 等）与全局 softmax 注意力交错的混合注意力大语言模型（Hybrid Attention LLMs）对多语言长上下文能力、跨语言表征组织及架构层序设计的影响。研究对照了 4 组混合与非混合模型对（Qwen3.5-35B-A3B vs. Qwen3-30B-A3B、OLMo-Hybrid vs. OLMo-3-7B、Ring-mini-linear-2.0 vs. Ring-mini-2.0、Granite-4.0-h-micro vs. Granite-4.0-Micro）并补充分析 Ling-2.6-flash 及滑动窗口注意力（SWA）混合模型 Tiny Aya Global；长文本评测基于 OneRULER 的 5 项大海捞针（NIAH）任务（英语与 10 种非英语、8K–128K 长度）；表征分析基于 FLoRes 平行语料中英语与 13 种跨语系/文字/资源层级的语言；受控架构蒸馏实验基于 FineWeb2 构造 30% 英语加 26 种多语言语料（每语留出各 1,000 篇验证与测试文档，共 52K 篇），在 1B token 预算下固定 25% 全局注意力占比（3:1，Qwen3-4B 为 9/36 层、Granite-4.1-3B 为 10/40 层），对比 Standard Periodic、Reverse Periodic、Sandwich、Interleaved Sandwich 与 Endpoint Spread 五种全局注意力层序。既往混合注意力设计多默认在每个周期块末尾放置全局注意力（N:1 的 Standard Periodic）且少有考虑多语言特性。方法上，作者提出无需显式 token 对齐的跨语言表征指标 SoftCKA（对跨语言与同语言 RBF 核矩阵行列中心化后取 Frobenius 范数），并同步追踪注意力块残差贡献 `attn_delta`；蒸馏实验跳过逐层隐状态模仿，直接以输出分布 KL 散度 `D_KL` 从冻结全注意力教师向 Gated DeltaNet 混合学生蒸馏，使模型按层序自由组织多语言表征。实验表明，非拉丁或低资源语言存在严重分词膨胀（Qwen3.5 约鲁巴语为英语 2.6×，OLMo 局部非拉丁文字达 10×），混合注意力大幅降低显存与耗时（单卡 A6000 48GB 上 128K OneRULER Qwen3.5 完成 25/40 项而 Qwen3 仅 1 项；Granite-H 64K 仅需 13.5 小时对比 Granite 61.5 小时），且随上下文增长性能差距缩小（Granite-H 英语 32K/64K 达 68.0%/61.6%，反超 Granite 的 65.6%/47.2%）。表征分析发现混合模型跨语言对齐普遍偏低（Granite-H 13/13 语、Ring-linear 11/13 语、Qwen3.5 10/13 语），对齐曲线在每个全局注意力层呈锯齿状突变并在首个全局注意力层出现最显著跨语言“事件”（SWA 混合模型 Tiny Aya 与 OLMo-3 则无此重组），且其全局注意力层更聚焦局部近邻 token。蒸馏实验进一步证实，4 种以全局注意力作为第 0 层的替代排布全程显著优于常规 Standard Periodic，仅用约 40% token（Reverse Periodic 在 Qwen3-4B 仅 34.5%、Granite-4.1-3B 仅 42.5%）即追平后者 1B token 终点交叉熵，学习提速最高约 2.5 倍；26 语测试均值上，Qwen3-4B 的 Reverse Periodic 将相对 `D_KL` 降至 0.677/0.697（两次独立重采样复现）、交叉熵差距由 0.071/0.068 降至 0.045/0.045 nats，Granite-4.1-3B 将相对 `D_KL` 降至 0.767、交叉熵差距由 0.042 减半至 0.020 nats，在 Qwen3-4B 的 23/26 语与 Granite 的 25/26 语降低困惑度，最大增益（3%–13%）及 `D_KL` 降幅前 8 语（泰卢固语、马拉雅拉姆语、泰米尔语、缅甸语、高棉语、藏语、阿姆哈拉语、亚美尼亚语）全为非拉丁文字，揭示首层全局注意力在多语言“解分词（detokenization）”中的核心作用。作者来自加州大学洛杉矶分校（UCLA）与复旦大学（Lucas Bandarkar、Junlin Hu、Chenyuan Yang、Mohsen Fayyaz、Nanyun Peng），录用于 ICLR 2027 主会（OpenReview `xT5agIyCVG`，全票满分 4/4/4，全会 42,762 篇投稿中仅 39 篇获此满分；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-19",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-19-02",
+    "paper_id": "arxiv:2609.33791",
+    "title": "Do We Really Need KL Divergence for On-Policy Distillation of Large Language Models?",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "on-policy distillation",
+      "KL divergence",
+      "reinforcement learning",
+      "multi-teacher distillation"
+    ],
+    "link": "https://arxiv.org/abs/2609.33791",
+    "brief": "任务是重新审视大语言模型在策略蒸馏（On-Policy Distillation, OPD）中长期被视作标配的逆向 KL 散度损失是否真正必要，并利用其机制发现解决多教师在策略蒸馏（MOPD）中单样本路由引发的跨领域能力冲突问题。单教师实验覆盖 5 组跨模型家族与规模的数学师生对（DeepSeek-Distill-Qwen-1.5B←JustRL-1.5B、Qwen3-1.7B-Base←Qwen3-4B-Base-RL、Llama-3.2-3B-Instruct←GT-Llama3.2-3B-MATH、Qwen3-4B-Non-Thinking←Qwen3-4B-Non-Thinking-RL-Math、Qwen3-30B-A3B-Non-Thinking←Qwen3-30B-A3B-Instruct-2507）与 2 组代码师生对（Qwen3-4B-Non-Thinking←RL-Code、DeepSeek-Distill-Qwen-1.5B←Nemotron-Research-Reasoning-1.5B），训练集采用 DAPO-Math-17k、DeepMath 与 Eurus；多教师实验以 Qwen3-4B-Non-Thinking 为学生、RL-Math 与 RL-Code 为双领域教师，在 25,276 道 DeepMath 与 25,276 道代码题（CodeContests 9,639、TACO 9,579、APPS 3,462、Codeforces 2,596）混合集上训练；评测涵盖 6 项数学基准（AIME24、AIME25、AMC、MATH500、Minerva、OlympiadBench）与 3 项代码基准（LiveCodeBench v6、HumanEval、MBPP），均报告 Avg@8。既往 OPD 沿袭离线蒸馏传统依赖逆向 KL 传递逐 token 概率幅度差，而多教师 MOPD 按样本领域路由至单一教师，易导致跨领域干扰。作者首先提出极简的 **BinaryOPD**，彻底去除 KL 幅度，仅按教师与学生 token 概率大小赋予二值方向奖励（`π_T > π_θ` 为 `+1`，反之为 `-1`），并从 OPD 状态访问高度冗余的“闭环重复反馈”机制阐明原理：学生反复回到相近状态获取最新方向信号，跨过教师分布后符号自动翻转即可迭代收敛。进一步按对数概率比 `ℓ_t = log(π_T/π_θ)` 与阈值 `ϵ=0.8` 将 token 分为高分歧正集 Group A（`ℓ_t>ϵ`）、占超 90% 的低分歧集 Group B 与高分歧负集 Group C（`ℓ_t<-ϵ`），揭示仅极少数高分歧 token 的更新方向决定成败。据此提出**共识多教师在策略蒸馏 C-MOPD**，令每条样本的每个 token 同时接受全部教师监督：教师方向一致时直接更新，冲突时只要向主领域教师 `k*` 更新不触犯其余教师的高分歧红线（`|ℓ_k|<ϵ`）即保留，否则置 0。实验显示，单教师全部 7 组配对中 BinaryOPD 在精度与训练动态（准确率、熵、响应长度）上均完整复现甚至小幅超越逆向 KL OPD：Qwen3-4B 数学六基准均分达 65.1%（vs. OPD 64.1%，AIME25 55.0% vs. 51.7%），Qwen3-1.7B 达 22.2%（vs. 21.2%），Qwen3-30B-A3B 达 55.2%（vs. 54.8%），DeepSeek-1.5B 达 54.9%（vs. 54.7%），代码均分亦几乎持平（Qwen3-4B 55.2% vs. 55.4%，DeepSeek-1.5B 50.6% vs. 51.0%）。高分歧消融尤为震撼：仅对占比不足 1.5% 的 Group A 统一赋 `+1` 即可获 64.5% 数学均分（反超全量 OPD 的 64.1%），对占超 90% 的 A+B 赋 `+1` 仍达 64.3%，但再纳入占比不足 5% 的反方向高分歧 Group C（A+B+C）则骤崩至 40.3%（AIME25 仅 15.5%），负奖励实验亦呈严格对称。多教师场景下，C-MOPD（`ϵ=0.8`）在数学与代码全部 9 项基准上一致击败 MOPD：AIME24 61.3%（vs. 60.0%）、AIME25 53.9%（vs. 52.5%）、AMC 88.0%（vs. 86.4%）、MATH500 93.0%（vs. 92.9%）、Minerva 35.5%（vs. 34.3%）、OlympiadBench 60.4%（vs. 58.8%），代码端 LiveCodeBench v6 跃升 +5.0 个百分点至 32.9%（vs. 27.9%）、HumanEval 87.8%（vs. 85.9%）、MBPP 54.3%（vs. 53.5%）；而过度保守的 `ϵ=0.0` 因零奖励比例升破 90% 仅能持平 MOPD。作者来自清华大学 LeapLab 与求真书院、北京航空航天大学、新加坡国立大学、香港中文大学与易方达基金（Wenze Lin、Jiyuan Long、Jiale Zhao、Shenzhi Wang、Xitai Jiang、Ce Luo、Rui Lan、Qianli Ma、Fukang Wen、Hui Wu、Liyuan Chen、Shuoling Liu、Jiangpeng Yan、Gao Huang），录用于 ICLR 2027 主会（OpenReview `kK5dgC2n6K`，全票满分 4/4/4；Oral/Spotlight 档位尚未公布，代码开源于 `github.com/LeapLabTHU/KL-Free-OPD`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-19",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-19-03",
+    "paper_id": "arxiv:2609.38384",
+    "title": "LeanPolish: Verified Supervision for Lean Proof Compression",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "Lean 4",
+      "theorem proving",
+      "proof compression",
+      "verified supervision"
+    ],
+    "link": "https://arxiv.org/abs/2609.38384",
+    "brief": "任务是针对大模型生成的 Lean 4 形式化数学证明普遍冗长、夹杂投机策略级联与无用引理的问题，构建可回放、核校验的局部证明压缩监督流水线，并系统剖析“搜索产生的验证数据究竟教会了模型什么——是模仿搜索顺序捷径，还是真正提升整篇证明压缩”。作者在 Lean 4.21.0 / Mathlib v4.21.0 下处理约 36,000 个证明文件（涵盖人工编写的 Mathlib v4.21.0 子集 5,789 篇、Goedel-Prover-V2-32B 生成的 Goedel-Workbook 29,750 篇与 PutnamBench 437 篇，以及去重零目标哈希泄漏的留出集 miniF2F-verified 351 篇、PutnamBench-verified 19 篇与域外生成器 AxiomProver 的 Putnam 2025 12 篇，另测 Seed-Prover 1.5 与 Aristotle IMO 2025），发布 **LeanPolish** 监督数据集，包含 12,972 个文件中的 33,402 条核校验局部编辑（51.6% 为删除无用/不可达代码、47.6% 为闭合策略替换、0.8% 为局部事实泛化）、65,596 条同状态失败候选（failed siblings），以及约 60,000 个证明状态的完整菜单候选池（含 6,641 个留出状态、其中 2,388 个具合法候选）。既往证明优化工作（如 ImProver 2、ProofOptimizer）多依赖专家迭代在整篇证明上训练或收集首次成功搜索的失败项作负样本，默认“内核通过即监督干净”。方法上，LeanPolish 借 Lean InfoTree 捕获原始证明状态，顺序执行 15 项固定菜单闭合策略替换（配可维护性特异性过滤，禁以宽泛 `simp` 覆盖显式引理）、反合一局部事实合并、无用 `have` 删除及 `<;>` 链不可达清理，并以独立进程全文件重校验；同时提出三项方法论设计：（1）**完整菜单模式**，在首次成功后继续穷举全部 15 项候选（仅增 1.1–1.3× 耗时），消除截断带来的菜单顺序泄漏；（2）**不动点迭代**，将纯符号流水线循环运行 4–8 轮直至收敛，树立公平符号基线；（3）设置零模型删除规则、匹配冻结 7B 4-shot 局部编辑器与策略合规过滤等多维对照，严格区分“监督训练收益”与“额外搜索/放宽策略收益”。实验彻底改写多项表面高分结论：在首次成功搜索的 718 组留出候选排序中，训练排序器达 100% Top-1，但完全不看证明目标、机械选菜单最末项的无模型规则亦达 100%，暴露出首次成功负样本存在致命顺序捷径；换用完整菜单 2,388 个留出状态后，该捷径规则归零（0.0%），冻结模型最高仅 36.9%（DeepSeek-Prover-V2-7B 对数概率；Qwen-32B 28.3%），而训练排序器达 **70.1%** Top-1（有效性 AUROC 0.968，回收 79% oracle 字符节省；去除目标输入则暴跌 19.1 分至 51.0%），证明完整池才提供真实状态依赖信号。在教师选中 1,406 个局部编辑位点上，LoRA 微调的 DeepSeek-Prover-V2-7B 与 Qwen2.5-Coder-7B 回收 92%–98% 教师节省，但 558 处（约 40%）是提示中无目标标记即可判定的删除位点（无模型删除规则独揽 Putnam 2025 微调收益 90%）；剔除删除后微调模型在策略替换位点达 42.1%–79.0%（DeepSeek SFT 于 miniF2F/PutnamBench/AxiomProver 达 79.0%/74.4%/49.1%，远超 4-shot 冻结基线的 0%–17.9%），而 DPO 在 miniF2F 反比 SFT 低 2.1 分。在独立全文件验证评测中，纯符号 LeanPolish 迭代至不动点即将 miniF2F 351 篇 token 压缩率从单轮 19.7% 提至 **27.5%**（miniF2F-99 达 **29.76%**，PutnamBench 19 篇从 6.14% 提至 **16.07%**），超越全部单轮神经混合方案（21.37%–23.14%）；在 PutnamBench 与 AxiomProver 上交替运行 LeanPolish 与微调局部编辑器可达 **20.25%** 与 **5.05%**（纯符号不动点 16.07% 与 1.76%），但匹配冻结 4-shot 7B 局部编辑器单轮混合已持平甚至略胜微调版（miniF2F-99 为 23.14% vs. 22.41%，PutnamBench 为 9.31% vs. 9.02%）。真正可清晰归因于训练的整篇收益体现在全证明改写（k=16）：用 LeanPolish 成对数据微调使核校验 token 压缩率在 PutnamBench 上从冻结基线的 **2.76%** 翻倍至 **5.53%**，在 miniF2F-99 上从 **12.52%** 提至 **16.36%**。作者为帝国理工学院（Imperial College London）的 Pauline Bourigault，录用于 ICLR 2027 主会（OpenReview `yRmdNlDhJS`，全票满分 4/4/4；Oral/Spotlight 档位尚未公布，代码开源于 `github.com/paulinebourigault/leanpolish`，数据集开源于 `huggingface.co/datasets/leanpolish-anon/lean-proof-compression`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-19",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
