@@ -10886,5 +10886,87 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-20-01",
+    "paper_id": "arxiv:2609.37725",
+    "title": "Context Language Models",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "summarization",
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "context management",
+      "context compaction",
+      "stepwise GRPO",
+      "suffix cache reuse"
+    ],
+    "link": "https://arxiv.org/abs/2609.37725",
+    "brief": "任务是解决大语言模型长程智能体任务中上下文管理长期依赖外部人工框架（harness）的问题，提出让模型原生自主管理自身上下文的新范式 **Context Language Models (CLMs)**。作者新构建了将上下文管理能力与推理/知识解耦的诊断基准 **ContextBench**（32K 上下文预算、最高 24× 压力，含 Needle Retention、Sudoku Sketchpad、KV Store 与 Log Triage 4 项任务），并在深度检索 **BrowseComp-Plus**（830 题）、终端编程 **TerminalBench 2.1**（89 题）与 **OpenThoughts-TBLite**、4 项数学优化开放题（Circle Packing N=26、Heilbronn 三角形、2D 最小最大距离比、Erdős 最小重叠）、12 小时单仓优化 **EdgeBench-10**（10 题×3 种子）及 24 小时 6 仓库多智能体群 **Software World**（17 项未见下游 CPU 基准）上系统评测，在线强化学习则基于 **OpenResearcher**（3,040 题）训练。既往方案要么由框架按固定阈值触发摘要压缩（如 Codex-style summarization、MEM1），要么仅开放预定义压缩/卸载工具（如 Self-Compact、Context Folding、ACM、RLM）。CLM 将标准仅追加转移 `c_{t+1} = c_t ⊕ f_θ^{LM}(c_t)` 推广为模型自主映射 `c_{t+1} = f_θ^{CLM}(c_t)`：把实时上下文镜像为可编辑文件，允许模型通过 Bash 自由增删改写、编写压缩函数或创建内部笔记角色并即时同步至推理端，同时天然扩展至多智能体多上下文文件协同。在此基础上，CLM 支持单句自然语言指令引导与反思式技能演化，提出结合“成功门控效率优势（success-gated efficiency advantage）”的分步 GRPO 算法（仅在成功轨迹组内按 prefix-reuse FLOPs 排序，避免刷分式误删），并在 SGLang 中协同设计 **Suffix Cache Reuse (SCR)**，对编辑后保留的至多 K=6 段后缀复用 KV 缓存并重旋转 RoPE 位置编码（混合模型的线性注意力层则复用编辑前循环状态快照）。实验表明，零样本下（Qwen3.6-27B，32K 预算），CLM 在 BrowseComp-Plus 达 **59.4%**，相对最强基线 Codex-style summarization 提升 **11.4%** 且减少 **21.5%** prefix-reuse FLOPs（较 MEM1 省 28.9%）；TerminalBench 2.1 追平最强基线且仅用 **70%** 算力，TBLite 以 91% 算力取得 **73.7% vs. 67.0%**。数学优化（Claude 4.6 Sonnet）全部 4 题超越专用进化框架 OpenEvolve（Heilbronn 0.03653 vs. 0.03127 提升 16.8%，Circle Packing 2.618/子智能体 2.636 vs. 2.541）；12 小时 EdgeBench-10（32K）上 Qwen3.6-27B 达 **44.6** 分且仅耗 **179 PFLOPs**（摘要基线 42.3 分、437 PFLOPs，降算力 **59%**），Claude 4.6 Sonnet 达 **51.0 vs. 42.3**；24 小时 Software World（GPT-5.6-Sol）同成本下游加速比提升 **65%**。技能演化将 Qwen3.6-27B 在 ContextBench 留出 KV Store 准确率由 **38.3%** 推升至 **74.2%**（+35.9 分）；经分步 GRPO 后，Qwen3.5-9B 在 BrowseComp-Plus 从 **28.8%** 跃升至 **42.5%**（相对 +47.6%）且单题算力降至 **1.34 PFLOPs**（较同配方训练的摘要基线 42.1%/2.19 PFLOPs 省 **38.8%** 算力）；叠加 SCR 后 SGLang 服务端算力再降 **35%** 且精度持平。作者来自华盛顿大学（UW）、Meta Superintelligence Labs、MIT 与 Trillium Labs（Rulin Shao、Shannon Zejiang Shen、Junjie Oscar Yin、Nathan Lambert、Mike Lewis、Wen-tau Yih、Luke Zettlemoyer、Pang Wei Koh 等 13 人），录用于 ICLR 2027 主会（OpenReview `U1ObEVC4A7`，全票满分 4/4/4，全会 42,762 篇投稿中仅 39 篇获全票 4.00、其中 3 审 `4;4;4` 仅 38 篇；Oral/Spotlight 档位尚未公布，代码开源于 `github.com/facebookresearch/context-language-models`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-20",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-20-02",
+    "paper_id": "arxiv:2610.07168",
+    "title": "A Theory of Platonic Representations in Language Models",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "platonic representation hypothesis",
+      "multilingual LLMs",
+      "cross-lingual alignment",
+      "belief propagation"
+    ],
+    "link": "https://arxiv.org/abs/2610.07168",
+    "brief": "任务是从第一性原理建立理论框架，解释多语言与多模态大语言模型中间层涌现跨语言表征相似性——即“柏拉图式表征假说（Platonic Representation Hypothesis）”——的生成机制，并严格区分几何相似性（similarity）与坐标对齐（alignment）。作者构建受控合成基准 **Multilingual Random Hierarchy Model (MRHM)**（扩展随机层次模型概率上下文无关文法 PCFG，主设定树深 L=4、分支数 s=2、每符号规则数 m=4、词表 v=16，并扩展至变拓扑二/三叉树），令两门语言共享顶层 L_shared 层抽象语义产生式规则、在底层 L_surface 层使用互斥词表与表层规则（覆盖 (3,1)、(2,2)、(1,3) 划分），并以概率 ε 随机替换 L_surface 子树引入可控语码转换（code-switching）；在 8 层 GPT 风格 Transformer 上于 2^15 留出句与 N=2,048 翻译对上系统检验，同时在真实自然语言 **Europarl** 平行语料（英–德、英–罗、英–波、英–芬 4 语言对）与 3 个预训练模型（**Mistral-7B-v0.1**、**OLMo-3-7B**、**EuroLLM-9B**）上验证，采用对局部邻域敏感的 **Information Imbalance (II)**（越低越相似）与 **mKNN**（k=10）度量。既往多语言表征研究多停留在经验观测或依赖全局 CKA，缺乏连接下一词预测目标与跨层表征演化的解析理论。本文指出，树状层次文法下的贝叶斯最优下一词预测等价于**置信传播（Belief Propagation, BP）**：编码阶段消息自底向上推断共享高层隐变量，解码阶段再自顶向下回到语言特定词表；将逐步消息（配残差衰减率 γ=1/2）线性编码为 (2L-1) 层理论网络，并与固定拓扑且 ε=0 时的 (L+1) 步“纯编码器”捷径对照，从而定量预测跨层相似性曲线与对齐相变。理论还直接导出构造性算子**逐层新颖度（layerwise novelty）** `r^(k) = h^(k) - (h^(k-1)W_k + b_k)`（以岭回归拟合层间仿射预测），剥离由残差流携带的浅层表层细节以提纯当前层新计算的抽象语义。实验表明，理论 BP 网络与训练 Transformer 高度吻合，统一解释多语言 LLM 五大经验规律：（1）因低层消息需保留供解码使用，共享语义必然与语言特定结构共存；（2）跨语言 II 呈 U 形（mKNN 呈倒 U 形）并在中间层达峰值，且在变拓扑或语码转换（ε=0.1）下稳定呈现编码–解码双阶段；（3）语言亲缘越近（L_surface 越小）相似性越强，即使两门语言由两个独立初始化模型分别训练亦成立；（4）随训练量 P 与低资源语言占比 P_B/P 增大，模型逐层解析至更深文法层 ℓ_*，最小 II 呈幂律下降（MRHM 指数 α≈0.5，呼应真实多语言 LLM 的 α≈0.2）；（5）跨语言线性探针（cross-probing）证明共享层次本身仅诱发几何相似而非坐标对齐，当 ε=0 时单靠扩增数据无法对齐，坐标对齐由有效跨语言信号 εP 主导并精确遵循临界边界 P_threshold ∝ ε^(-1)。在真实预训练模型（Mistral-7B-v0.1、OLMo-3-7B、EuroLLM-9B）的全部 4 组 Europarl 语言对上，layerwise novelty 相比原始隐状态、简单残差差值 `h^(k)-h^(k-1)` 及 supra-word residual 一致降低中间层 II 并提升 mKNN，证实该理论预测在自然语言中成立。作者来自约翰霍普金斯大学（JHU）、洛桑联邦理工学院（EPFL）与意大利国际高等研究院（SISSA）（Darshil Doshi、Wenjie Zhou、Corinna Elena Wegner、Daniel J. Korchinski、Santiago Acevedo、Matthieu Wyart），录用于 ICLR 2027 主会（OpenReview `fxtLdanc2R`，审稿评分 `3;4;4`、均分 3.67/4.00，为全会评分第二高的多语言方向论文；Oral/Spotlight 档位尚未公布，代码开源于 `github.com/d-doshi/platonic`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-20",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-20-03",
+    "paper_id": "arxiv:2605.28295",
+    "title": "Diversifying RLVR Rollouts via First-Token Exploration",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "RLVR",
+      "rollout diversity",
+      "first-token exploration",
+      "mathematical reasoning"
+    ],
+    "link": "https://arxiv.org/abs/2605.28295",
+    "brief": "任务是解决可验证奖励强化学习（RLVR，如 GRPO、DAPO）中因组内采样轨迹同质化导致的探索瓶颈及“Pass@1 升、Pass@64 降”的多样性坍缩问题，揭示响应首词元（first token）是低语义负载却高杠杆的探索入口。研究覆盖 8 个模型（0.5B–14B，包括 **Qwen2.5-0.5B/3B/7B/14B-Instruct**、**Llama3.2-3B-Instruct**、**Qwen3.5-9B**、**DeepSeek-R1-Distill-Qwen-7B** 与 **Qwen2.5-Coder-3B-Instruct**，诊断实验延伸至 72B 及 **Gemma4-31B**）；数学推理基于 **GSM8K**、**BigMath-Easy** 与 **BigMath** 训练，在 **GSM8K**、**MATH-500**、**AIME 2024/2025** 与 **AMC 2023** 上报告 Pass@1/Pass@8/Pass@64；代码生成基于去污染 Python 单元测试集（Open R1）训练，在 **HumanEval+**、**MBPP+** 与 **LiveCodeBench v4** 上评测。既往 RLVR 多样性方法普遍聚焦推理中途的高熵分叉词元、树搜索分支或全局升温，而将首词元（如 `<think>` 后的“First”“Let”“To”或首个代码词元）视为固定脚手架甚至共享前缀复用。作者诊断出显著非对称性：在 Qwen2.5-7B-Instruct / GSM8K（T=1.0）上，rank-1 与 rank-20 首词元采样概率相差约 5 万倍（0.653 vs. 1.30×10^-5，各家族 3B–72B 跨度达 10^3–10^7 倍），但下游正确率几乎持平（87.69% vs. 85.41%）；剥离首词元后，不同首词元引导出的续写分布仍占据截然不同的语义区域，且标准 GRPO 训练还会进一步加剧首词元概率坍缩（即便升温至 T=2.0，rank-20 在 G=8 组内被采中概率仍仅约 1.4%，同时破坏后续脆弱推理步）。据此提出极简即插即用算法 **REFT (Rollout Exploration with First-Token Diversification)**：仅在首词元位置从策略自身 top-N 合法候选中无放回均匀抽取 K 个（默认 N=20, K=4），将总预算 G 均分为 G/K 条续写，其余解码、验证、优势计算与 GRPO/DAPO 损失完全不变。实验显示，数学推理中 REFT 在全部模型与两种目标上同步提升 Pass@1、Pass@8 与 Pass@64：Qwen2.5-7B-Instruct（GRPO）4 项竞赛数学均分 Pass@1 从 **37.58%** 提至 **43.82%**（+6.24，AIME24 13.33%→20.00%、AIME25 10.00%→16.67%、AMC23 55.00%→65.00%），Pass@8 从 **55.35%** 提至 **59.72%**；Qwen3.5-9B（GRPO）数学均分 Pass@1 从 **57.55%** 提至 **63.20%**（+5.65，AMC23 达 90.00%），Qwen2.5-14B-Instruct 从 **40.93%** 提至 **45.04%**（+4.11），Qwen2.5-3B-Instruct（DAPO）从 **30.42%** 提至 **35.09%**（+4.67）。尤为关键的是，REFT 打破大预算覆盖衰退：6 组模型–目标配对在数学均分 Pass@64 平均提升 **+3.13** 个百分点（如 Qwen2.5-3B DAPO 65.13%→69.18%、Qwen2.5-7B GRPO 68.95%→71.54%）；在 Qwen2.5-3B / GSM8K 严格对照中，Rollout-MT、Token-MT、LATR 及首词元升温 T=2.0、次词元/最大熵位置对照在 Pass@64 上全部低于基线 GRPO（97.73%–98.56% vs. 98.64%），唯有 REFT 以约 **1.00×** GRPO 的最低步耗时（对比已有方法 1.34×–4.81×）全面领先（Pass@1 **86.28%**、Pass@8 **96.13%**、Pass@64 **99.39%**）。代码生成在 12/12 组对比中全部胜出（DeepSeek-7B MBPP+ Pass@1 61.9%→65.1%；Qwen2.5-Coder-3B HumanEval+ Pass@1 79.3%→82.3%）。首词元损失掩码消融证实仅屏蔽首词元梯度几乎无效（84.53%→84.61%），而掩码叠加 REFT 仍显著领先（85.75%，Pass@64 99.01%），且训练中全错零方差组比例持续低于标准采样，确证增益源于有效探索覆盖。作者来自延世大学人工智能系（Yonsei University，Soeun Kim、Albert No），录用于 ICLR 2027 主会（OpenReview `4H7FrE66De`，审稿评分 `3;4;4`、均分 3.67/4.00；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-20",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
