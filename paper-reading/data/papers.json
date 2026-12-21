@@ -10968,5 +10968,86 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-21-01",
+    "paper_id": "arxiv:2612.18405",
+    "title": "Translating Research to Slides: Audience-Grounded Presentation Generation via Verifiable Transduction Graphs",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "summarization",
+      "reasoning"
+    ],
+    "keywords": [
+      "paper-to-slides",
+      "scientific summarization",
+      "transduction graph",
+      "audience adaptation"
+    ],
+    "link": "https://arxiv.org/abs/2612.18405",
+    "brief": "任务是面向科研论文到学术演讲幻灯片的自动摘要与生成，解决同一份共享幻灯片需同时服务不同背景与目标受众（如专家、初学者与技术采纳者）且必须严格保留原文证据、前置条件与结论适用范围的约束转译难题。评测覆盖 **ArcBench**（100 篇论文，含 4 维 Judge：TQ/NF/VL/VT 与 4 维 Quiz：Story/Visuals/Hard/Depth，均 0–100 分）以及作者基于 X+Slides 构建的学术子集 **Academic50**（50 篇论文、5,089 个源文档锚定探针，用同一份共享幻灯片联合评测 specialists、learners 与 decision makers 三类受众画像，报告宏平均覆盖率 Cov.、声明正确率 Corr.、E/slide、E/time 与正确率折算时间效率 Safe E/time），主生成底座采用 GPT-5.5 并跨底座在 Gemini-3.8-Flash 上验证。既往论文转幻灯片系统（如 ArcDeck、DeepPresenter、DeepSlides、EvoPresent、MemSlides、SlideGen）虽涉及内容组织、受众规划或渲染后微调，但源语义、受众目标、叙事顺序与保真约束之间的映射长期隐式耦合，容易为迎合受众表达而引入无依据结论或过早省略限定条件。本文提出联合受众语义转导框架 **AudienceDeck**：先从正文、图表与公式提取并独立复核源锚定语义单元，连同 Expert/Novice/Adopter 三视图规格与页数/时长预算冻结为不可变任务契约；再将候选叙事规划显式编码为**可执行转导图（executable transduction graph）**，记录每条适配对应的源语义、转导操作、叙事节拍与必须可见的限定条件。独立评审模块 **PlanQE** 对候选图执行保真度、核心覆盖、结构前置顺序与预算四项硬门控（结论早于其必要条件出现即拒收并可触发单轮预选修正），通过后由**前缀敏感选择器（prefix-sensitive selector）**综合每页累积可见前缀的误推风险与终态目标达成度择优，最后执行可追溯页面编译、渲染后可见性审计与有界局部修复。实验表明，在 Academic50 上，AudienceDeck 在 7 个主系统中宏平均覆盖率（**0.7811**，较最强基线 SlideGen 的 0.661 提升 **+12.05** 个百分点，其中 specialists 领先 +17.6、decision makers +11.2、learners +7.5）、声明正确率（**0.9744**，较 DeepPresenter 的 0.939 提升 +3.51 个百分点）与 Safe E/time（**1.9604**）三项均排名第一，E/time（**2.015**）排名第二；在 ArcBench 上取得 **86.6** Judge-Mean 与 **83.8** Quiz-Mean，较最强基线 DeepPresenter（74.9 / 77.6）配对提升 **+11.74** 与 **+6.16** 分（Holm 校正 p<0.001，Judge 在 90/100 篇胜出），相比联合受众提示版 ArcDeck-Joint（67.6 / 82.2）仍领先 **+19.0** 与 **+1.6** 分（Academic50 覆盖率高 +7.39 个百分点）；换用 Gemini-3.8-Flash 底座仍保持全面领先（ArcBench Judge/Quiz **88.10 / 84.58**，X+Slides 覆盖率 **89.59%**、正确率 **88.75%**）。在 28 篇 ArcBench 控制消融中，终态选择下用可执行转导图替换结构化大纲使 Quiz-Mean 提升 **+8.29** 分（84.46→92.75）、Judge-Mean 提升 **+1.28** 分（86.64→87.92）；在 236 份初稿中，前缀门控截获 133 份过早给出结论的草案，单轮修正后 94 份通过全部门控，盲评中过早结论判定下降 **2.18** 个百分点（95% CI [0.94, 3.46]）。作者来自百度（Baidu, Inc.）、哈尔滨理工大学、山东大学、中科院计算所（ICT, CAS）、苏州大学与清华大学（Runze Li、Lingyong Yan、Yukun Zhao、Jingcheng Shang、Yucheng Shen、Kexin Wang、Weixian Shi、Shuaiqiang Wang、Jianmin Wu），录用于 ICLR 2027 主会（OpenReview `aKJCIuxEUr`，审稿评分 `3;3;4`、均分 3.33/4.00；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-21",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-21-02",
+    "paper_id": "arxiv:2606.10968",
+    "title": "Beyond Uniform Token-Level Trust Region in LLM Reinforcement Learning",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "RLVR",
+      "trust region",
+      "policy optimization",
+      "prefix divergence"
+    ],
+    "link": "https://arxiv.org/abs/2606.10968",
+    "brief": "任务是改进面向大语言模型推理的可验证奖励强化学习（RLVR）中的词元级信任域机制，解决现有 PPO/GRPO/DPPO 等方法在长链自回归生成中训练失稳与探索效率受限的问题。实验统一基于约 17K 可验证数学推理题集 **DAPO-Math-17k** 与 `verl` GRPO/DAPO 管线训练（不加 KL 惩罚与熵正则），覆盖 4 组 Qwen3 稠密及 MoE 设置：**Qwen3-1.7B**（后训练模型）、**Qwen3-1.7B-Base**、**Qwen3-8B-Base**（最大长度 8k、每题 8 条采样）与 **Qwen3-30B-A3B-Base**（最大长度 16k、每题 16 条采样），在严格对齐的训练步窗口内以竞赛数学基准 **AIME24、AIME25、AIME26** 的无加权平均 **Avg@16** 为主指标，系统对比 GRPO（Clip-Higher）、MinPRO、CISPO、DPPO、TRM-Max 与 TRM-Avg 6 种代表性信任域方法。既往词元级信任域（如 PPO/GRPO 比率裁剪或 DPPO 散度掩码）对整条回复施加位置无关、逐词元独立的均匀阈值，与自回归生成存在两重根本冲突：其一，早期词元偏移会通过条件历史沿整个后缀级联放大，本文由最大耦合证明其代理残差系数随剩余步长线性增长（λ_t ∝ T−t），导致均匀阈值对早期约束不足而对后期探索过紧；其二，孤立检查单步散度无视前缀漂移的逐步累积，允许连续词元反复贴近上限从而拉大状态访问分布偏移。作者从有限时域性能差恒等式出发，结合 Abel 求和导出前缀受约束的策略改进界，将最坏情形残差系数由 O(δ²) 严格收紧至 O(δ·δ_b)，据此提出即插即用的词元级掩码规则 **CPPO (Cumulative Prefix-divergence Policy Optimization)**：保持原有 PPO/GRPO 比率优势目标与 DPPO 同款 Top-K reduced-TV 散度不变、无新增损失项，仅通过两项耦合约束决定更新掩码——（1）单调递减的位置权重阈值 w_t·D_t ≤ δ（线性调度 w_t ∈ [0.8, 1]，早期严控、后期放宽）；（2）逐前缀动态累积预算 P_m ≤ δ_b·W_m（后训练模型固定 δ_b=0.015，Base 模型取单序列散度 90% 分位数在 [δ_b^min, 2δ_b^min] 内自适应限幅以兼顾冷启动探索）。实验表明，CPPO 在全部 4 组模型上均取得最高 AIME24/25/26 Avg@16：**Qwen3-1.7B** 达 **31.88%**（领先次优 CISPO 28.82% 达 **+3.06** 点、领先同配置 DPPO 28.19% 达 **+3.69** 点）；**Qwen3-1.7B-Base** 达 **12.78%**（领先次优 +0.91、较 DPPO +1.88）；**Qwen3-8B-Base** 达 **31.11%**（较次优 MinPRO 29.72% +1.39、较 DPPO 28.89% +2.22）；在最易放大前缀漂移的 16k 长推理 **Qwen3-30B-A3B-Base** 上达 **54.79%**，较次优 DPPO（49.23%）大幅领先 **+5.56** 个百分点、较 GRPO（38.19%）提升 **+16.60** 点，而同设置下 CISPO 在第 215 步训练崩溃、序列级 TRM-Max 退化至 20.27%。消融实验验证位置权重与累积前缀预算各自独立有效且互补；随机打乱位置权重顺序后成绩明显下滑，证实增益来自自回归顺序而非阈值异质性；将散度估计替换为 KL 或 Binary-TV 仍稳定领先 DPPO 及同阈值序列级 TRM Max&Avg，确证累积前缀预算是核心驱动力。作者来自腾讯混元（Tencent Hunyuan，Renjie Mao、Xiangxin Zhou、Lvfang Tao、Yixin Ding、Yu Shi、Yongguang Lin、Yuheng Wu、Honglin Zhu、Qian Qiu、Wenxi Zhu），录用于 ICLR 2027 主会（OpenReview `XPE0YgOE6H`，审稿评分 `3;4;4`、均分 3.67/4.00；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-21",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-21-03",
+    "paper_id": "arxiv:2610.11275",
+    "title": "Phonological Interference in Multilingual Speech Models",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "multilingual speech",
+      "code-switching",
+      "phonological interference",
+      "mechanistic interpretability"
+    ],
+    "link": "https://arxiv.org/abs/2610.11275",
+    "brief": "任务是从机理层面揭示并缓解多语言音素级语音模型（涵盖语音转音素识别与 IPA 条件语音合成）在语码转换（code-switching）及未见低资源语言输入上的系统性失效现象——**音系干扰（phonological interference）**。实验在两套语码转换基准（真实双语朗读 **SwitchLingua** 288 条，覆盖英语与德/西/法/意/印地/韩语 6 组配对；以及由 **FLEURS** 单语片段受控拼接的 **Spliced FLEURS** 300 条、6 种语言有序配对，控长且控说话人切换）和覆盖 **43** 种训练未见低资源语言的 **DoReCo**（PRiSM 版）上系统评测，单语无损检验覆盖 **TIMIT**、**L2-ARCTIC**、**GMU accent** 与 **DoReCo**；研究对象包括两款基于约 17k 小时 IPAPack++ 训练的多语言音素识别器 **POWSM**（E-Branchformer 编码器+自回归/CTC 解码）与 **PhoneticXeus**（Xeus 编码器+CTC，训练无语言标签）、一款基于 Qwen2 与流匹配并以 PanPhon 构音特征在 16 语 30k IPAPack++ 样本上微调的 IPA 条件 TTS 模型 **CosyVoice3**，并将机理分析延伸至标准多语言 ASR 模型 **Whisper**。既往语码转换研究多停留在词级错误率评估或数据增强，未能定位底层音素错误的原因。本文定义音系干扰为模型由全局上下文估计单一语言并强加其音素库，从而覆盖与之冲突的局部非共享音素（unshared phonemes），并以单独处理各语段（sep）与合并处理（tog）的非共享音素召回率降幅 Δ 予以量化。利用 16 语言训练帧类心经类内协方差白化张成的 **15 维低维语言子空间**（不足各模型隐藏维度的 2%），作者通过因果激活转向证实该子空间直接驱动音系干扰，并提出免训练、免外部语种识别器的推理期修复算法 **Windowed Language Estimation (WLE)**：仅在特定中间层（POWSM 第 6–8 块、PhoneticXeus 第 14–18 块、TTS 第 14–22 块）将整句编码在语言子空间内的投影替换为局部短窗口（识别器用 2 秒滑窗/1 秒步长，TTS 用约 24 音素固定窗或语段窗）估计的投影，保持其余隐藏表征不变。实验发现，语码转换下三款模型均丢失 **32%–79%** 的非共享音素召回率，精确匹配降幅为共享音素的 **1.9–8.2 倍**，SwitchLingua 上 65%（TTS）、70%（PhoneticXeus）和 78%（POWSM CTC）的缺失系被另一语言音素直接替换（构音特征距离达最近目标音素的 3–4 倍）；在 43 种未见 DoReCo 语言上，语言探针置信度最高三分位较最低三分位使非共享音素召回率额外下降 **0.053**（POWSM）和 **0.060**（PhoneticXeus），而共享音素微升 +0.015/+0.029。将单语语音在该子空间转向目标语言 B 可复现 86%–88%（识别器）及约 50%（TTS）的非共享音素损失（单方向 A→B 即占 97% 效应，同秩随机子空间对照 Δ 仅 0.03–0.06），在 **Whisper** 编码器上实施同类编辑亦使目标语言 token 概率提升 **+0.20** 并牵引转录语种。引入 WLE 后，三类模型的语码转换干扰显著消除 **34%–69%**：TTS 干扰 Δ 由 0.302 降至 **0.199**（固定窗，降 34%）与 **0.093**（语段窗，降 **69%**，略优真实语言 Oracle 0.106），PhoneticXeus 由 0.507 降至 **0.214**（降 **58%**），POWSM 由 0.448 降至 **0.288**（降 **36%**）；且 WLE 在 TIMIT、L2-ARCTIC、GMU accent 与 DoReCo 单语基准上几乎零代价（ΔPER 在 **±0.35 pp** 内、ΔPFER 在 **±0.15 pp** 内，远优于朴素整句滑窗 1–3 pp 的 PER 退化）。作者来自特拉维夫大学（Tel Aviv University）与迈阿密大学（University of Miami）（Moran Yanuka、Raja Giryes、Morris Alper），录用于 ICLR 2027 主会（OpenReview `XSBrOVGVXn`，审稿评分 `3;3;4`、均分 3.33/4.00，并列全会未收录多语言方向最高分；Oral/Spotlight 档位尚未公布，项目主页 `moranyanuka.github.io/phonological-interference`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-21",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
