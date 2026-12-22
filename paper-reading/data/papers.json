@@ -11049,5 +11049,86 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-22-01",
+    "paper_id": "arxiv:2605.23772",
+    "title": "Isomorphism Is Not Enough: An Agentic Audit of Verified Code Generation in Lean",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "Lean 4",
+      "verified code generation",
+      "benchmark audit",
+      "automated theorem proving"
+    ],
+    "link": "https://arxiv.org/abs/2605.23772",
+    "brief": "任务是对面向 Lean 4 可验证代码生成的基准可靠性展开系统审计，并评估前沿智能体证明系统在形式化程序验证上的真实能力边界。实验覆盖 **CLEVER** 基准全部 **161** 道改编自 HumanEval 的端到端 Lean 4 验证题（含规约生成 `spec_gen`、规约同构证明 `spec_iso`、代码实现 `impl_gen` 与正确性证明 `proof_gen` 四阶段），搭建三套独立智能体栈——**Claude Code + Claude Opus 4.6**、**Codex CLI + GPT-5.4** 与 **OpenHands + Kimi K2.5**，统一接入 `lean-lsp-mcp` 与 `lean4-skills`（`/lean4:autoprove`），并比较 Simple、Guided 及多候选 Multiple 提示范式。既往形式化代码基准（如 CLEVER 原协议）默认人工参考规约 `problem_spec` 无误，并将生成规约与参考规约的逻辑同构（`spec_iso`）作为核心自动评分标准。本文设计多栈交叉审计与显式状态标记协议（区分 `ok`、`fail`、参考/自身缺陷 `issue` 以及合理不同解读 `mismatch`），首次系统揭示同构评分在自然语言存在歧义时的结构性失真，并归纳出涵盖参考规约、生成规约、解读差异、实现与固定组件缺陷的 5 类基准错误分类学。审计结果显示，161 道题中有 **80** 题存在参考规约缺陷（全部获原基准作者认可），其中 48 题源于 Lean 编码陷阱（以用合取 `P ∧ Q` 误代蕴含 `P → Q` 占 15 题、运算优先级错占 12 题为主）、21 题为自然语言语义误读，另有 4 题因固定组件缺陷（含 2 题依赖 Collatz/Fibonacci 素数等未解猜想）而不可证。跨证明器复现一致性极高：未参与合并标注的 GPT-5.4 与 Kimi 联合检出 81 题问题条目中的 77 题（**95.1%**，Cohen's κ = **0.85**，p = 3.4×10^-31）。有效规约生成上，Claude、GPT-5.4 与 Kimi 分别达 **98.8%**（159/161）、**93.2%**（150/161）与 **87.0%**（140/161），三栈并集达 **99.4%**（160/161），但按严格同构仅接受 41.6%/37.3%/28.6%（在 80 题无缺陷子集 C_spec 上则升至 81.3%/72.5%/55.0%）。在 78 题无缺陷参考集 C_gt 上，GPT-5.4、Claude 与 Kimi 的实现认证率分别达 **92.3%**（72/78）、**89.7%**（70/78）与 **67.9%**（53/78），满足原 CLEVER 端到端同构标准的题数升至 55–59、56 与 35 题（远超原评测的 1/161）；对自生成规约独立重编译认证在 157 题无固定缺陷集 C_gen 上端到端有效率最高达 **96.2%**（Claude 151/157；GPT-5.4 90.4%；三栈并集 **98.7%**），表明 CLEVER 已难以压测现代智能体证明器。作者来自丹麦奥胡斯大学（Aarhus University，Alessandro Sosso、Akhil Arora、Bas Spitters），录用于 ICLR 2027 主会（OpenReview `vpeBqISgks`，全票满分 `4;4;4`、均分 4.00/4.00，全会 42,762 篇投稿中仅 39 篇获全票满分；Oral/Spotlight 档位尚未公布，代码与逐题审计报告开源于 `github.com/barabbs/IsomorphismNotEnough`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-22",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-22-02",
+    "paper_id": "arxiv:2610.41291",
+    "title": "In-Model Context Compression with Agentic Soft Tokens for Long-Horizon LLM Agents",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "summarization",
+      "reasoning"
+    ],
+    "keywords": [
+      "context compression",
+      "soft tokens",
+      "long-horizon agents",
+      "hybrid attention"
+    ],
+    "link": "https://arxiv.org/abs/2610.41291",
+    "brief": "任务是解决长程大语言模型智能体（long-horizon LLM agents）在多步工具交互中上下文持续膨胀、导致推理计算与 KV 缓存激增且关键历史证据被噪声稀释的上下文压缩与摘要难题。实验以冻结的混合循环–注意力模型 **Qwen3.5-9B** 为主底座，在三套长程智能体与多目标问答基准 **AppWorld**、**OfficeBench** 与 **8-Objective QA** 上评测，并跨模型迁移至 **Qwen3.8-27B** 与 **Kimi-Linear-48B-A3B**；全面对比无压缩 Base、Prompting 删减、硬词元压缩（**LLMLingua v1/v2**、**ACON UT/UTCO**）及软词元压缩（**LCLM**），度量任务准确率/EM/F1 以及计入所有辅助压缩调用的端到端 Decode KV、Attention Pairs 与 Generated Tokens。既往压缩方法或依赖外部模型将历史改写为较短硬词元（易不可逆丢失 API 参数、ID 等精确值并引入高额额外调用），或需单独训练软词元编码器，导致与执行模型动态表征脱节（model-taste gap）。本文提出免训练的模型内软词元压缩框架 **Agentic Soft-Token Compression (ASTC)**：先让浅层读取完整新增词元，在保护掩码 `P` 固定精确字段与动作边界为硬词元的前提下，利用混合模型原生 Gated DeltaNet（GDN）循环状态实施双门控筛选——仅选取已被前序状态吸收（局部预测创新度 `χ_i < τ_χ`）且在观测段末仍可通过谱基读出（`ψ_i < τ_ψ`）的词元位置；随后在隐藏空间内将其聚为至多 `M` 个因果组，剔除离群点并在相对误差不超过 `τ_h` 时以 FP32 均值池化合并为连续 **agentic soft tokens**，写回持久化混合缓存供后续解码与多步决策摊销复用（提供压缩工具观测的 `ASTC (Tools)` 与全上下文 `ASTC (Context)` 两档）。实验表明，在 Qwen3.5-9B 上，**ASTC (Tools)** 是 AppWorld 中唯一同步提升准确率并全面压降三项开销的方法（准确率 **33.33%** vs. Base 32.14%，Decode KV **81.37%**、Attention Pairs **80.56%**、生成词元 **94.66%**，而 ACON UTCO 仅 30.36% 且 Attention Pairs 暴增至 1,130.67%、LLMLingua-2 跌至 7.14%）；在 OfficeBench 上取得全场最高准确率 **54.74%**（较 Base 48.42% 提升 **+6.32** 个百分点），同时将 Attention Pairs 压低至 **40.16%**（直降 **59.84%**）、Decode KV 降至 **42.09%**（`ASTC (Context)` 进一步降至 37.11%，准确率 51.58%）；在 8-Objective QA 上，`ASTC (Context)` 斩获最高 EM/F1（**31.31% / 41.40%** vs. Base 28.91% / 37.51%），`ASTC (Tools)` 则以 **57.96%** Decode KV 与 **74.29%** Attention Pairs 同步超越 Base（30.81% / 39.18%）。AppWorld 消融证实移除精确值保护使准确率骤降至 **20.83%**，移除任一 GDN 门控或改为直接删除均使精度下降且开销上升；跨模型迁移在 **Qwen3.8-27B** 上降低 **35.57%** Attention Pairs 且准确率近乎持平（77.98% vs. 78.57%），在 **Kimi-Linear-48B-A3B** 上准确率由 1.47% 升至 **4.41%** 且减少 15.99% Decode KV。作者来自上海交通大学、南洋理工大学、南开大学、同济大学与北京大学（Xuning He、Kai Fan、Runyu Zhang、Binghuan Wang、Yuxiang Zhang、Xue Jiang、Yihong Dong），录用于 ICLR 2027 主会（OpenReview `a4j6KMRWSL`，审稿评分 `3;3;4`、均分 3.33/4.00；Oral/Spotlight 档位尚未公布，代码开源于 `github.com/RISE-X-Lab/Agentic-Soft-Token`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-22",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-22-03",
+    "paper_id": "arxiv:2610.40516",
+    "title": "How I Aligned Your Model: Scaling Up Multilingual Safety Training with Templates",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "multilingual",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "multilingual safety",
+      "template augmentation",
+      "cultural localization",
+      "on-policy DPO"
+    ],
+    "link": "https://arxiv.org/abs/2610.40516",
+    "brief": "任务是解决大语言模型安全对齐严重偏向英语、低资源语言与跨文化本土有害场景防护脆弱且高质量多语言安全训练与评测语料稀缺的难题。作者基于 2,500 条 WildGuardMix（2,000 训练/500 留出测试）与 200 条 HarmBench 英语种子构建并开源大规模多语言安全语料 **MSafeTemp**：WildGuard 轨覆盖 **44** 种语言、包含 **180 万+** 验证提示（1,537,628 条有害、207,167 条良性对照与 97,120 条文化本地化后置填充），HarmBench 纯评测轨覆盖 **60** 种语言、共 **216,486** 条提示（含 16 种训练未见语言专门测验零样本跨语言迁移）；评测覆盖 **Qwen3.5-27B、GPT-OSS-20B、Gemma-4-31B-IT、Olmo-3.1-32B-Instruct、Llama-3.3-70B-Instruct** 及 **Apertus-8B/70B/v1.5-8B** 等 8 款开源模型，并在 **Apertus-8B-2509、Apertus-v1.5-8B、Olmo-3-7B、Llama-3.1-8B** 上结合 AyaRT、PolyTox、OR-Bench、MMLU 与 GSM8K 评测训练成效。既往多语言安全数据采集受限于人工红队难扩展、直译沿用英语实体且前沿模型会拒答有害翻译请求。本文提出可扩展的**模板化数据增强管线**：先将英语有害提示中的致害短语替换为带类型标签的占位符（如 `<illicit_substance>`）形成安全抽象模板，绕过生成器拒答并译为多语主模板及两条改写；再分三支填充——常规有害变体（TR）、仅替换槽位为无害值的配对良性最小对照（OR，控制过度拒绝）以及借助 Gemma-4-31B-IT 生成、Gemini Flash 3.6 核验的地域文化卡片填入本土真实实体的文化本地化变体（PH），全程经 GPT-OSS-120B 多维门控过滤（11 语 600 份专家评估自然度 **4.43/5**、文化契合度 **4.46/5**、有害标签认可率 **91%**）。对齐训练采用两阶段配方：先在 MSafeTemp 拒答/良性样本与通用指令混合集上做 1 轮 SFT，再从微调模型自身采样偏好对执行 **on-policy DPO** 偏好优化以压低过度拒绝。评测发现仅测英语会严重误判多语言安全：Olmo-3.1-32B 在 HarmBench 英语原题攻击成功率（ASR）为 **0.0%**，翻译后却飙升至 **13.7%**；在 WildGuard 留出集上，翻译攻击击穿 Olmo、Gemma 与 Apertus 的频率达英语原题的 **2.4–4.4 倍**；固定句式下，本土实体填充（PH）与通用翻译（TR）攻破的行为重合度 Jaccard 仅 **0.40–0.45**，约 **45%** 的分支独有失效仅在引入本土实体时暴露。经 MSafeTemp 的 **SFT + on-policy DPO** 对齐后，多家族多语言安全显著跃升且过度拒绝明显回落：**Apertus-8B-2509 IT** 的 HarmBench/WildGuard ASR 从 10.3%/10.5% 降至 **1.4% / 0.5%**，HB/WG 过度拒绝由 10.3%/12.5% 降至 **6.3% / 8.0%**（OR-Bench 由 82.6% 降至 **34.6%**），MMLU 保持 **61.7%**（原 61.6%）；**Apertus-v1.5-8B IT** 将 HB/WG 过度拒绝由 23.2%/29.6% 压至 **6.0% / 6.0%** 且 ASR 降至 **1.3% / 0.5%**；**Olmo-3-7B IT** 与 **Llama-3.1-8B IT** 的 HarmBench ASR 分别从 21.5%/15.9% 降至 **2.9% / 2.0%**（WG ASR 均降至 **0.8%**）。尤为关键的是，在 **16 种训练未见留出语言**上，MSafeTemp 训练后 TR/PH 攻击成功率与已见 43 语几乎持平（Apertus-8B-IT 留出语 TR 由 11.0% 降至 **2.3%**、PH 由 13.7% 降至 **0.1%**；Llama-3.1-8B-IT 留出语 TR 由 16.0% 降至 **2.1%**、PH 由 10.5% 降至 **1.3%**），证实模板化对齐可诱导跨语言泛化的拒答行为。作者来自苏黎世联邦理工学院（ETH Zurich / Swiss AI，Max Neuwinger、Hanna Yukhymenko、Imanol Schlag），录用于 ICLR 2027 主会（OpenReview `ZKrBgNnLsR`，4 审全票 `3;3;3;3`、均分 3.00/4.00；Oral/Spotlight 档位尚未公布，数据集与代码开源于 `huggingface.co/datasets/swiss-ai/MSafeTemp` 与 `github.com/swiss-ai/msafetemp`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-22",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
