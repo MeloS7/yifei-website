@@ -11130,5 +11130,87 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-23-01",
+    "paper_id": "arxiv:2610.13075",
+    "title": "LongHarness: Advancing Agentic Reasoning over 100M-Token Corpora via Stateful Evidence Management",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "summarization",
+      "reasoning"
+    ],
+    "keywords": [
+      "long-context reasoning",
+      "stateful evidence management",
+      "agent harness",
+      "corpus synthesis"
+    ],
+    "link": "https://arxiv.org/abs/2610.13075",
+    "brief": "任务是解决超长文档语料库级（最高约 100M tokens）的多文档证据综合、提炼与智能体推理难题，防止交互历史不断膨胀导致的失控探索与证据状态漂移。评测覆盖四项长上下文与语料库级基准：**OfficeQA Pro V1**（133 题、697 份美国财政部文档、约 100M tokens）、**OfficeQA Pro V2**（90 道跨文档复合数值综合题、1,435 份文档）、**AA-LCR-1.1**（100 题、30 组 234 份文档，均长 99,325 tokens）与 **LongBench v2 Long** 子集（108 题、132K–1.38M 词），以 **GLM-5.3-Flash** 与 **Qwen3.8-Flash** 为配对底座，对比 10 个前沿模型的 256K 窗口 BM25 直接推理基线以及 **Claude Code**、**Codex**、**RLM** 等主流智能体框架。既往智能体框架将检索到的证据与演化中的结论隐式混杂在对话历史中，容易出现无效重复检索或忽略后续证据修正。本文提出无需额外策略训练、模型无关的运行时框架 **LongHarness**，核心耦合两项显式状态机制：其一是 **Evidence–Conclusion Coevolution（证据—结论协同演化）**，维护显式 Conclusion State，用未解决的信息缺口与竞争假设引导下一步 Search/Read，同时用新证据强化或修订对应结论；其二是基于持久化 **EvidenceBank** 的 **Evidence Lifecycle Management（证据生命周期管理）**，强制所有入库陈述绑定已读取原文的溯源引用（由控制器校验引用合法性），并支持显式 `upsert` 与 `revise`（将旧条目置为 superseded 或撤回），辅以带引用校验的 `Compute` 与 `Final` 动作。实验表明，在 GLM-5.3-Flash 上，LongHarness 将 OfficeQA Pro 精确匹配率从直接推理的 15.8%/4.4% 跃升至 V1 **60.2%**（领先 Claude Code **+12.0** 个百分点、Codex **+13.6** 个百分点）与 V2 **61.1%**（领先 Codex **+18.9** 个百分点、Claude Code **+25.5** 个百分点），并在 AA-LCR（**84.0%**，+5.0 pp）和 LongBench v2 Long（**75.9%**，+6.5 pp）全面领先，四基准均分达 **70.3%**（远超 Codex 58.8%、Claude Code 56.4% 及最优直接推理模型 Kimi-K3 的 46.2%）；三次重复运行均分 V1 **59.90%**（标准差 0.43）、V2 **59.63%**（标准差 1.28），稳定性突出。在 Qwen3.8-Flash 上亦取得 V1 **61.7%**（+8.3 pp vs. Claude Code）、V2 **51.1%**、AA-LCR **87.0%**、LongBench v2 Long **76.9%**，均分 **69.2%**。消融实验证实移除持久化状态、协同演化、或退化为只追加不修订的 Naive Evidence Accumulation 均使 V2 掉点 **7.8–10.0** 个百分点，且结构化结论显著优于自由文本笔记（-7.8 pp）；轨迹审计显示其在 V2 上的检索覆盖率（87.8%）、条件证据采纳率（87.3%）与答案转化率（79.7%）全面领先竞品框架。作者来自复旦大学、上海人工智能实验室、北京大学、上海交通大学、中国科学技术大学与哈尔滨工业大学（Songtao Huang、Zhijie Zhong、Xiaohan He、Shiyang Feng 等），录用于 ICLR 2027 主会（OpenReview `6BgHc3SjtG`，审稿评分 `3;4;4`、均分 3.67/4.00；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-23",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-23-02",
+    "paper_id": "arxiv:2610.00606",
+    "title": "Where's Waldo? Query-language Preference under Cross-lingual Knowledge Disparities",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "multilingual",
+      "reasoning"
+    ],
+    "keywords": [
+      "multilingual QA",
+      "query-language preference",
+      "knowledge conflict",
+      "cross-lingual disparity"
+    ],
+    "link": "https://arxiv.org/abs/2610.00606",
+    "brief": "任务是系统诊断并缓解多语言大语言模型在综合跨语言文档证据时的“查询语言偏好”（query-language preference）——即面对信息缺失或事实冲突的跨语言来源时，模型倾向偏信与用户提问语言一致的文档，导致语义等价的问题因语言不同得到相互矛盾的回答。作者基于真实维基百科多语言修订历史构建并发布新基准 **WALDO**（*WikipediA Lost in Disparity of knOwledge*），覆盖法语、中文、日语、韩语、孟加拉语 5 种源语言与英语配对，包含约 **12K** 对齐的多语言问答对，分别考察 **Knowledge Gap**（事实仅存在于源语言版本、英文版缺失）与 **Knowledge Conflict**（在英文版中受控注入日期、数字、人物、地点、机构等冲突事实）两类场景；对每个被测模型均严格过滤至其知识截止日期之后且无上下文时双语均答错的样本（平均保留率 23.8%），并随机化文档顺序以排除参数记忆与位置偏差。评测涵盖 8 款长上下文（≥128K）模型，包括开源 **LLaMA-3.1 8B**、**Qwen-3 8B**、**Aya-Expanse 8B** 及闭源 **GPT-4o**、**GPT-4.1**、**DeepSeek-V4-Pro**、**Grok-4.3**、**GPT-5.5**。区别于既往仅在跨语言知识等价条件下观察偏好的研究，本文不仅通过反转文档角色验证了冲突偏好的双向稳健性并排除了预训练效应、嵌入相似度、表面线索与主题局部性等 4 类混杂因素，还提出两种互补缓解机制：免训练的机制干预 **QPHA（Query-language Preference Head Ablation）**，通过梯度—激活归因对比定位驱动查询语言偏好的注意力头并做零化/均值消融；以及仅用 10% 冲突修订数据训练的 **QLoRA** 适配方法，设计 **Promote** 与 **Contrastive（Forget–Retain–Promote）** 长度归一化对数似然目标。诊断显示：在 Knowledge Gap 下，闭源模型基本克服了查询语言偏好，但开源模型仍存在显著答案一致率缺口（LLaMA-3.1 **15.9%**、Qwen-3 **12.1%**、专为多语训练的 Aya-Expanse 反达 **18.2%**）；而在 Knowledge Conflict 下，全部 8 款模型均呈现严重偏好，平均答案一致率缺口高达 **55.7%**，且反转文档角色后缺口仍在 **-45.1% 至 -65.3%** 之间；按语言资源拆分，冲突下的答案概率缺口与资源丰度负相关（孟加拉语 **28.0%** > 日语 25.8% > 韩语 23.5% > 中文 17.8% > 法语 12.6%）。缓解实验中，**QPHA（k=8）** 平均削减答案一致率缺口 **4.8** 个百分点、均值消融削减概率缺口 **9.2** 个百分点（显著优于随机消融的 1.2–2.1 pp，且仅消融 k=2 个头即达统计显著）；**QLoRA** 效果更为显著，Promote 与 Contrastive 目标分别将平均一致率缺口压降 **58.0%** 与 **59.0%**（最高降幅 **61.5** 个百分点，使 LLaMA-3.1/Qwen-3/Aya-Expanse 的一致率缺口由 63.0%/59.0%/58.8% 骤降至 **1.5% / 1.4% / 0.9%**），概率缺口亦降低 **20.7%**，并可泛化至角色反转场景。作者来自马里兰大学与微软（Dayeon Ki、Ruochen Zhang、Silviu Cucerzan、Ryen W. White、Ning Gao），录用于 ICLR 2027 主会（OpenReview `4bR5VUQ1G3`，审稿评分 `3;3;3`、均分 3.00/4.00；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-23",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-23-03",
+    "paper_id": "arxiv:2602.01705",
+    "title": "LaDi-RL: Latent Diffusion Reasoning Prevents Diversity Collapse in Reinforcement Learning",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "latent diffusion",
+      "RLVR",
+      "diversity collapse",
+      "hierarchical rollout"
+    ],
+    "link": "https://arxiv.org/abs/2602.01705",
+    "brief": "任务是解决大语言模型强化学习（RL）在数学与代码推理中因离散词元空间优化引发的熵/多样性坍缩问题——标准 GRPO 虽能提升 `pass@1`，却往往压缩高采样预算下的解覆盖率（`pass@k` 甚至跌破基座模型上界）。实验覆盖两大推理域：数学推理基于 **DeepSeek-R1-Distill-Qwen-7B**（R1-Distill SFT + 约 40K **DeepScaleR-Preview** RL 训练），评测 **AIME 2024**、**AIME 2025**、**AMC 2023**、**MATH-500**、**Minerva Math** 与 **OlympiadBench** 6 个基准；代码生成基于 **Qwen3-8B-Base**（1.4M Ling-Coder SFT + 24K AceCoder/KodCoder RL 训练），评测 **MBPP**、**MBPP+**、**HumanEval**、**HumanEval+** 与 **LiveCodeBench v6** 5 个基准，全面对比 AR Vanilla GRPO、GRPO+Entropy Adv.、HybridGRPO、SofT-GRPO、Soft Thinking、Multiplex Thinking、单步 VAE 策略 **LaVAE-RL** 及离散扩散语言模型（Dream、LLaDA、Diffu-Coder）。既往 RL 方法主要在词元级通过熵奖励或裁剪启发式维持探索，与推理本身全局、语义、轨迹级的决策结构失配。本文提出 **LaDi-RL**（arXiv v3 题为 *Prevents Entropy Collapse*），将 RL 探索迁移至连续潜在扩散推理空间（基于 LaDiR）：首先借由 FlowGRPO 将确定性 ODE 去噪流转化为随机 SDE 策略步（仅 K=10 步且无 CFG），实现多模态轨迹级探索；其次针对“潜在推理好坏与文本解码优劣混杂”的信用分配难题，提出 **Hierarchical N×M Rollout**，为每题先采样 N 条潜在扩散轨迹、再为每条轨迹解码 M 份文本答案——潜在策略以同潜在块下 M 份答案的均值奖励计算组优势，文本策略以同潜在块内 M 份答案的局部相对优势更新，实现双策略解耦与联合优化；最后引入时间衰减核排斥力 **Diversity Guidance**，在去噪早期显式推开相近潜在轨迹，无需依赖策略熵即可维持全局探索多样性。实验表明，数学推理上 LaDi-RL 六基准平均 `pass@1` 达 **43.45%**（较基座 35.77% 提升 **+7.68** 个百分点；AIME24 **22.3%**、AIME25 **20.5%**、AMC23 **52.6%**、MATH-500 **81.4%**、Minerva **40.7%**、OlympiadBench **43.2%**），超越 AR Vanilla GRPO（37.73%，+5.72 pp）、GRPO+Entropy Adv.（38.82%，+4.63 pp）与 Multiplex Thinking（41.55%，+1.90 pp）；代码生成平均 `pass@1` 达 **77.08%**（较基座 60.58% 提升 **+16.50** 个百分点；MBPP **84.2%**、MBPP+ **75.1%**、HumanEval **90.5%**、HumanEval+ **82.9%**、LCB V6 **52.7%**），领先 Vanilla GRPO **+9.40** 个百分点与 GRPO+Entropy Adv. **+7.72** 个百分点。尤为关键的是在高采样 `pass@128` 上，Vanilla GRPO（73.2%）与 SofT-GRPO（71.4%）均跌破基座（76.4%），而 **LaDi-RL 跃升至 86.1%**（+9.7 pp vs. 基座、+12.9 pp vs. GRPO），GPT-5 评测语义多样性由基座 0.29 / GRPO 0.18 提升至 **0.52**，在全部基准的 k=128 上打破基座上界（AIME25 **+13.4**、OlympiadBench **+11.9**、MBPP+ **+12.8**、HumanEval+ **+11.8**、LCB **+5.6**）。消融证实扩散策略大幅优于单步 VAE（LaVAE-RL 仅 35.2%）、4×4 分层采样为 LaDi-RL 带来 **+17.1 pp** 增益（GRPO 仅 +2.2 pp）、移除排斥引导掉点 3.1 pp；推理时仅用 **64 个潜在词元**替代标准 GRPO 平均 3,447 词元的长思维链，端到端推理耗时由 **6.5 s** 降至 **3.7 s**。作者来自加州大学圣迭戈分校（UC San Diego）与 Apple（Haoqiang Kang、Yizhe Zhang、Nikki Lijing Kuang、Yi-An Ma、Lianhui Qin），录用于 ICLR 2027 主会（OpenReview `8QDrmv2Qn9`，审稿评分 `3;4;4`、均分 3.67/4.00；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-23",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
