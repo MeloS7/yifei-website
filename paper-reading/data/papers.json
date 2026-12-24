@@ -11212,5 +11212,86 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-24-01",
+    "paper_id": "arxiv:2609.02959",
+    "title": "The Direction of Ignorance: LLMs Encode and Temper a Unigram Prior",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "mechanistic interpretability",
+      "unigram prior",
+      "tempered Bayesian inference",
+      "inference-time control"
+    ],
+    "link": "https://arxiv.org/abs/2609.02959",
+    "brief": "任务是从机制可解释性层面揭示大语言模型在上下文信息不足或高度不确定时如何回退至语料库一元词频先验（unigram prior），并验证能否通过推理期干预因果性地调控这种先验依赖以提升数学推理能力。研究横跨 4 大解码器模型家族（**Llama-3.2/3.1** 1B–405B、**Qwen-2.5/3**、**Gemma-3** 与 **Pythia** 410M–6.9B，参数量覆盖 0.4B–405B），基于 `monology/pile-uncopyrighted` 统计高频前 70% 词表的经验一元分布；在 200 段连贯/打乱/拼接的 **WikiText** 段落上追踪上下文动态，在 **GSM8K** 前 **1,536** 题（贪婪 8-shot CoT）上对 9 款 1B–12B 指令微调模型开展推理期因果调控，并对比基座模型与 **13** 款经蒸馏、数学持续预训练、思维链 SFT 或 GRPO 强化学习后训练的推理/数学变体。既往研究多将词嵌入中的词频各向异性视为需消除的“表示退化”缺陷，或需通过海量前向传播逐一搜寻数万个 MLP 词频神经元。本文（ICLR 2027 OpenReview 题为 *LLM Priors and the Direction of Ignorance*）证明一元先验由解嵌入矩阵（unembedding matrix）中**唯一一个方向**（作者称为 **direction of ignorance** $\\bm{d}_{\\mathrm{prior}}$）直接编码：无需任何一次前向传播，仅对解嵌入权重做一次闭式对数线性最小二乘回归即可唯一恢复该方向。将最终预测隐状态沿该方向做正交分解 $\\bm{y} = \\lambda \\bm{d}_{\\mathrm{prior}} + \\bm{y}_{\\mathrm{context}}$，所得到的无量纲逐词元**先验载荷因子** $\\lambda$ 在代数上恰好把下一词元预测分解为**回火贝叶斯更新（tempered Bayesian update）**——即一元先验的 $\\lambda$ 次幂乘以上下文似然 $p_{\\mathrm{unigram}}(w)^\\lambda L_{\\mathrm{context}}(w)$，由此实现跨模型家族与尺度的统一比较，并允许推理期以 $\\bm{y}(\\alpha) = \\alpha \\lambda \\bm{d}_{\\mathrm{prior}} + \\bm{y}_{\\mathrm{context}}$ 直接缩放先验强度。实验表明，该单一方向在全部 14 个开源权重中均高精度重构一元分布（Llama 家族 $R^2 \\approx 0.86\\text{–}0.92$，其中 Llama-3.1-405B 达 **$R^2 = 0.915$**、归一化 KL 散度 **$\\mathrm{nKL} = 0.0370$**；Gemma/Qwen 为 $0.77\\text{–}0.83$，Pythia 为 $0.75\\text{–}0.81$，全系 $\\mathrm{nKL} \\le 0.083$），且在 Pythia 检查点中仅需数百训练步即从均匀分布基线（$\\approx 1$）暴降一个数量级，证实其为训练涌现机制。在 200 段 WikiText 上，$\\lambda$ 随连贯语境累积迅速下降（Llama-3.1-70B 在高语境区甚至自动降为负值 $\\lambda < 0$ 以主动抑制高频词），而在词元打乱对照中持续维持高位，并在第 100/200 词元切换段落时立即反弹后再度回落。推理期调控显示，在 **Llama-3.2-3B-Instruct**（原始 GSM8K 准确率 **87.7%**）上令 $\\alpha = 0.65$ 削弱先验可取得 **14.3%** 的净错误率下降（分支路径分析证实其压低逗号/连词等高频先验、抬升语境关键推理词），而放大先验或施加等幅随机方向扰动均损害准确率；跨 9 款 1B–12B 模型峰值均见正向降错，其中 Llama-3.2-3B-Instruct 与 **Gemma-3-12B-Instruct** 达统计显著。尺度与后训练规律进一步揭示，后段语境（位置 250–299）的 $|\\lambda|$ 随隐层维度呈幂律衰减（拟合指数 **$-2.0 \\pm 0.2$**），且 **13 款推理/数学后训练变体中有 12 款**的先验依赖显著低于同构基座，确立了“削弱先验提升推理、推理后训练抑制先验”的双向因果闭环。作者来自康奈尔大学、麻省理工学院（MIT）、伦敦帝国理工学院与 Goodfire AI（Toni J.B. Liu、Gurbir Arora、Jiajun Bao、Mitchell Ostrow、Yizhou Liu、Raphaël Sarfati、Nicolas Boullé、Christopher J. Earls），录用于 ICLR 2027 主会（OpenReview `2wtiLzDgGs`，全票满分 `4;4;4`、均分 4.00/4.00，全会 42,762 篇投稿中仅 39 篇获全票满分；Oral/Spotlight 档位尚未公布，代码开源于 `github.com/AntonioLiu97/direction-of-ignorance`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-24",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-24-02",
+    "paper_id": "arxiv:2611.34852",
+    "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "summarization",
+      "reasoning"
+    ],
+    "keywords": [
+      "deep research",
+      "report synthesis",
+      "knowledge coverage",
+      "benchmark"
+    ],
+    "link": "https://arxiv.org/abs/2611.34852",
+    "brief": "任务是针对深度研究智能体（deep research agents）的多源证据检索与长篇研究报告综合（long-form synthesis / summarization）能力，建立以**结构化知识覆盖度**为核心目标的评测基准，清晰区分报告究竟“覆盖了多少主要研究方向（广度）”以及“沿关联知识链条深入推进了多远（深度）”。作者构建并开源新基准 **DRBench Pro**：覆盖 WebOrganizer 全部 **24** 个领域，每领域选取 2 个维基百科根实体，经三跳广度优先扩展与 Claude Opus 4.8 筛选建成 **48** 棵局部知识树（平均约 1.5K 节点/树）；再从每棵树采样 3 组互不重叠的 10 分支子图，生成 **144** 道开放式专业研究题与 **44,102** 条锚定在具体实体关系边上的证据型评分细则（rubrics）。评测涵盖三类共 **16** 个系统（以 **Gemini 2.5 Pro** 为统一评委，将三档判定映射为二值覆盖率）：端到端深度研究系统（**o3 Deep Research**、**Perplexity Sonar Deep Research**、**Qwen Deep Research**）、原生联网大模型（**Claude Opus 5**、**Grok 4.5**、**GPT-5.6 Sol**、**Gemini 3.1 Pro Preview**、**Sonar Reasoning Pro**、**Qwen3.8 Max**），以及统一固定维基百科快照（`enwiki-20260701-v1`）与工作流预算的本地研究框架下的 7 款底座模型（**Qwen3.8 Max**、**MiniMax M3**、**GLM 5.2**、**DeepSeek V4 Flash/Pro**、**Qwen3.7 Plus**、**Gemma 4 31B**）。既往深度研究基准或依赖高成本人工细则难以跨领域扩展，或将自动生成的细则做扁平加总，既把排版文风与知识覆盖混为一谈，又掩盖了“广而浅”与“深而窄”的本质差异。本文创新在于由同一局部知识子图联合生成开放式研究问题与隐藏的边级评分细则（被测智能体仅见问题），在汇总评分时完整保留参考树拓扑结构，自底向上递归计算**拓扑感知广度 Breadth**（对 10 个研究方向等权并融合后代覆盖）、**拓扑感知深度 Depth**（按分支深度排序加权，对缺失中间节点的断链施加连续性折扣而非直接清零）以及二者的几何平均**综合覆盖率** $S_c = \\sqrt{B_c D_c}$。实验表明，**Claude Opus 5** 位列全场第一，综合覆盖率 **57.04%**（广度 **53.09%**、深度 **61.91%**，在 24 个领域中领跑 23 个，仅文学领域由 o3 Deep Research 居首），紧随其后的是 **Grok 4.5**（**50.98%**，广度 49.06% / 深度 53.69%）与 **o3 Deep Research**（**49.45%**，广度 45.77% / 深度 54.32%），GPT-5.6 Sol 为 47.80%、Perplexity Sonar Deep Research 为 46.06%，显示即便最前沿系统距离完备覆盖仍有显著提升空间。广度与深度排名呈现明显交错，揭示了工作流对探索策略的深远影响：同一模型 **Qwen3.8 Max** 在可控本地研究框架下取得 **47.94%** 综合分（领跑本地框架组，高于 MiniMax M3 与 GLM 5.2 的 45.34%），较其原生联网版（36.53%）在广度上高出 **+15.54** 个百分点、深度高出 **+6.28** 个百分点；跨领域上软件开发（53.69%）与科技（52.36%）得分最高，工业（28.58%）与餐饮（35.45%）最低。质量与效度审计进一步证实：全部 144 题人工审核均获研究价值与公开可答性 Good 评级，7,385 次实体核查确认字面泄露率仅 **0.108%**（第一跳为 0%）；在 12 题 72 份报告上与 3 位专家评分的均值相关性达 **Kendall $\\tau_b = 0.696\\text{–}0.751$**、**Spearman $\\rho_s = 0.777\\text{–}0.833$**（大幅超越扁平覆盖率的 0.508 / 0.597）；在 3,695 条细则人工复核上，Gemini 2.5 Pro 的二值 **Macro-F1 达 0.893**（高于 DeepSeek V4 Pro 的 0.865 与 Qwen 3.8 Max 的 0.840）；超参数扰动下排名 Spearman 相关保持 $\\ge 0.997$（广度）与 $\\ge 0.976$（深度），且换用 Kimi K2.6 重建 10 例任务后 Claude Opus 5 依然保持榜首（40.20% vs. Grok 4.5 37.63%）。作者来自浙江大学与腾讯（Han Huang、Yuchen Yan、Xingyu Wu、Yijun Li、Chao Deng、Jie Liu、Jin Ma、Yongliang Shen），录用于 ICLR 2027 主会（OpenReview `qZcpegZiC8`，审稿评分 `3;3;3`、均分 3.00/4.00；Oral/Spotlight 档位尚未公布，代码与项目页开源于 `github.com/ZJU-REAL/DRBenchPro` 与 `zjureal.com/DRBenchPro/`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-24",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-24-03",
+    "paper_id": "arxiv:2609.38660",
+    "title": "Breaking Babel: A Self-Evolving Multi-Agent System for Long-Form Subtitle Translation",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "multilingual",
+      "reasoning"
+    ],
+    "keywords": [
+      "subtitle translation",
+      "multi-agent",
+      "test-time self-evolution",
+      "long-form translation"
+    ],
+    "link": "https://arxiv.org/abs/2609.38660",
+    "brief": "任务是面向多集电视剧与长篇影视内容的**长程字幕翻译**（long-form subtitle translation）：单集动辄包含数百句台词，语义高度依赖跨场景、跨集数的叙事脉络与文化背景，同时须在整部剧集中保持人名/术语一致、人物语气连贯，并严格遵守每行字符数（CPL）、换行与阅读速度等字幕呈现规范。为系统评测该场景，作者基于 OpenSubtitles2024 构建并发布剧集级大规模基准 **Subtitle Arena**，覆盖 **14** 种剧集类型、1959–2023 年间 **192** 部电视剧（每部 2–198 集）、**6,267** 集英文源字幕与跨 **15** 个目标语言区的 **70,664** 对双语对齐剧集（共 **30** 个双向翻译方向），并提出面向字幕的细粒度评测协议 **SubMQM**（7 大维度、19 类错误，罚分取 $\\{0, 5, 10\\}$，越低越好）；同时在公开基准 **MuSC**（en→zh、ko→zh、zh→en、zh→th 四方向）、200 部 2025–2026 年新剧（时序外推）及多模态扩展设置上评测，对比社区字幕、单次调用大模型（**Gemma 3 4B**、**DeepSeek-V3.2**、**Claude Sonnet 4.6**、**Claude Opus 4.8**、**GPT-5.5**）、微调模型（Qwen2.5-14B SFT/ALPO）以及多智能体基线（**TransAgent**、**DRT**、**ViDove**、**Hermes**）。既往单大模型方案多停留在局部句段翻译而容易发生跨集实体漂移，而现有多智能体流程则依赖固定静态拓扑、难以按台词复杂度动态调度并忽略剧集类型等制作语境。本文提出无需更新底层大模型权重的两阶段自演化多智能体系统 **SMART**（前 30% 剧集做测试期训练、后 70% 留出集冻结策略推理）：其一维护跨集演化的**持久化剧集记忆池** $M=(T, C, K, B)$（术语库、角色档案、领域场景知识与习语库）；其二由可学习的**动态图路由器**按台词特征激活专职译员子集构成 **Mixture-of-Agents（MoA）** 翻译层，按需调用上下文检索、术语核验、外部网络知识与字幕规范校验等工具，并辅以集级重叠滑动窗口一致性修复；其三通过**评委—精修自演化闭环**汇总训练批次的得分与自然语言批评，对低效译员提示词与路由表执行受控自然语言改写，推理阶段冻结提示与路由以避免数据泄露而仅继续累积剧集记忆。实验表明，默认以 Claude Sonnet 4.6 为底座的 SMART 在 Subtitle Arena **全部 15 个英→多语方向**均取得最低 SubMQM 综合罚分，均值由最强智能体基线 TransAgent 的 1.20 降至 **1.11**（相对降幅 **6.9%**，并显著优于更强单次调用模型 GPT-5.5 的 1.44 与 Claude Opus 4.8 的 1.55）；在 **全部 15 个多语→英方向**亦全面领跑，均分由 0.41 降至 **0.37**（相对降幅 **10.0%**）。在公开基准 **MuSC** 上，SMART 在全部 4 个方向的准确率、自然度与生动度指标上全面夺冠（较各列最强基线含 GPT-5、DeepSeek-R1 与 ALPO 微调模型平均提升约 **+3.0** 分，生动度最高领先 **+7.9** 分，en→zh 达 **94.3 / 88.2 / 80.4**）。跨底座迁移验证了框架本身的独立收益（en→zh 上将 Gemma 3 4B 罚分由 1.46 压降至 **0.67**、DeepSeek-V3.2 由 0.93 降至 **0.53**），换用 GPT-5.5 作评委结果高度稳定（en→zh 0.48 vs. 0.47，en→de 0.87 vs. 0.87）；接入 Qwen3-Omni 的多模态版 `SMART + MM` 将六方向均值由 0.63 进一步降至 **0.57**，且在 200 部 2025–2026 年新剧上六方向全部击败 TransAgent。六方向消融实验证实剧集记忆贡献最大（移除后罚分增 **+0.78**），其次为 MoA（+0.61；合并为单提示词仍增 +0.41）、检索与习语库（+0.56）、滑窗一致性（+0.47）、自演化（+0.36）与动态路由（+0.27）；20 位评测者对 13 部剧 20 段（267 句）的盲测人工排序中，SMART 在忠实度（4.45）、一致性（**4.55**）、语言质量（4.40）与字幕规范（4.45）四项全夺第一，综合得分 **4.50/5**（领先 Claude Sonnet 4.6 的 3.75、TransAgent 的 3.40 与 GPT-5.5 的 2.30）。作者来自伊利诺伊大学厄巴纳-香槟分校（UIUC）与 Amazon（Haibo Jin、Xinjie Li、Najmeh Sadoughi、Yang Liu、Yibo Wang、Zhu Liu、Yuzong Liu），录用于 ICLR 2027 主会（OpenReview `d8rnvJ77pH`，审稿评分 `3;3;3`、均分 3.00/4.00；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-24",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
