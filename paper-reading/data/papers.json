@@ -11293,5 +11293,86 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-25-01",
+    "paper_id": "arxiv:2607.28609",
+    "title": "OSReward: Instituting Standardized Evaluation for Cross-Platform Computer-Use Reward Models",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "reward model",
+      "computer-use agents",
+      "leniency bias",
+      "VLM-as-judge"
+    ],
+    "link": "https://arxiv.org/abs/2607.28609",
+    "brief": "任务是系统评估并改进用于计算机操作智能体（Computer-Using Agents, CUAs）轨迹验证与强化学习奖励信号的视觉语言模型评委（VLM judges），解决长期缺乏跨平台、可信赖且可扩展奖励模型的瓶颈。作者构建并开源跨平台金标基准 **OSReward**：在真实应用、富状态桌面与实时网页环境下收集横跨 Web、Windows、Ubuntu（含 GUI 与 GUI+CLI）及 Mobile 四大平台的 **1,019** 条轨迹（由 Claude、Gemini、Kimi、Qwen 等多家族智能体执行，43% 成功 / 57% 失败，耗费约 800 人工小时经多阶段共识复核），并衍生出聚焦人工标注亦易分歧样本的挑战子集 **OSReward-Hard**（**284** 条，30/70 成败比）以及针对 **440** 条成功轨迹标注对齐度与效率分档的细粒度子集 **OSReward-Multi**。评测涵盖 **27** 款闭源与开源 VLM 评委，并在 OSWorld、AndroidWorld、WebArena 三个外部基准上检验迁移能力。既往研究直接以 VLM 作为 CUA 轨迹奖励器却未审计其误差方向与成本瓶颈；本文首先通过系统诊断揭示所有模型家族共有的**宽容偏差（leniency bias）**：把未完成任务误判为成功（over-accept）占全部错误的约三分之二、对每款评委均不低于 48%，且消融实验证明丢弃文本思考与动作历史会令准确率平均骤降 **7.2** 个百分点并翻转 **22.7%** 的判决（仅丢弃思考保留动作仅降 1.8 pp），而增减截图数量影响不足半个百分点——评委过度轻信智能体的文本自述而非核查屏幕真实状态。在此发现上，作者提出**一致性筛选**策略，基于覆盖五大平台、共 **321,631** 条评委实例的原始池构建开源推理标注语料 **OS-Shepherd-100K**（保留 **96.6K** 条多模型共识样本），并采用“SFT 纠偏 + 专门挖掘假成功难例的 **GRPO** 强化学习”两阶段范式，基于 Qwen3.5 训练出开源奖励模型 **OS-Shepherd-9B** 与 **OS-Shepherd-35B-A3B**。实验表明，OSReward 全集上仅前沿闭源模型逼近 90% 门槛（**Claude-Opus-4-8** 89.7%、**GPT-5.5** 与 **Claude-Opus-4-6** 89.5%），但到 OSReward-Hard 全体模型暴跌 20–43 个百分点（最高仅 69.7%），而在 OSReward-Multi 细粒度评分上最强模型宏召回率亦跌至 60% 左右。经两阶段训练后，**OS-Shepherd-9B** 在全集上准确率由基座 Qwen3.5-9B 的 76.7% 跃升至 **86.1%**（平衡准确率 **86.3%**，失败召回率由 59.9% 飙升至 **86.0%**），在 OSReward-Hard 上由 39.4% 提升至 **60.2%**（失败召回率由 14.1% 跃升至 **57.6%**），而 **OS-Shepherd-35B-A3B** 进一步达到 Hard 准确率 **62.7%**（平衡准确率 **64.3%**），验证收益主要来自去偏训练配方而非参数堆砌。在单轮中等规模在线 RL（51,200 次评委调用）测算中，OS-Shepherd-9B 成本约 **$68**，较 Claude-Opus-4-8（约 $4,000）与 GPT-5.5（约 $2,300）降低 **30–60 倍**；在未参与训练的 **OSWorld**、**AndroidWorld** 与 **WebArena** 上，仅 9B 参数的 OS-Shepherd 全面击败包括 44 倍大的 **Qwen3.5-397B-A17B** 在内的全部开源通用模型，展现出强跨基准去偏迁移力。作者来自香港大学、南京大学、西安交通大学、复旦大学、中国科学技术大学、新加坡国立大学与牛津大学（Qiushi Sun、Kanzhi Cheng、Yian Wang、Lingpeng Kong 等），录用于 ICLR 2027 主会（OpenReview `eQAELNKt4a`，全票满分 `4;4;4`、均分 4.00/4.00、审稿置信度 `3;4;3`，全会 42,762 篇投稿中仅 39 篇获全票满分；Oral/Spotlight 档位尚未公布，代码与模型开源于 `os-copilot.github.io/OSReward-Home/`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-25",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-25-02",
+    "paper_id": "arxiv:2609.38831",
+    "title": "Forging LLM Authorship Fingerprints with Targeted Rewriting",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "summarization",
+      "reinforcement learning"
+    ],
+    "keywords": [
+      "summarization",
+      "authorship attribution",
+      "targeted rewriting",
+      "GRPO"
+    ],
+    "link": "https://arxiv.org/abs/2609.38831",
+    "brief": "任务是在**文本摘要**这一受控条件生成场景中提出并评测“定向作者指纹迁移”（targeted authorship fingerprint transfer）：给定源大语言模型 S 对某篇文档生成的摘要以及指定的目标模型 T，在不破坏原文事实内容的前提下改写该摘要，使从未被攻击方查询过的外部留出归因分类器（held-out model-attribution classifiers）将其判定为目标模型 T 所作。作者基于 **CNN/DailyMail**、**ArXiv**、**SAMSum** 与 **WikiHow** 四大经典摘要领域构建双语料隔离评测套件：每领域将文档严格划分为互不重叠的 Corpus A（供攻击开发与学生训练，800/200/200）与 Corpus B（专供留出评测器训练与最终测试，覆盖 4 款商用模型 Gemini、Claude、Grok、GPT 构成的 12 条有向源→目标路径，每领域 2,400 测试例、CNN/DM 2,397 例）；留出评测集包含 RoBERTa、DeBERTa、GPT-2 与 TF-IDF 线性分类器四类架构，在未改写摘要上平均四分类归因准确率达 **85.9%**。对比基线涵盖 DIPPER、TinyStyler、Zero-shot TST、5-shot FC、Augmented Zero-shot、Planner TST 以及 RL 基线 AuthorMist-T 与 Style-reward RL。既往 AI 文本检测与归因对抗研究多聚焦“隐藏原模型”的源规避（source evasion），而风格迁移只面向人类显式属性；本文创新提出“先搜索、后蒸馏”的三阶段框架 **ForgePrint**：首先离线在 CNN/DM 上针对每条有向路径归纳并筛选出由自然语言指令构成的**路径专属改写算子库**（分别抑制源模型特征、注入目标模型习惯或调整句式篇章，同时把实体、数字与极性列为保真约束），并由教师模型（Gemma-4-26B-A4B）结合检索示例生成多候选改写、用五类代理分类器按目标边界（target margin）挑出最优与最差样本；随后将其蒸馏为单次前向推理、部署期无需算子库与代理器的 4B 学生模型 **ForgePrint-4B**（基于 Gemma-3-4B），依次经过 **SFT**、**DPO**（最高/最低边界候选对）以及**事实优先排序的 GRPO 强化学习精调**（在同组采样中先按三档事实忠实度排序、同档再按目标边界决胜，从优化目标上兼顾指纹迁移与摘要忠实度）。实验表明，针对从未交互的留出评测器，ForgePrint-4B 在 CNN/DM 上取得 **70.2%** 的目标攻击成功率（target ASR），大幅超越教师模型（**54.1%**）及最强已发表基线（Augmented Zero-shot **39.3%**）；跨四领域 **Macro4 目标 ASR 达 60.81%**（CNN/DM 70.15%、WikiHow 67.40%、SAMSum 58.48%、ArXiv 47.23%），近乎翻倍领先最强基线 Planner TST（**33.07%**，差值 +27.7 个百分点，而源规避仅差 10.5 个百分点，凸显定向迁移远比源规避更具区分度）。在按 AlignScore 与 MiniCheck 匹配摘要事实忠实度后，ForgePrint-4B 的忠实度校正后 Macro4 ASR 仍高达 **60.6%** 与 **61.6%**（Planner TST 为 33.1% / 33.3%，AlignScore 0.659 接近 Planner TST 的 0.667）。消融证实路径算子对教师至关重要（移除后 CNN/DM ASR 从 54.08% 暴跌至 35.76%），而学生端 SFT（45.29%）→ DPO（63.93%）→ 事实优先 GRPO（**70.15%**，高于仅看边界的 66.50%）逐级带来显著增益；在将开源模型 Gemma-4-26B-A4B 摘要定向伪装为四大商用模型的五分类评测中，适配后的 ForgePrint-4B 与 ForgePrint-9B（Qwen3.5-9B）仍分别取得 **68.3%** 与 **66.7%** 目标 ASR（基线最高仅 14.7%），揭示纯文本归因的高准确率并不等同于抗定向改写的来源可信性。作者来自北卡罗来纳大学夏洛特分校、乔治梅森大学与印第安纳大学（Haohan Yuan、Simin Chen、Xi Niu、Hanqing Guo、Depeng Xu、Haopeng Zhang），录用于 ICLR 2027 主会（OpenReview `tyHfHVp7cI`，审稿评分 `3;3;3`、均分 3.00/4.00、置信度 `3;3;4`；Oral/Spotlight 档位尚未公布，代码开源于 `github.com/HaohanYuan01/ForgePrint`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-25",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-25-03",
+    "paper_id": "arxiv:2611.27421",
+    "title": "ORBIT: Offset-based Activation Steering for Cross-lingual Multimodal Fact Verification",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "multilingual",
+      "reasoning"
+    ],
+    "keywords": [
+      "cross-lingual",
+      "activation steering",
+      "multimodal fact verification",
+      "low-resource languages"
+    ],
+    "link": "https://arxiv.org/abs/2611.27421",
+    "brief": "任务是诊断并免训练缓解小型视觉语言模型（SVLMs，<10B 参数）在**跨语言多模态事实验证**（cross-lingual multimodal fact verification）中遭遇的资源非对称性能坍缩——即保持图像证据不变，当待核查声明（claim）或文本证据（evidence）切换为低资源语言时，轻量级多模态模型准确率骤降至近乎随机猜测。作者基于 MOCHEG 构建跨 9 种类型学多样语言的诊断基准 **MOCHEG-XL**（含英语锚点，西班牙语/俄语/越南语/日语 4 种高资源语言与爪哇语/威尔士语/毛利语/提格雷尼亚语 4 种低资源语言，构成 **9×9 = 81** 种声明×证据语言组合，含 **2,442** 条三分类测试例与 **372** 条校准 / 1,118 条验证例），在 **Qwen3-VL 4B**、**Gemma 4 E2B** 与 **LFM2-VL 3B** 三款小模型上系统对比 Pivot NLLB（600M 蒸馏翻译流水线）、Self-translate CoT 及注意力头干预基线 **CLAIM**。前期诊断揭示两项鲜明规律：其一为**证据语言主导的非对称坍缩**，即使视觉输入完全一致，将英语证据换为爪哇语即令 Qwen3-VL 4B 准确率由约 55.00% 掉点 **7.29** 个百分点，而换为毛利语或提格雷尼亚语更使准确率跌至 **33–39%**（F1 跌至 29–38%），无论声明使用何种语言，高资源场景下存在的同语种优势彻底消失；其二发现仅靠 372 条无标签平行校准样本算出的**证据表示偏移范数**即可强预测零样本准确率坍缩（Pearson 相关系数高达 **r = -0.986**），构成轻量级部署前诊断代理。区别于耗时的翻译流水线或仅在末尾词元做探针选头干预的 CLAIM，本文提出免参数更新、免任务标签的推理期激活引导方法 **ORBIT（Offset Recovery via Bilingual Inference-time Technique）**：校准阶段固定另一文本段落为英语锚点，分别计算声明词元区间与证据词元区间在中间层的双语隐状态均值差，并通过无标签参考方向**符号对齐聚合（sign-aligned aggregation）**避免向量相互抵消，得到每种语言独立的声明偏移向量与证据偏移向量；推理阶段经轻量前向钩子在指定隐层（如第 8 层，1–32 层内 F1 波动小于 0.5 点）分别向声明区间与证据区间叠加对应偏移向量，将低资源文本表示拉回高资源多模态对齐空间。实验表明，ORBIT 在全部三款 SVLM 上均显著优于 Pivot NLLB、Self-translate CoT 与 CLAIM：在 **LFM2-VL 3B** 上高/低资源证据平均准确率分别提升 **+3.00 / +3.85** 个百分点（威尔士语 +4.42、提格雷尼亚语 +4.30）、平均 F1 提升 **+3.87 / +4.55**（威尔士语 +5.30、越南语 +5.69）；在 **Gemma 4 E2B** 上高/低资源平均准确率提升 **+2.31 / +1.66**、平均 F1 提升 **+0.74 / +2.89**（提格雷尼亚语 +4.05）；在 **Qwen3-VL 4B** 上低资源平均准确率提升 **+2.12**（爪哇语 +2.70、威尔士语 +2.22）、低资源平均 F1 提升 **+2.20**（高资源平均准确率 +1.24，但 NEI 类别因过度对齐存在 -0.71 的 F1 权衡，作者对此作了透明剖析）。效率上，ORBIT 无需额外翻译器，在 Qwen3-VL 4B 全测试集仅比零样本增加 **19%** 耗时（1,258.62 s vs. 1,057.28 s），比 Self-translate CoT（20,888.31 s）快近 **17 倍**且远快于 Pivot NLLB（2,007.45 s）。作者来自越南胡志明市国家大学理学院、日本北陆先端科学技术大学院大学（JAIST）与加州州立理工大学波莫纳分校（Huy Trieu、Duy-Minh Nguyen-Tran、Thanh-Dat Nguyen、Huy Tien Nguyen、Tung Le），录用于 ICLR 2027 主会（OpenReview `uAwsyUczIL`，审稿评分 `3;3;3`、均分 3.00/4.00；Oral/Spotlight 档位尚未公布，代码与数据开源于 `github.com/huyg1108/orbit`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-25",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
