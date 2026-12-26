@@ -11374,5 +11374,86 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-26-01",
+    "paper_id": "arxiv:2612.34760",
+    "title": "Formal Theorem Proving with Lean World Models",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "math",
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "Lean 4",
+      "world models",
+      "theorem proving",
+      "GRPO"
+    ],
+    "link": "https://arxiv.org/abs/2612.34760",
+    "brief": "任务是解决 Lean 4 形式化定理证明中神经证明器以“开环”方式一次性写出整段证明、缺乏中间状态观测且过度依赖超大模型蒸馏非形式化思维链的瓶颈。实验在竞赛数学基准 **miniF2F** 全部 **488** 题与本科数学基准 **ProofNet** 全部 **371** 题上评测，基于 **Qwen3-4B-Base** 与 **Qwen3-8B-Base** 训练世界模型证明器（**WM4**、**WM8**）、无修复监督消融（**WM8-NR**）及同配方开环基线（**S8**），并与开源强基线 Goedel-Prover-V2-8B、DeepSeek-Prover-V2-7B 对比。既往整段证明模型仅在生成结束后调用 Lean，而分步搜索又受限于 CPU 校验延迟；本文提出训练 **Lean World Model**，让证明器在策略块之间显式预测精简后的 Lean 目标状态与报错诊断，从而在单次回复内闭环完成“出错预测—自我修复”，仅靠 Lean 反馈学习形式化推理而无需大教师模型。训练包含三阶段：约 130M 词元 Mathlib/Lean Pool 持续预训练、在 **2,763,895** 条共享语料（1,884,514 直接证明 + 879,381 修复轨迹，紧凑反馈均值由 4,793 压至 2,140 词元）上 SFT，以及带辅助反馈损失与回放损失的 **GRPO** 强化学习。结果显示，GRPO 后标准证明器 S8 出现分布锐化，miniF2F pass@32 由 72.00% 降至 **70.36%**（ProofNet **13.93%**），而 **WM8** 的 pass@1（54.9%→65.2%）与 pass@32 同步提升，达 miniF2F **75.54%**（领先 S8 **+5.18** pp）与 ProofNet **16.35%**（**+2.42** pp）；仅 4B 的 **WM4** 亦达 **74.66% / 16.26%**，全面超越 8B 标准证明器。配 n-gram 投机解码（提速 4.2×/5.2×）并在同等 GPU 时长预算下（S8 可采 193/133 次 vs WM8 32 次），WM8 在合并 859 题上仍领先 S8 **+2.2** pp（95% CI [0.9, 3.6]）。无需非形式化思维链时 WM8 已逼近 S8+reasoning 的 miniF2F（75.54% vs 75.68%）并在 ProofNet 胜出（16.35% vs 13.57%），叠加非形式化推理后达 **77.12%**。此外，WM8 对有效证明的状态块预测 F1 ≥ **0.94**，经 GRPO 后能在调用 Lean 前主动标记 **70.6%** 的 miniF2F 失败尝试（精确率 **98.5%**）与 **58.7%** 的 ProofNet 失败尝试（精确率 **100%**），在 pass@8 中 4.3%（miniF2F）和 7.7%（ProofNet）的解题完全依靠单次回复内自修复完成。作者来自瑞士洛桑联邦理工学院（EPFL）与 Apple（Lazar Milikic、Etienne Bamas、Vladyslav Shashkov、Rares-Darius Buhai、Radu Vintan、Ola Svensson、Emmanuel Abbe、Viktor Kunčak），录用于 ICLR 2027 主会（Oral/Spotlight 档位尚未公布，代码与模型开源于 `github.com/epfl-lara/lean-world-model` 与 Hugging Face `EPFL-LARA`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-26",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-26-02",
+    "paper_id": "arxiv:2612.33806",
+    "title": "Back to the Roots? Rethinking Multilingual LLMs through Foundational Learner Vocabulary",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "multilingual tokenizers",
+      "learner vocabulary",
+      "vocabulary injection",
+      "tokenizer fairness"
+    ],
+    "link": "https://arxiv.org/abs/2612.33806",
+    "brief": "任务是从语言教学法视角重新审视多语言大语言模型的分词器设计缺陷，诊断并缓解主流分词器对各语言“基础学习者核心词汇”过度切分所造成的多语言能力不平等。作者构建并开源 105 种语言、共 **104,972** 对英—目标语基础词表 **LexCore**（覆盖全球约 **86.2%** 非英语人口），在其中与 Aya 重叠的 **53** 种语言上评测 **10** 款主流分词器（GPT-4/5、gpt-oss-120b、Aya-Expanse、Ministral-3、Llama-3.1、Qwen3、Gemma-3、OLMo-3、DeepSeek-V3.2），并在 **FLORES+**、**FineWeb2** 与 **Global-MMLU-Lite** 上开展内在与下游评测。既往多语言适配多在词表固定后依赖继续预训练或指令微调，未能触及词元碎片化根源。诊断显示，即便表现最优的 Gemma-3，其基础词单词元保留率（STRR）均值也仅 **19.62%**（高资源 27.88% vs 低资源 13.43%，达罗毗荼语系仅 4.75%），Aya-Expanse 为 16.94%、GPT-5 为 15.71%、Qwen3 为 11.90%、GPT-4/OLMo-3 仅 8.59%；纯嵌入双语检索进一步证实词元越碎、跨语言语义锚定越弱（控制词频/模型/语言后回归系数 Reciprocal Rank **-0.0133**，p=2.42×10^-5；P@1 **-0.0109**，p=1.50×10^-4），且子词嵌入求和（Sum）是最稳健的组合方式。据此，作者提出免重训分词器的预算受控词表注入法 **LIFT**：通过混合整数线性规划（MILP）做公平性感知的极大极小（maximin）分配，优先保护碎片化相对降幅最小的语言并提供最差语言相对负担理论保障，新增词元采用子词嵌入求和初始化。实验表明，在同为 30K 词表的对比中，`25K BPE + 5K LexCore` 在 FLORES+ 上取得最低语料词元数 CTC（**59.79K** vs Standard BPE 60.57K / ParityBPE 74.85K）、最低词元溢价 TP（**0.941** vs 1.058）与最低跨语言基尼系数（**0.1731**），LexCore 覆盖率由 7.32% 跃升至 **55.61%**；在 Gemma-3/Aya-Expanse/Qwen3 上注入 LIFT-5K/10K/20K 均降低碎片化，FineWeb2 注入词型利用率（ITU）达 **90.9%–92.4%**。在 **Gemma-3 4B** 严格受控的 12 语 2B 词元继续预训练（CPT，含 20% 英语回放）中，**LIFT-3K** 较纯 CPT 在全部五项质量指标上全面提升且词速最高（信息均等度 IP **75.9%** vs 74.6% [+1.74%, p<10^-20]、Global-MMLU-Lite QA **48.9%** vs 48.1%、FLORES+ 双向平均 chrF **40.1** vs 39.3 [+2.04%, p<10^-7]、7.95 words/s）；将 **LIFT-5K** 增训 1B 词元至 3B 总预算后进一步达 IP **76.3%**、QA **49.2%**、平均 chrF **40.5**，揭示词表扩容与适配数据的协同规律。作者来自加拿大阿尔伯塔大学（University of Alberta，Mir Tafseer Nayeem、Davood Rafiei），录用于 ICLR 2027 主会（Oral/Spotlight 档位尚未公布，代码与词表开源于 `github.com/tafseer-nayeem/LexCore-LIFT` 与 Hugging Face `tafseer-nayeem/LexCore`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-26",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-26-03",
+    "paper_id": "arxiv:2612.35415",
+    "title": "SumReason: A Benchmark for Reasoning-Driven Query-Conditioned and Standard Video Summarization",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "summarization",
+      "reasoning"
+    ],
+    "keywords": [
+      "video summarization",
+      "query-conditioned summarization",
+      "temporal reasoning",
+      "benchmark"
+    ],
+    "link": "https://arxiv.org/abs/2612.35415",
+    "brief": "任务是构建统一、高一致性的推理驱动视频摘要评测基准，解决现有基准割裂为“假定单一全局显著性”的标准摘要与“退化为表层物体/概念匹配”的查询条件摘要、无法检验模型按用户意图进行跨时段与知识推理的缺陷。作者构建并开源新基准 **SumReason**：涵盖体育、vlog、教程、CGI 与第一视角等多领域共 **37** 段视频（平均约 4 分钟）、**60** 对视频—查询对及 **25** 组无查询标准标注，由 **10** 名标注员按 2 秒镜头给出 **850** 份细粒度人工重要性评分；查询创新设计为四级推理体系——直接视觉（**DV**，18 对）、时间推理（**TR**，20 对）、高层语义理解（**HLS**，9 对）与外部知识推理（**EKR**，13 对），并刻意将焦点转向次要或非显著事件以防止模型偷懒复用默认亮点。评测在统一 15% 时长预算的 0/1 背包协议下同时考察固定 2 秒片段与 KTS 自适应镜头，系统对比超 **15** 种经典及 SOTA 摘要方法（LGRLN、FCSNA、QD-DETR、UniVTG、Prompts2Summs、STVT、SummDiff、V2Xum-LLM、mpA_uvS 等）以及前沿零样本多模态大模型（**GPT-5.6 Luna**、**Gemini 3.1 Pro**、**InternVL3-8B**、**Qwen3-VL-8B**）。数据分析表明，SumReason 在标准设置下的标注者一致性全面超越经典基准 SumMe 与 TVSum（Fleiss' κ **0.540** vs 0.210/0.458、Cronbach's α **92%** vs 74%/81%、成对 F1 **0.610** vs 0.31/0.538、帧级 Spearman ρ **0.394** vs 0.213/0.204），查询条件标注亦保持 κ=**0.58**、α=**92.5%**、成对 F1=**0.64**；同时同一视频的查询摘要与标准摘要平均 F1 重叠仅 **30%–40%**（TR/EKR 常趋近于 0），不同查询类别间差异约 50%，证实查询真正重塑了相关性。基准评测显示，标准摘要中现有方法相对随机基线 PoR（F1 54.5%）的增益显著小于 SumMe/TVSum（最强 mpA_uvS 仅 +5.6 pp 至 **60.08%**，低于人类 PoH **61.53%**）；查询条件摘要中随机 PoR 为 **49.90%**、人类上限 PoH 为 **64.60%**，专用方法最高仅 FCSNA **53.52%**（归一化增益 G=0.246），零样本场景级 MLLM（2s）表现最佳，**InternVL3-8B** 达 **55.78%**（G=**0.400**）、**GPT-5.6 Luna** 达 **55.75%**（G=**0.398**），全视频输入 **Gemini 3.1 Pro（KTS）** 为 **54.99%**（G=0.346），均距人类上限仍有约 9–10 个百分点鸿沟。尤为关键的是，帧级相关性诊断揭示持久的**时间推理（TR）瓶颈**：23 组对比模型中 **10/23（43.5%）** 在 TR 得分最低、7/23（30.4%）在 EKR 最低；强模型 GPT-5.6 Luna（KTS）在 DV 的 Spearman ρ 达 **0.463**、HLS 达 **0.392**，到 TR 却骤降至 **0.252**（InternVL3-8B 更低至 **0.122**），凸显现有 MLLM 在跨时段事件演化与因果推理上的短板。作者来自以色列海法大学计算机科学系 GOATS Lab（University of Haifa，Mario Barbara、Amir Mallak、Giries Abu Ayoub、Alaa Maalouf 等），录用于 ICLR 2027 主会（Oral/Spotlight 档位尚未公布，基准与代码开源于 `github.com/mario998-hash/SumReason`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-26",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
