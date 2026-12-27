@@ -11455,5 +11455,87 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-27-01",
+    "paper_id": "arxiv:2612.38168",
+    "title": "Diversity-Preserving RLVR via Information Projection",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "RLVR",
+      "information projection",
+      "Bregman divergence",
+      "solution diversity"
+    ],
+    "link": "https://arxiv.org/abs/2612.38168",
+    "brief": "任务是解决可验证奖励强化学习（RLVR，以 GRPO 为代表）在后训练中虽能提升 Pass@1、却过度锐化策略分布并压制其他正确解法，导致大采样预算下 Pass@k 与解多样性退化的核心痛点。实验涵盖可控离散环境 Hyper-Grid（n=2、H=8、4 个全局最优峰）、HypoSpace 基准（139 训练/139 测试题，覆盖因果推断、3D 重建与布尔交互），以及基于 Qwen2.5-Math-1.5B、Qwen3-4B 和 Qwen3-8B 在 MATH 与 DAPO 数据集上后训练、并在 AIME 2025、AIME 2026 与 BeyondAIME 上评测的竞赛数学推理基准，与 GRPO、MaxRL、RepExp、IAC-GRPO 及 IPS-GRPO 对比。既往方法多侧重裁剪或跨题加权，未从分布几何根源刻画“组内过锐化”；本文在单上下文表格 softmax 模型下证明，KL 信息投影能在提升期望奖励的同时严格保持正确动作集合内的条件分布不变，而 GRPO 梯度流满足“强者愈强”效应，必然放大等价正确解的概率比并偏离信息投影。据此提出基于 β-Bregman 散度正则投影流的表征级策略优化算法 βBPO：利用中心化随机投影隐状态构造设计矩阵与归一化杠杆分数以度量样本稀有度，直接替换 GRPO 的优势函数，为稀有正确轨迹分配更高更新权重并在理论上保证在任意期望奖励水平下取得最小散度。结果显示，在 Hyper-Grid 上 GRPO 坍缩至单峰、IPS-GRPO 奖励次优，而 βBPO 以最低 KL 散度接近最优奖励并完整保留全部 4 个高奖励峰；在数学推理上 βBPO 在保持具竞争力的 Pass@1 同时显著提升大预算多样性，Qwen3-4B 的 Pass@1024 达 61.1%（领先次优 57.3% 达 +3.8 pp），Qwen3-8B 的 Pass@512 由 74.9% 跃升至 81.4%（+6.5 pp），并在 KL 散度—准确率曲线上确立帕累托前沿（实践推荐 β∈{1.0, 1.5}）。与跨题加权方法 MaxRL 结合呈正交增益，AIME 2025 上 Qwen2.5-Math-1.5B 的 Pass@1024 由 MaxRL 的 63.3% / βBPO 的 66.7% 进一步升至 73.3%；HypoSpace 上 βBPO 同步取得最高准确率 0.83±0.03 与覆盖率 0.45±0.01（GRPO 为 0.59 / 0.36）。作者来自新加坡国立大学（NUS）、耶鲁大学（Yale University）、北卡罗来纳州立大学与 Cisco Foundation AI（Yunlong Hou、Xintian Pan、Fengzhuo Zhang、Jiachun Pan、Zhichao Hou、Dirk Bergemann、Zhuoran Yang），录用于 ICLR 2027 主会（OpenReview 均分 3.33 [3;3;4]，Oral/Spotlight 档位尚未公布，代码开源于 `github.com/Y-Hou/BetaBPO`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-27",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-27-02",
+    "paper_id": "arxiv:2609.23416",
+    "title": "MuLA-Bench: A Multilingual Long-Form Audio Understanding Benchmark via Multi-Tier Auditing",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "multilingual",
+      "reasoning"
+    ],
+    "keywords": [
+      "multilingual audio",
+      "long-form understanding",
+      "audio-language models",
+      "benchmark"
+    ],
+    "link": "https://arxiv.org/abs/2609.23416",
+    "brief": "任务是诊断大音频语言模型（LALM）在原生多语言长音频理解中的真实瓶颈，解决现有基准仅靠上下文长度和总分概括能力、或依赖翻译语料与人工拼接声学事件，从而掩盖语言、证据模态与任务操作之间复杂交互的缺陷。作者构建并开源新基准 MuLA-Bench：包含 1,769 段原生野外录音（总计 1,377.9 小时、中位时长 36.8 分钟、单段上限 3 小时）与 5,038 道开放式问答，覆盖 16 种语言（英、中、印地、西、法、阿、葡、俄、印尼、德、日、越、土、韩、意、泰）与 8 大领域构成 128 个“语言×领域”单元。方法创新在于双轨受控设计与多级审计流水线：语义轨严格按每单元 30 题均衡分配 3,840 题（8 事实、8 推理、7 时序、7 长距检索，要求证据起止或跨度≥10 分钟），声学轨则保留 1,198 道自然非语音事件题（笑声、掌声、音乐等）而不人为合成平衡；通过 TimeAudio 候选检测、Gemini 3.1 Pro 双遍无偏核验、问答解耦生成、纯转写快捷方式过滤，并由 16 名付费母语专家对全部 5,038 题逐条回放审计（超 90% 无需替换），评测采用分路二元准则加 ±3 秒时间点硬校验（人工抽检 117 题与裁判一致率 97.4%）。对 7 个闭源 API 与 3 个开源模型的统一评测显示，Gemini 3.8 Flash（总分 73.40%，语义 79.06% / 声学 55.26%）与 Gemini 3.7 Flash（73.12%）领先，Gemini 3.1 Pro（61.31%）与 Qwen3.5-Omni-Plus（60.92%）居中，开源模型受原生上下文上限影响明显落后（Qwen3-Omni-30B-A3B-Instruct 24.91%、Audio Flamingo Next 8B 13.60%、MOSS-Audio-8B-Thinking 13.48%）。细粒度诊断揭示三大反直觉规律：一是多语言难度高度条件化，剔除语言与领域边际效应后越南语在娱乐域残差 +14.2 pp 而产品域跌至 -13.3 pp（中文产品域 -16.4 pp），Gemini 3.8 Flash 上日语由总榜第 1 掉至时序第 10、印地语由总榜第 8 跃居长距第 1；二是声学与语义差距随任务反转，事实类全部为负（-9.3 pp 至 Gemini 3.1 Pro 的 -72.7 pp），但 10 个模型中有 6 个在声学推理反超语义推理；三是 0–120 分钟内长距检索稳定在 64.0%–69.7%，时序定位却由 44.4% 骤降至 23.2%，且事件排序远好于精确时钟对齐（Gemini 3.1 Pro 59.6% vs 22.9%、Doubao seed 2.0 Lite 48.7% vs 8.1%、Muse Spark 1.2 26.4% vs 1.1%）。作者来自香港中文大学（深圳）、阿里巴巴 Token Hub（Qwen 团队）与西安交通大学（Zeyu Yang、Xinyu Zhang、Zibo Bi、Pei Zhang、Xize Cheng、Jin Xu、Baosong Yang、Satoshi Nakamura），录用于 ICLR 2027 主会（OpenReview 均分 3.33 [3;3;4]，Oral/Spotlight 档位尚未公布，基准开源于 `github.com/QwenLM/Omnilingua-Bench/tree/main/MuLA-Bench`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-27",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-27-03",
+    "paper_id": "arxiv:2606.09659",
+    "title": "End-to-End Context Compression at Scale",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "summarization",
+      "reasoning"
+    ],
+    "keywords": [
+      "context compression",
+      "latent context",
+      "long-context LLM",
+      "online compaction"
+    ],
+    "link": "https://arxiv.org/abs/2606.09659",
+    "brief": "任务是突破长上下文大模型推理中的 KV Cache 显存与首字延迟（TTFT）瓶颈，解决现有 KV 驱逐/压缩方法仍需先完整预填充、难以跨轮复用且不兼容标准推理引擎（vLLM/SGLang），以及既往软词元编码器—解码器压缩方法通用精度大幅退化的双重局限。实验系统覆盖 RULER（4k/8k/16k）、LongBench（64k 英文 16 任务含 GovReport/QMSum/MultiNews 长文档摘要与中文 5 任务含 VCSUM）、LongHealth5（64k）、GSM8K 及完整 MATH 测试集（5,000 题），与 Expected Attention、SnapKV、KVzip、FastKVzip 和 Attention Matching 对比。不同于既往小规模专域微调，本文先在 38B 词元、16× 压缩的从零预训练洁净室中系统搜索编码器—解码器设计空间，确定分块窗口 W=1024、因果掩码、轻量 MLP 适配器与均值池化（4× 下拼接略优）的最优组合；随后提出隐式上下文语言模型家族 LCLM（Qwen3-Embedding-0.6B 编码器 + Qwen3-4B-Instruct-2507 解码器），采用四阶段类 VLM 配方（适配器预热→编码器训练→交错压缩/原始片段的端到端继续预训练并辅以精确原文重构任务→覆盖长文档问答、思维链片段、多轮对话与 15 万条展开工具轨迹的 2,150 万条 SFT），在 1:4、1:8、1:16 三档压缩比上各训练近 400B 词元。结果显示，LCLM 在精度、TTFT 与峰值显存上全面刷新帕累托前沿：4× 压缩在 LongBench 英文 16 任务均分达 45.57，以 6× 更低 TTFT 反超未压缩 Qwen3-4B-Instruct（45.30），并在全部三项英文长文档摘要子任务上超越原模型（GovReport 30.93 vs 30.56、QMSum 23.10 vs 22.53、MultiNews 23.99 vs 23.63），RULER 4k/8k/16k 亦保住 93.44 / 92.49 / 90.93；16× 压缩仍获 LongBench 英文 38.26、GSM8K 81.27（而 KV 压缩基线在 GSM8K 崩塌至 0.00–31.39），vLLM 实测 64k 文本 TTFT 仅 0.21 秒（快于未压缩 Qwen3-0.6B 的 0.97 秒与 Llama 3.2 1B 的 0.81 秒），LongHealth5 精度达 66.25%（远超二者的 32.75% / 22.50%）；H200 峰值显存从 4K 的 9 GB 温和增至 512K 的 23 GB 与 1M 的 37 GB（所有 KV 基线在 512K–1M 均显存溢出）。此外，LCLM 解锁了两项长程智能体新能力：一是通过按需 `expand` 工具对压缩长文全局略读并局部展开，大幅提升 16× RULER 大海捞针精度；二是在线隐式压缩自身推理轨迹（每生成 512 词元压缩为 32 个隐词元、保留最新 256 原始词元），在 MATH 全量 5,000 题上以 90.52%（vs 全量 92.46%）近无损精度将平均 KV 长度压降 3.1×、最大峰值长度压降 7.9×（由 32,768 降至 4,135 词元）。作者来自纽约大学、马里兰大学、普林斯顿大学、哥伦比亚大学、哈佛大学、劳伦斯利弗莫尔国家实验室、Modal Labs 与 FAIR at Meta（Ang Li、Sean McLeish、Haozhe Chen、Zhuang Liu、Brian R. Bartoldson、Tom Goldstein、Sanae Lotfi、Micah Goldblum、Pavel Izmailov 等），录用于 ICLR 2027 主会（OpenReview 均分 3.00 [3;3;3]，Oral/Spotlight 档位尚未公布，模型与代码开源于 `huggingface.co/latent-context` 与 `github.com/LeonLixyz/LCLM`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-27",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
