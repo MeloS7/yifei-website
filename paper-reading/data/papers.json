@@ -11537,5 +11537,87 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-28-01",
+    "paper_id": "arxiv:2612.29495",
+    "title": "TTS-Route: Query-Adaptive Test-Time Scaling Graphs on the Fly",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "reasoning",
+      "math"
+    ],
+    "keywords": [
+      "test-time scaling",
+      "LLM routing",
+      "TTS graph",
+      "budget allocation"
+    ],
+    "link": "https://arxiv.org/abs/2612.29495",
+    "brief": "任务是在给定由弱到强的多规模大模型池与全局平均推理预算的条件下，研究“查询自适应测试期扩展路由”（query-adaptive TTS routing），为每条查询联合选择模型规模、扩展策略以及运行期动态构建的测试期扩展图（TTS Graph），解决现有方法全任务套用单一固定 TTS 图而忽视样本间算力异质性的问题。实验覆盖多源开放问答与推理基准 **BEST-Route-Mix**（5,746 题：4,604 训练 / 1,142 测试，含 MixInstruct、RewardBench、CodeUltraFeedback、BeaverTails，由 DeepSeek-V4 评判）、数学推理基准 **MATH**（750 训练 / 500 测试，精确匹配）、多学科知识基准 **MMLU**（885 训练 / 500 测试，57 学科）以及零样本域外评测 **MT-Bench**（80 道首轮题），统一采用 `Llama-3.2-1B`、`Llama-3.1-8B`、`Gemma-3-27B` 与 `Qwen-2.5-72B` 模型池，与单模型、路由器/级联（RouteLLM、HybridLLM、AutoMix、FrugalGPT）、固定 TTS（BoN、SC、SR、固定宽深图）及自适应 TTS（BEST-Route、BG-MCTS）对比。预实验揭示显著的查询异质性（64.9% 偏好宽探索、33.9% 偏好深精修；70.8% 用 1B 最省算力、45.7% 仅需 1 单位成本而 22.5% 超 10 单位）及直接预测最优配置的不稳定性（五次重采样下 oracle 模型/策略成对一致率仅 62.8% / 71.7%）。据此提出由 **TTS-Router** 与免训练 **TTS-Planner** 组成的 **TTS-Route**：离线从 ArmoRM 经 Bradley–Terry 目标蒸馏轻量级代理验证器（proxy verifier），Router 融合问题、低成本探针回复及其验证分数预测每个“模型×策略（单次/偏宽/偏深）”动作的成功概率，并用离线标定的拉格朗日乘子 $\\lambda(b)$ 在目标平均预算下选动作；Planner 则在线依据验证分数增益阈值逐层动态扩展或早停构建 TTS 图。结果显示，TTS-Route 在三大基准均取得最高 `APGR_1b / APGR_8b`：BEST-Route-Mix 达 **86 / 76**（领先 BEST-Route `76 / 51` 达 +10/+25 分），以 72B 算力的 87% 逼近其准确率 1 个百分点内（94%@84 vs 95%@97）；MATH 达 **88 / 94**（领先 BEST-Route `68 / 68` 达 +20/+26 分），以更低算力实现 **72%**（@41）反超单次 72B（69%@79）；MMLU 达 **86 / 79**，仅用 **58%** 算力追平 72B（79%@46 vs 79%@80）。替换 OpenRouter 美元成本后仍居首（BEST-Route-Mix `APGR 84 / 72`，37% 成本达 89% 准确率），免重训迁移至域外 MT-Bench 取得最高 `APGR 84 / 79`（AutoMix `80 / 68`、BEST-Route `77 / 63`）且严格守住预算；消融证实移除验证器引导、逐动作成功概率预测、探针证据、图动作或拉格朗日选择分别令平均 `APGR_1b / APGR_8b` 下滑 7.3/13.0、11.3/17.0、8.0/10.7、5.7/4.7 与 8.0/16.0 分。作者来自宾夕法尼亚州立大学（Penn State）、Microsoft、马里兰大学与密歇根州立大学（Fali Wang、Jingying Zeng、Zhenwei Dai、Ziwei Dong、Pasan Dissanayake、Yue Xing、Hui Liu、Xianfeng Tang、Qi He、Suhang Wang），录用于 ICLR 2027 主会（OpenReview `1nVm6m48DD`，审稿评分 `3;4;4`、均分 3.67/4.00；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-28",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-28-02",
+    "paper_id": "arxiv:2607.05378",
+    "title": "CompactionRL: Reinforcement Learning with Context Compaction for Long-Horizon Agents",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "summarization",
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "context compaction",
+      "trajectory summarization",
+      "long-horizon agents",
+      "PPO"
+    ],
+    "link": "https://arxiv.org/abs/2607.05378",
+    "brief": "任务是解决长程交互智能体（long-horizon LLM agents）在软件工程与终端求解中因多轮工具输出与推理历史超出有限上下文窗口而中断的瓶颈，将此前多作为推理期启发式手段的“上下文摘要压缩”（context compaction）正式融入强化学习训练闭环。实验基于开源 **SWE-Dev** 训练数据与异步框架 `slime`，在 **GLM-4.7-Flash**（30B-A3B，64k 峰值窗口）与 **GLM-4.5-Air-SFT**（106B-A12B，80k 峰值窗口）上训练，并在 **SWE-bench Verified**（随机 200 题）与完整 **Terminal-Bench 2.0**（Harbor + Terminus-KIRA 脚手架，上限 250 轮、最多 3 次压缩即等效 4× 峰值预算）上以三次评测均值报告 Pass@1，对比无压缩 PPO、推理期压缩、屏蔽摘要损失消融、GRPO 压缩基线 **SUPO** 及 160k 扩展上下文无压缩 RL。既往方法要么如 ReSum 仅在分段轨迹上训练而不优化摘要器，要么采用 GRPO 类组相对优化而受困于异步长程压缩下的组等待策略滞后（policy lag）与跨段信用分配畸变。本文首先通过固定执行器 GLM-4.7-Flash、仅替换摘要器的受控实验证实摘要质量直接左右成败（SWE-bench Verified 从 Qwen3-30B-A3B 的 49.0%、自摘要 50.5% 跃升至 Qwen3.5-27B 的 55.5%）；据此提出 **CompactionRL**：当剩余上下文低于 10,240 词元时由同一可训练策略生成前序交互摘要并与最近 k=2 轮精确历史重构上下文，将执行段与摘要段在同一最终任务奖励下端到端联合优化；采用**单轨迹 PPO**（每题单 rollout + 价值预训练 critic）消除组等待滞后并捕获不同压缩状态的上下文价值差异；引入**全批次词元级损失归一化**克服摘要段与执行段长度悬殊引发的权重失衡，并提出**跨段广义优势估计（cross-segment GAE）**，按后续各段可训练词元总数 $N_{>s}$ 对前序段局部优势施加 $(\\gamma\\lambda)^{N_{>s}}$ 折扣校正，防止早段动作与摘要被过度归功。结果显示，CompactionRL 在两款模型与两大基准上全面居首：**GLM-4.5-Air**（80k×4）在 SWE-bench Verified 达 **66.4% ± 0.7**、Terminal-Bench 2.0 达 **26.2% ± 2.1**，较基础模型+推理压缩（59.8% / 21.3%）提升 **+6.6 / +4.9** 个百分点，较屏蔽摘要损失版（64.5% / 21.7%）高 +1.9 / +4.5 个百分点；**GLM-4.7-Flash**（64k×4）达 **56.0% ± 0.4** 与 **20.2% ± 0.9**，较基础模型+推理压缩（50.5% / 13.5%）提升 **+5.5 / +6.7** 个百分点，而标准无压缩 RL 开启推理压缩反而掉点至 48.2% / 12.4%。消融表明 CompactionRL 领先 GRPO 基线 SUPO（61.8% / 21.3%）达 **+4.6 / +4.9** 个百分点；移除词元级损失归一化跌至 60.0% / 21.3%，移除跨段 GAE 跌至 63.0% / 22.5%；在 80k×4 下亦全面超越 160k 扩展上下文无压缩 RL（160k 非压缩评测 64.0% / 22.1%）。该方案已直接部署于开源旗舰模型 **GLM-5.2（750B-A40B）** 的 RL 训练流水线。作者来自清华大学（前三位作者工作完成于 Z.AI / 智谱实习期间，Yujiang Li、Zhenyu Hou、Yi Jing、Jie Tang、Yuxiao Dong），录用于 ICLR 2027 主会（OpenReview `iPFrJBDqRA`，审稿评分 `3;3;3`、均分 3.00/4.00；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-28",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-28-03",
+    "paper_id": "arxiv:2604.12911",
+    "title": "Round-Trip Translation Reveals What Frontier Multilingual Benchmarks Miss",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "multilingual",
+      "reasoning"
+    ],
+    "keywords": [
+      "round-trip translation",
+      "multilingual evaluation",
+      "MQM",
+      "benchmark"
+    ],
+    "link": "https://arxiv.org/abs/2604.12911",
+    "brief": "任务是系统审计当前前沿大模型广泛采用的多语言评测基准（以 **MT-AIME24**、**PolyMath** 等多语言数学推理和 **INCLUDE**、**Global-MMLU** 等多语言知识多选为代表）是否真实刻画了模型的多语言理解与生成能力，并提出可扩展、免人工参考译文的替代评测范式。作者先在同档开源模型对（**Kimi K2**、**DeepSeek-V3.2-Exp**、**Qwen3-235B-2507** 各自的 Thinking 与 Non-Thinking 版本）上对比基准分、英文基准分与 **LMArena** 真实用户多语言 Elo，进而构建并开源全新防污染往返翻译基准 **Lost in Translation（LiT）**：包含 **1,600** 个样本（200 段人工精选文本 × 8 条跨语系/文字/资源档位的四语串联链，覆盖高资源东亚/中欧/近东、中资源北欧/东南亚/南亚与低资源非洲斯瓦希里→阿→豪萨→阿姆哈拉及南美葡→克丘亚→西→瓜拉尼），涵盖学术摘要（20%，人文/STEM 各半）、语用现象（60%，含核心语义、篇章连贯、隐含意义、语用推理、社会互动五类）与非正式口语俚语（20%），另设 60 句五类往返鲁棒性挑战子集，在 **22** 款前沿模型上统一评测。既往多语言基准混淆了推理/知识与语言本身，而传统机器翻译基准（FLORES-200、WMT24++）依赖人工参考且对前沿模型已趋饱和；本文核心创新在于复活并系统化**多跳串联往返翻译**（英文→四语链→回译英文），利用自动 **MQM** 评测（报告 $MQM_{\\ge 80}$ 达标率）直接比较两段英文原文与回译文的语义偏差——既无需任何人工参考译文，又只需评委比对英文段落，彻底规避“评测前沿低资源语言却不存在更强低资源裁判模型”的悖论。诊断揭示三大反直觉发现：其一，MT-AIME24 与英文 AIME25 相关高达 **ρ = 0.94**（p=0.008）、INCLUDE 与英文 MMLU-Pro 高达 **ρ = 0.83**（p=0.029），却与 LMArena 真实用户偏好呈负相关（**ρ = -0.09** 与 **-0.26**），Thinking 模型虽在 MT-AIME24 领先超 20 个百分点却在 LMArena 持平甚至落后；其二，错误归因显示 MT-AIME24 在法、俄、泰语上 **100%** 的错误来自数学逻辑而非语义误解，INCLUDE 在孟加拉语与中文上超 **96%** 的错误来自知识缺失，且模型内部推理几乎均默认回落至英语；其三，LiT 往返翻译得分与 7 语 LMArena 人类偏好达到近乎完美的 **ρ = 0.94**。LiT 主实验表明：**Gemini-3-Flash (No-Thinking)** 以总分 **87.2% ± 0.7** 断层居首，大幅领先 **Qwen3.5-397B (Thinking)**（**73.8%**）、**Gemma-4-31B (Instruct)**（**73.0%**）、Gemma-4-31B (Thinking)（71.9%）与 GLM-5 (Thinking)（70.3%）；非正式口语为全模型最薄弱语域（均值仅 **30.8%**），且推理型模型因过度推导扭曲日常语域在口语上普遍弱于同系指令版（如 Qwen3.5-397B 45.0% vs 46.9%、DeepSeek-V3.2-Exp 27.8% vs 36.6%）；低资源链更暴露严重坍缩——高资源三链头部模型普遍超 87%（Gemini-3-Flash 97.0%、GLM-5 Thinking 89.8%），但非洲/南美低资源链除 Gemini-3-Flash 维持 **59.2%** 外，次优 Gemma-4-31B (Instruct) 骤降至 **32.0%**（Qwen3.5-397B Thinking 28.0%、GLM-5 Thinking 18.8%），其余多款开源大模型跌至个位数乃至近零。作者来自德国图宾根大学图宾根人工智能中心（Tübingen AI Center, University of Tübingen，Ronald Skorobogat、Ameya Prabhu、Matthias Bethge），录用于 ICLR 2027 主会（OpenReview `oIZP1TKjHh`，审稿评分 `2;2;3;4`、均分 2.75/4.00；Oral/Spotlight 档位尚未公布，代码与数据开源于 `github.com/bethgelab/lit-benchmark` 与 Hugging Face `bethgelab/lit-benchmark`）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-28",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
