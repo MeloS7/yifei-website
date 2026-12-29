@@ -11619,5 +11619,87 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-29-01",
+    "paper_id": "arxiv:2601.10201",
+    "title": "Future-KL Regularized GRPO: Process-Level Credit Assignment from f-Divergence Regularization",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "GRPO",
+      "KL regularization",
+      "process credit assignment",
+      "RLVR"
+    ],
+    "link": "https://arxiv.org/abs/2601.10201",
+    "brief": "任务是在无批评家（critic-free）的可验证奖励强化学习（RLVR）后训练中，重新审视 GRPO 的 KL 正则化形式以提升大语言模型的数学推理能力。实验在过滤后的 DAPO-Math-17k（约 12,000 道题）上训练 Qwen3-1.7B-Base、Qwen3-4B-Base 与 Qwen3-30B-A3B-Base（MoE），并在 MATH500、AIME24、AIME25、AMC23、OlympiadBench 和 MinervaMath 六个基准上以 1,000 次自助采样均值报告 Pass@16，对比 GRPO（no KL）、GRPO KL-loss 与 GRPO KL-reward。既往 GRPO 通常在损失端添加局部 token 级 KL 惩罚（如 k3），忽略了早期 token 改变后续前缀分布所引发的跨步正则化代价；同时与线性目标的 MaxEnt-RL/PPO 不同，GRPO 的组内归一化会诱发非线性提示级效用（二元验证器奖励下为 2·arcsin(√p)），因此若在归一化前将 KL 并入奖励，会扭曲组内均值与标准差并导致训练崩溃。为此，本文推导了非线性提示效用结合 token 级 f-散度正则化的严格 on-policy 策略梯度：奖励项保留带增益系数 ℓ'(p) 的标准化 GRPO 优势，而正则项自然分裂为带因果关系的未来正则化 return-to-go。在反向 KL 情形下，作者提出 FRPO（Future-KL Regularized Policy Optimization），无需批评家或额外前向传播，仅在优势构建后沿时间轴反向累加 token 级 k1 对数概率比并减去 -β Σ_{j=t}^{T_i} log(π_θ / π_ref)（仅需约 10 行代码），与 KL 正则化最优性下的过程奖励视角严格一致。实验显示，GRPO KL-reward 在全部三款模型上均发生崩溃。在核心大参数 MoE 模型 Qwen3-30B-A3B-Base 上，FRPO 包揽全部六项基准第一：MATH500 达 96.07%（vs no-KL 91.63%、KL-loss 90.23%），AIME24 达 63.88%（vs 53.06%、51.25%），AIME25 达 45.23%（vs 27.45%、22.04%），AMC23 达 94.25%（vs 91.44%、89.06%），OlympiadBench 达 77.71%（vs 66.33%、62.86%），MinervaMath 达 58.65%（vs 57.46%、55.51%），同时保持更高的策略熵与更低的 PPO-KL 偏移。在较小稠密模型上，Qwen3-1.7B-Base 的 MATH500 升至 85.30%（vs KL-loss 77.07%）、OlympiadBench 升至 59.13%（vs 54.90%）；Qwen3-4B-Base 的 MATH500 与 AMC23 分别达 92.93% 和 92.41%，但在 AIME24/25 上低于 KL-loss（41.09%/42.17% vs 46.53%/50.89%）。消融验证反向 KL 优于前向 KL、有符号 k1 优于非负 k3（即便扣除批次基线），且解耦 FRPO 优于将 KL 写入奖励的 GAE。作者来自伊利诺伊大学厄巴纳-香槟分校（UIUC，Jiarui Yao、Ruida Wang、Hao Bai、Tong Zhang），录用于 ICLR 2027 主会（OpenReview Q5xY8DQkzw，审稿评分 3;3;4、均分 3.33/4.00；Oral/Spotlight 档位尚未公布，代码开源于 github.com/ScaleML/KL-in-LLM-RL）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-29",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-29-02",
+    "paper_id": "arxiv:2605.29522",
+    "title": "DeepSurvey: Agent-Oriented Automated Survey Generation with Analytical Depth and Citation Reliability",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "summarization",
+      "reasoning"
+    ],
+    "keywords": [
+      "survey generation",
+      "multi-document summarization",
+      "citation reliability",
+      "research agents"
+    ],
+    "link": "https://arxiv.org/abs/2605.29522",
+    "brief": "任务是面向科研智能体与人类研究者的自动化科学文献综述生成，属于兼具长程分析深度与严格证据归因的多文档长文本摘要任务。评测构建了跨学科协议，结合来自 SurveyBench 与 AutoSurvey 的计算机科学（CS）主题，以及来自 SurveyGen 的生物、医学、心理学等非 CS 主题，所有方法统一使用开源基座 MiMo-V2.5，与 AutoSurvey、SurveyX、SurveyForge 和 LiRA 四个基线对比，衡量内容质量（0.4×Core + 0.2×Writing + 0.4×Depth，1–10 分制）、引用召回率与精确率、盲评专家两两对比，以及下游编程智能体（Codex）在 PINNacle PDE 优化任务上的表现（每条件 480 分钟预算、运行三次取最佳）。以往系统多偏重覆盖广度与排版呈现，往往只读摘要且孤立处理单篇论文，忽略代码仓库中的实现细节，稠密检索也易引入主题漂移并依赖事后补全引用而缺乏可靠支撑。为此，本文提出五阶段智能体框架 DeepSurvey：一是基于引用图扩展与混合 LLM 重排的主题聚焦检索；二是面向全文的结构化 keynote 抽取；三是聚类、结构关系图与对比式问答分析，并引入专门的 code-agent 子系统审计官方代码仓以还原正文略去的实现细节；四是受证据约束的大纲规划与锚定引用的分节写作；五是由中央规划器协调的多粒度智能体精修，核验每条论断与引用的对齐关系。结果显示，DeepSurvey 取得最高内容总分 8.341/10（Core 8.865、Writing 8.183、Depth 7.897，较次优 SurveyForge 的 Depth 7.485 高出 +0.412；总分对比 SurveyForge 8.071、AutoSurvey 7.958、SurveyX 6.993、LiRA 5.687）；引用召回率达 0.630、精确率达 0.569、有效引用率 0.996，相对最强基线 SurveyForge（0.503/0.421）分别提升 +25.3% 与 +35.2%；从 CS 迁移至非 CS 的总分落差仅 0.16（基线落差为 0.28–0.46）。盲评领域专家在整体质量上以 83.3% 胜率偏好 DeepSurvey 胜过人类综述，在内容深度上胜率达 100%（写作质量胜率 50.0%，剔除平局后 54.5%），且 LLM 与人类裁判的 Cohen's κ 达 0.646（人类之间为 0.696）。在下游 PINNacle 验证中，仅以 DeepSurvey 综述作为唯一文献来源的 Codex 智能体将整体相对 L2 误差降至 1.53×10⁻²，较已发表 PINNacle SOTA（3.81×10⁻²）优 2.5 倍，并大幅超越无综述（1.29×10⁻¹）、人类综述（6.48×10⁻²）及 SurveyForge（1.63×10⁻¹）。消融表明移除检索器使总分跌至 6.031，移除大纲驱动写作使有效引用率崩塌至 0.610，而 code-agent 在 CS 域将实现保真度与实践可复现性分别提升 +12.4% 和 +18.5%。作者来自上海交通大学 X-LANCE 实验室、上海创智学院、江苏省语言计算重点实验室与苏州实验室（Ziyue Yang、Da Ma、Hanqi Li、Zijian Wang、Tiancheng Huang、Zijian Hu、Chenrun Wang、Yunzhe Zhang、Xiaobao Wu、Kai Yu、Lu Chen），录用于 ICLR 2027 主会（OpenReview Vk08hTbBew，审稿评分 2;3;3、均分 2.67/4.00；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-29",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-29-03",
+    "paper_id": "arxiv:2605.28306",
+    "title": "RA-MoE: Routing-Aligned Fine-Tuning for Multilingual Adaptation of Mixture-of-Experts Models",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "multilingual",
+      "reasoning"
+    ],
+    "keywords": [
+      "Mixture-of-Experts",
+      "multilingual adaptation",
+      "routing alignment",
+      "cross-lingual transfer"
+    ],
+    "link": "https://arxiv.org/abs/2605.28306",
+    "brief": "任务是面向预训练混合专家（MoE）大语言模型的多语言下游任务适配，旨在缩小非英语语言在推理与知识任务上与英语的性能差距。实验覆盖三款 MoE 模型（OLMoE-1B-7B-0924-SFT、Qwen1.5-MoE-A2.7B、DeepSeek-V2-Lite-Chat）、三类任务（数学推理 GSM8K、逻辑推理 LogicBench、知识理解 MMLU）和六种目标语言（阿、孟、中、法、日、西，共 54 组设置、5 个随机种子），对比 Zero-shot、Routing Steering（RS）、标准 SFT 与 RISE，并在开放式指令遵循基准 IFEval 上拓展无精确标签变体。既往多语言 SFT 将 MoE 视作稠密模型而忽略其异质稀疏路由；推理期 Routing Steering 冻结参数难以充分适配；RISE 虽选择性微调语言专属子网，却缺乏显式的跨语言路由监督。本文先在下游任务上确认了逐层跨语言路由散度的 U 型规律（浅层和深层 JS 散度较高，中间层对齐更强），且中间层残余散度与目标语言掉点紧密相关。据此提出三阶段框架 RA-MoE：首先在英—目标语平行数据上按双语答对情况划分为 cc、ci、ic、ii 四类；其次对比成功英文任务样本与通用英文文本，识别对齐度高的中间层及任务相关专家；最后在目标语 SFT 期间，仅针对英文答对而目标语答错的 ci 样本，在“任务专家+残差”构成的 (K+1) 维分布上施加 KL 路由对齐损失（L = L_CE + λ L_align），该损失可精确分解为任务专家总路由质量对齐与集合内相对分配对齐两项。结果显示，RA-MoE 在 54 组设置中的 53 组超越 SFT（1 组持平），平均提升 +2.4 个百分点（GSM8K +2.1、LogicBench +3.1、MMLU +1.9；18 组均值：OLMoE 31.0 vs 29.0、Qwen1.5 54.6 vs 52.1、DSV2 51.4 vs 48.7），在 53/54 组超越 RISE（平均 +1.7 个百分点），并在全部 54/54 组击败 Routing Steering（平均 +7.0 个百分点），且收益与 ci 样本占比呈显著正相关（r = 0.70，p = 0.001）。机制分析表明，DSV2 在 GSM8K 上的跨语言（英/中/西）任务专家平均 Jaccard 重合度达 0.458，是英语跨任务（GSM8K 与 MMLU）重合度 0.054 的 8.4 倍（随机基线 0.071），集合内 JS 散度仅 0.0023–0.0033；更强的非英语参考语言（中/西/法）也能提升日语表现（较 SFT +1.2 至 +2.2 个百分点），复用中文识别的任务专家至阿/孟语的 RA-MoE† 仍保持 +0.7 至 +1.4 个百分点增益。在缺乏精确正确性标签的 IFEval 上，基于困惑度差值构造的 proxy-ci 策略在全部 18 组设置超越 SFT（平均 25.4 vs 23.4，+2.1 个百分点；抽检 600 对样本匹配率达 85.2%）。作者来自香港城市大学、卡内基梅隆大学、香港大学与深圳职业技术大学（Guanzhi Deng、Kuan Wu、Haibo Wang、Shing Yin Wong、Sichun Luo、Zengyan Liu、Fang Xu、Zhuoran Wang、Linqi Song），录用于 ICLR 2027 主会（OpenReview A5n8QnKTzi，审稿评分 2;3;3、均分 2.67/4.00；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-29",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
