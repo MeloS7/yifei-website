@@ -11701,5 +11701,87 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-30-01",
+    "paper_id": "arxiv:2610.21881",
+    "title": "Learning Lean Feedback for Efficient Proof-Candidate Evaluation on GPUs",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "math",
+      "reinforcement learning",
+      "reasoning"
+    ],
+    "keywords": [
+      "formal theorem proving",
+      "Lean 4",
+      "neural verifier",
+      "GRPO"
+    ],
+    "link": "https://arxiv.org/abs/2610.21881",
+    "brief": "任务是在形式化定理证明（Lean 4）的强化学习后训练与候选证明筛选中，用运行在 GPU 上的神经评估器预测 Lean 4 判决与编译器反馈，缓解 CPU 形式化验证缓慢和超时造成的 GPU 空等与奖励丢失。训练语料包含 484 万条由 Lean v4.15.0 标注的程序（44.8% 有效），整合了 NuminaMath-LEAN、Goedel-Prover SFT 语料与 APRIL 修复轨迹，并用自训 Qwen3-8B-Base 证明器采样补全负例；所有评估器先在约 1.3 亿 Lean 源码与文档 token 上继续预训练。评测构建了含 68,932 条去重完整程序的基准（40.8% 有效），覆盖 Pythagoras-Prover-4B、Goedel-Prover-V2-8B 与 DeepSeek-Prover-V2-7B 在 miniF2F 和 ProofNet 上的输出，并在 488 道 miniF2F 题目上评测下游 GRPO 强化学习。既往系统依赖多核 CPU 并行、环境复用（如 Kimina Lean Server）及编译缓存，但在 verl+GRPO 训练 8B 证明器时，64 核 Lean 池（60 秒超时）评分 1,024 条候选仍需约 420 秒（占单步 1,050 秒的 40%），且对 870 条超时样本放宽至 600 秒复核后发现已解析样本中有 58.1%（463/797）实为有效证明却被扣发奖励。本文系统对比两类单次前向分类器（ModernBERT-large 395M 与 Qwen3-8B 单 token `true`/`false` 分类器）与生成式反馈模型（Qwen3-4B，将无标注源码复写为内嵌目标状态更新与首个编译错误注释的 feedback trace 并据此判定有效性），进而提出两阶段级联评估器（cascade）：先用 8B 分类器以 0.5 阈值过滤负例，仅将通过的 64.8% 送入 4B 反馈模型复核，两者皆通过才接受；同时结合 vLLM 源码拷贝推测解码（8-token 草稿）与无校准 FP8 量化提速，并设计混合奖励 GRPO 协议——在 8×H100 上让 GPU 级联评估与 64 核 Lean 池并行运行，GPU 约 90 秒完成时保留已返回的 Lean 精确判决，其余未完成样本直接采用级联预测。结果显示，默认贪心级联在 68,932 条基准上达到 87.8% 准确率（Macro F1 0.877、MCC 0.772），显著优于单独 4B 反馈模型（85.1%）、校准 8B 单 token 分类器（83.1%，未校准 75.2%）与 ModernBERT-large（58.6%），并在三大公开证明器上全面领先（Goedel 89.3%、DeepSeek 87.8%、Pythagoras 86.5%）；采用 0.82 校准门控或 5 采样 4/5 自一致性可进一步升至 88.7% 与 88.8%。反馈质量方面（2,004 条平衡子集），有效证明精确块 F1 达 0.969（无效证明 0.623，整体 Token F1 0.852）；ProofNet 候选排序中每池仅验证 1 条（占全部调用 3.7%）即可在 57.2% 可解池中命中有效证明（随机仅 47.9%）。单张 H100 上，推测解码使 4B 反馈模型提速 3.04×（1.04→3.17 条/秒），端到端级联达 3.48 条/秒（FP8 达 3.59 条/秒），为 64 核复用 Lean 池（0.835 条/秒）的 4.2×。下游 GRPO 单轮训练中，混合奖励将单步耗时缩短约 31%（720 秒 vs Lean 60 秒超时的 1,050 秒），miniF2F pass@1 与纯 Lean 基本持平（62.2±0.8% vs 62.4±0.6%；第二随机种子 62.7±0.7%），且更完整地保留了初始模型的 pass@32（72.4±0.4% vs 71.3±0.8%，初始 72.8%），显著优于等耗时 13 秒超时纯 Lean（59.8% / 69.7%）与无 Lean 纯级联（59.0% / 70.7%），并成功挽回 80.1% 超时有效证明的奖励，同时避免了弱评估器引发的奖励作弊（第 250 步时 8B 单 token 与 ModernBERT 假阳率飙升至 74.1% 与 99.6%，混合级联奖励假阳率仅 17.0%）。作者来自瑞士洛桑联邦理工学院（EPFL：Lazar Milikic、Etienne Bamas、Emmanuel Abbe、Viktor Kunčak），录用于 ICLR 2027 主会（OpenReview EUrRozfeCg，审稿评分 3;3;3、均分 3.00/4.00；Oral/Spotlight 档位尚未公布），并获 NeurIPS 2026 Workshop on AI for Verifiable Coding（VeriCodeGen）Best Paper Award，数据集、模型与代码均已开源。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-30",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-30-02",
+    "paper_id": "arxiv:2612.32455",
+    "title": "MANTA: Information-Adaptive Context Compression via Matryoshka Tokens and Tolerance-Conditioned Allocation",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "summarization",
+      "reasoning"
+    ],
+    "keywords": [
+      "context compression",
+      "Matryoshka tokens",
+      "adaptive allocation",
+      "long-context LLM"
+    ],
+    "link": "https://arxiv.org/abs/2612.32455",
+    "brief": "任务是面向长上下文大语言模型的查询无关软上下文压缩（query-independent soft context compression），旨在将检索文档或长文本编码为可跨查询复用的紧凑 KV 缓存，并依据文本信息密度动态分配压缩预算。模型在长文本语料 PG-19 上预训练，在完整 MRQA（6 个域内数据集 SQuAD/NewsQA/TriviaQA/SearchQA/HotpotQA/NQ 与 6 个域外数据集 BioASQ/DROP/DuoRC/RACE/RelExt/TbQA）上微调并评测，同时拓展至 4K–32K 长上下文 needle-QA 与 3 项与 MRQA 题目互斥的 LongBench 自然长文档任务（Qasper、2WikiMQA、MuSiQue）；主干覆盖 Llama-3.2-1B（主实验）、Llama-3.2-3B、Llama-3.1-8B 与 Qwen2.5-1.5B，对比按压缩率单独重训的 ICAE、500xCompressor、SAC 以及无压缩 Full-FT。既往软压缩方法（ICAE、500xCompressor、SAC）在训练时锁死单一均匀压缩比（或仅支持少量离散档位），导致冗余块被过度分配、高信息密度块被挤压，且每次换压缩率都需重训模型；查询相关压缩（如 LongLLMLingua、COMI）则牺牲了跨查询复用性。本文提出信息自适应上下文压缩，并以“最小充分分配（minimal sufficient allocation）”准则形式化：对每个 512-token 分块，仅保留使其相对全额压缩的解码器超额损失 δ_i(k) 低于单一全局容差 ε 的最小前缀长度 k_i*(ε)，从而将压缩比转化为推理期连续控制旋钮。据此构建的 MANTA 包含两大模块：一是 Matryoshka tokens，用带 LoRA 的双向编码器在每块均匀选取 m=32 个上下文位置并保持原始 RoPE 绝对位置编码，沿阶梯 K_set={1,2,4,8,16,32}（对应 16×–512×）配以端点保护权重联合优化 LM 损失，使任意整数前缀 k_i∈{1,…,32} 的逐层 KV 状态均构成合法压缩表示；二是轻量容差条件弹性分配器（Elastic Allocator），融合各层 KV 投影与 ε 嵌入后经单层自注意力与单调累积最小操作预测每块保留长度 k_i，训练时动态采样 ε 对齐分块 oracle 目标并阻断向编码器的梯度回传，解码器全程冻结以保持通用性。结果显示，单一 MANTA 模型在匹配约 64× 压缩（实际 65×，ε=0.05）的 Llama-3.2-1B 上取得 56.87 域内 token-F1（EM 45.17）与 42.25 域外 token-F1（EM 32.92），较最强基线 SAC（52.01 / 40.10）分别相对提升 +9.3% 和 +5.4%（大幅领先 500xC 的 51.04/37.02 与 ICAE 的 45.70/34.26）。同一模型调大 ε 即可覆盖更高压缩比：91× 时达 54.65/39.94 F1（相对 85× SAC 域内高 +7.9%，甚至在压缩严苛 1.42× 下仍胜过 64× SAC +5.1%），134× 时达 51.92/37.73 F1（对比 128× SAC 48.50/36.82），且在 13 个容差值（含 8 个未见容差）上平滑横跨 52×–342× 区间。在 4K–32K needle-QA 上 MANTA 全长度领先 SAC 64×（平均相对 +18.3%，32K 达 17.2 vs 9.9）；在 Llama-3.1-8B 的 LongBench 三项自然长文档任务上，以更严苛压缩比（68.14× vs 63.97×）将 Macro F1 从 16.06 提至 20.82（+29.6% 相对增益）。跨规模扩展至 3B/8B 时域外相对收益由 1B 的 5.4% 扩至 16–17%（8B 达 72.18 域内 / 60.32 域外 vs SAC 66.74/51.98，恢复 Full-FT 域内性能的 85%）；在 Qwen2.5-1.5B 上同样在 64× 域内 (+5.9%) 与 128× 域外 (+7.8%) 全面胜出。消融与表征分析表明，仅用套娃嵌套无法提升域外表现（39.66 vs 40.10），引入弹性分配器才释放域外增益，且在更低平均 token 预算（7.84 vs 均匀 8.00）下仍较同模型均匀截断高出 +3.3% 域内与 +4.8% 域外；12 个数据集上预测平均 k 与 oracle 的 Pearson 相关达 0.83，且保留 Value 状态有效秩比更高（0.886 vs 0.839）、两两余弦冗余度降低 22.1%（0.431 vs 0.553）。作者来自上海创智学院、哈尔滨工业大学、复旦大学与帝国理工学院（Jianhan Liao、Fanhu Zeng、Yu Bao、Yikang Li），录用于 ICLR 2027 主会（OpenReview eq7y6c6jg7，审稿评分 3;3;3、均分 3.00/4.00；Oral/Spotlight 档位尚未公布，代码开源于 github.com/SII-ljh/MANTA）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-30",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-30-03",
+    "paper_id": "arxiv:2609.23490",
+    "title": "BabelArena: A Large-Scale Multilingual Benchmark for LLM Agents",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "multilingual",
+      "reasoning"
+    ],
+    "keywords": [
+      "multilingual agents",
+      "benchmark localization",
+      "tool use",
+      "language consistency"
+    ],
+    "link": "https://arxiv.org/abs/2609.23490",
+    "brief": "任务是将可执行的多步工具调用 LLM 智能体基准以语义等价方式系统迁移至多语言环境，全面评测前沿多语言智能体的任务成功率、语言一致性、失败模式与执行成本。研究基于四个互补基准家族（交互服务 VitaBench、长程规划 DeepPlanning、模拟用户与策略遵循 τ³-Bench 文本部分、自主编排与专业对话 ClawEval）各随机抽样 50% 任务，构建出目前覆盖最广的多语言智能体基准 BabelArena：包含 699 个规范任务、13 个领域、15 种文字体系的 23 种语言（高资源 7 种、中资源 8 种、低资源 8 种），共计 16,077 个实例，且提示词、任务、工具定义与环境内容四大组件全部完成本地化。评测涵盖 5 款前沿模型（Claude-Opus-4.8、GPT-5.6-Terra、Gemini-3.1-Pro、Qwen-3.7-Max、Qwen-3.8-Max，均设中等推理强度、每任务 3 次独立运行），报告单次成功率 Pass^1、三次全过率 Pass^3 与用户可见语言一致性 LC。既往多语言智能体评测（MAPS、MLCL、GAIA-v2-LILT、OmnilingualGAIA2、PolyWorkBench、SEATauBench）往往只翻译部分组件或语言领域覆盖有限；而智能体基准是代码、数据库、工具接口、模拟用户与评分器紧密耦合的可执行环境，孤立翻译极易破坏跨文件实体一致性和解析/评分有效性。为此，作者提出通用五步智能体本地化工作流 BabelFlow：（1）由编码分析智能体实际运行源码追踪数据流，盘点所有运行时文本字段及跨组件依赖；（2）按可执行性与任务语义标注三类翻译标签（Preserve 保留工具名/键值/ID 或源媒体、Translate-Free 局部自由翻译、Translate-Canonical 共享实体规范复用）；（3）带占位符保护地抽取字段并基于规范词表翻译后原位重构文件结构；（4）三款异构验证智能体（GPT-5.6-Sol、Qwen-3.7-Max、Claude-Opus-4.8）并行双语实跑，从结构完整性、跨组件一致性、语义保真度与同控行为等价性四层独立核查；（5）人工审校定位真缺陷并回溯修订直至零失败。实验首先在 40 项中文迁移任务上验证 BabelFlow：相比独立字段翻译，断裂引用率由 20.0% 降至 2.5%（仅加规范词表为 7.5%），行为不一致率由 5.0% 降至 0.0%（构造成本为基线的 3.35×）；全库抽检 4,600 条翻译质量均分达高资源 4.28、中资源 4.02、低资源 3.91（满分 5）。在 BabelArena 上，无单一模型通吃四大基准：Qwen-3.8-Max 领跑重推理的 VitaBench（Pass^1 42.3%、Pass^3 25.0%）与 DeepPlanning（46.0% / 26.5%），Gemini-3.1-Pro 领跑 τ³-Bench Pass^1（71.4%，Pass^3 由 Qwen-3.8-Max 以 57.0% 居首），Claude-Opus-4.8 领跑 ClawEval（55.8% / 43.0%）并在三档资源分组总体 Pass^1/Pass^3 中居首（高 51.3%/34.3%、中 48.1%/33.9%、低 44.8%/29.6%；Qwen-3.8-Max 以 51.2%/48.0%/44.7% Pass^1 紧随）。所有模型从高资源到低资源语言均显著掉点（Pass^1 降幅 5.7–9.5 个百分点，如 Gemini-3.1-Pro 45.9%→36.4%、GPT-5.6-Terra 45.3%→36.8%；LC 下降 3.7–14.8 个百分点，其中 GPT-5.6-Terra LC 最高 98.8%→89.6%，Qwen-3.8-Max 从 94.5% 跌至 81.7%）。深入诊断 1,600 条 VitaBench 失败轨迹显示，尽管结果错误总体占主导（46–58%），但泰语和泰米尔语的工具误用与控制流失败（如无效死循环、错语种参数）占比显著高于中英文；同等任务下低资源语言在对话轮数相近（0.97–1.16×）时输入 token 激增至英文的 1.69–2.06×（固定输入 1.89–2.51×、输出 1.15–1.66×），而在需商品目录检索的 DeepPlanning 购物任务中轮数（1.14–1.71×）与工具调用数（1.31–1.80×）进一步膨胀；抽检 2,000 条语言不一致轨迹发现 91.2% 的语种切换倒向英语，且高度集中于结构化 `<plan>` 块或工具调用前的英文过渡语。作者来自阿里巴巴通义/Token Hub、伊利诺伊大学厄巴纳-香槟分校（UIUC）、东北大学、莫纳什大学与蚂蚁国际（Peng Kuang、Yuchun Fan、Jiangnan Li、Minghao Wu、Jialong Tang、Haoran Wei、Weixuan Wang、Jianhong Tu、Baosong Yang、Tong Xiao），录用于 ICLR 2027 主会（OpenReview FfSqC4oxYz，审稿评分 2;3;3、均分 2.67/4.00；Oral/Spotlight 档位尚未公布，项目开源于 github.com/QwenLM/BabelArena）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-30",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
