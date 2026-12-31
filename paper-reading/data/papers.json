@@ -11783,5 +11783,86 @@
     "deep_read": false,
     "deep_read_at": null,
     "interest": null
+  },
+  {
+    "id": "2026-12-31-01",
+    "paper_id": "arxiv:2607.19331",
+    "title": "ISO: An RLVR-Native Optimization Stack",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "reinforcement learning",
+      "math",
+      "reasoning"
+    ],
+    "keywords": [
+      "RLVR",
+      "spectral inheritance",
+      "isospectral optimization",
+      "model merging"
+    ],
+    "link": "https://arxiv.org/abs/2607.19331",
+    "brief": "任务是探究可验证奖励强化学习（RLVR）在权重空间的优化机制，并据此设计同时支持离线专家合并与在线 RLVR 训练的原生优化栈。评测涵盖两大场景：离线合并在 Qwen2.5-7B-Instruct 三专家（LiveBench/LiveCodeBench v2 编程、BFCL v4 工具调用、RULER 32K–64K HotpotQA/SQuAD 长程记忆）与 DeepSeek-R1-Distill-Qwen-1.5B 双专家（Archer2.0 编程与 JustRL 数学，含 AIME 2024/2025、AMC 2023、Minerva、OlympiadBench）上测试；在线训练在 DeepMath-103K（Qwen3-1.7B/4B-Base，400 步）与 ArcherCodeR 编程数据（DS-1.5B，200 步，LiveCodeBench v5/v6）上对比 AdamW、Muon 及同期保谱优化器 Pion。既往 RLVR 直接沿用预训练权重空间优化器，忽视其独特参数动力学；作者首先量化并验证“谱继承（spectral inheritance）”现象——RLVR 可直接复用基座奇异值谱 Σ₀，同时通过左右奇异基帧（U, V）双侧协同适配获取新能力（仅调谱或单侧变换残差显著偏高）。据此提出等谱优化框架 ISO（参数化 W=UΣ₀Vᵀ，固定 Σ₀ 并在 Stiefel 流形上优化双侧基帧）：离线端 ISO-Merger 在无需数据、rollout 或蒸馏的纯权重合并场景下，对齐专家奇异向量符号并投影至基座切空间、截断尾部 10% 模态（ρ_keep=0.9），通过岭稳定 Gram 线性系统求解单位自保留系数并做极分解回缩；在线端 ISO-Optimizer 将任意基础优化器（ISO-AdamW、ISO-Muon）直接作用于 (U, V) 因子梯度并经分布式 FP64 极分解恢复正交性（区别于采用专用李代数交替旋转的 Pion）。实验表明，ISO-Merger 在两套无数据合并基准上均居首：Qwen2.5-7B 均分达 63.80（最强基线 RAM 62.88、Task Arithmetic 61.89），编程/工具/记忆分别恢复原专家 106.2%/99.8%/99.5%（Task Arithmetic 记忆仅 92.9%），worst@4 高出 1.62 个百分点；DS-1.5B 均分达 44.38（TIES 43.52、OrthoMerge 43.49），worst@4 提升 1.36 点。在线 RLVR 中，ISO-AdamW 在 Qwen3-1.7B/4B 数学五基准 avg@16 分别达 29.41 与 46.98，较最优 AdamW（28.20/44.82）提升 +1.21/+2.16 点（4B AIME25 从 22.08 升至 28.13），且 4B 仅用 260 步即追平 AdamW 400 步精度，尽管单步优化器额外开销仅 1.2%（16 路 FSDP 峰值显存 +1.8 GB/卡），总挂钟时间仍节省 124 小时（34%）；对比 Pion 仅需约 40% 步数追平且最终高出 2.2 点；ISO-Muon 在 4B 亦达 46.2 vs Muon 45.5；DS-1.5B 编程 avg@8 达 25.58 vs AdamW 24.80；消融显示放开 Σ 训练仅带来 0.0065% 相对谱漂移且精度近乎持平（29.6 vs 29.4）。作者来自得克萨斯大学奥斯汀分校、UIUC、埃默里大学、Together AI、Recursive Superintelligence 与 ELLIS Institute Tübingen（Hanqing Zhu、Wenyan Cong、Zhizhou Sha、Xiaoxia Wu、Yuandong Tian、Zhangyang Wang 等），录用于 ICLR 2027 主会（OpenReview 7TlYUWak6o，审稿评分 3;3;4、均分 3.33/4.00；Oral/Spotlight 档位尚未公布，代码开源于 github.com/zhuhanqing/ISO）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-31",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-31-02",
+    "paper_id": "arxiv:2609.32474",
+    "title": "PC-SubMax: Efficient Prompt Compression via Regularized Submodular Maximization",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "summarization",
+      "reasoning"
+    ],
+    "keywords": [
+      "prompt compression",
+      "submodular maximization",
+      "summarization",
+      "long-context LLMs"
+    ],
+    "link": "https://arxiv.org/abs/2609.32474",
+    "brief": "任务是在给定 token 预算下进行模型无关的黑盒句子级选择性提示词压缩，以降低长上下文 LLM 推理开销并缓解“中间遗忘”现象，同时保留原文表述以直接兼容文本 API。评测横跨 4 大类 7 个基准：文本与代码摘要（英文学术论文 Truncated ArXiv、中文新闻 People Daily、代码摘要 CodeNet）、数学推理（GSM8K）、多跳问答（HotpotQA）以及长上下文理解（LongBench、RULER），默认下游模型为 Qwen3-VL-32B-Instruct 并在 Llama-3-8B-Instruct 上验证跨模型泛化，对比 Selective-Context、LLMLingua、LongLLMLingua、LLMLingua-2 与 PartPrompt 五大基线。既往白盒软压缩依赖模型内部表示，而黑盒固定打分法（如 LLMLingua-2、CPC）按静态分数独立排序，难以刻画已选句子间的语义冗余；基于自回归困惑度的方法（LLMLingua 系列）在线压缩耗时又过高。本文提出 PC-SubMax，将句子选择形式化为背包约束下的正则化单调次模最大化问题 G(S)=U(S)−ℓ(S)：单调次模效用 U 融合词汇覆盖度 f_cov、基于预训练 multilingual-e5-small 句向量核矩阵的对数行列式多样性 f_div=log det(I+|K_S|)（增量 Cholesky 更新）以及查询相关性 f_rel（多跳 QA 中引入 H=2 束搜索桥接证据增益，无查询摘要任务置零），减去模块化 token 惩罚 ℓ(S)=λ_tok·c(S)/B 以刻画边际收益递减。求解上提出确定性算法 Regularized Greedy+Max（RGM），在贪心路径中以缩放边际密度 (Δ_e−2ℓ_e)/c_e 选句并同步评估单元素增广，将已有 PartEnum-Twin-Greedy 的 (1/4, 1) 近似比与 O(n⁴) 复杂度提升至可证明的 (1/2, 1) 保证（U(Q)−ℓ(Q)≥½U(O)−ℓ(O)）与 O(nκ) 查询，并给出 (1/2−ε, 1) 惰性加速变体，全程无需专用训练或目标 LLM 打分。实验显示，PC-SubMax 在全部 7 个基准上表现领先：Truncated ArXiv（CR=0.5）取得 BLEU 25.08、ROUGE-1 59.64、ROUGE-2 30.15、ROUGE-L 38.47、BS-F1 90.27（PartPrompt 为 22.01/56.55/26.61/35.01/90.07），在 Llama-3-8B 三档压缩比全五项指标全胜；中文 People Daily（CR=0.5）达 ROUGE-1 49.08、ROUGE-L 47.81、BS-F1 79.03（LLMLingua-2 为 43.56/41.15/77.07）；CodeNet（CR=0.5）BLEU 达 17.44（高出 PartPrompt 2.87 点）；GSM8K 在 CR=0.2/0.3/0.5 下 EM 达 91.77/94.90/94.12（较 PartPrompt 高 +3.87/+7.78/+7.62 点）；HotpotQA 答案 F1 达 56.43/67.29/73.24（CR=0.2 较 PartPrompt 高 +12.03、较 LLMLingua-2 高 +1.47 且 token 更少）；CR=0.2 时 LongBench 达 40.86（相对 PartPrompt 28.05 提升 +45.7%，LLMLingua-2 25.93），RULER 达 97.2（vs 96.0/70.4）。效率方面在 6 个计时基准中的 4 个最快（ArXiv 154s、CodeNet 82s、People Daily 85s），相对 PartPrompt 平均提速 34.8×（RULER 高达 124.1×，576s vs 71,491s）；HotpotQA 消融验证移除相关性、覆盖度、多样性分别令 F1 下降 22.09–31.36、1.50–6.09 与 0.64–4.65 点。作者来自苏州大学计算机科学与技术学院（Ziyi Zhang、Shuang Cui、Haotian Zhang、Xiaoyu Wang），录用于 ICLR 2027 主会（OpenReview D0VpPxha9Q，审稿评分 3;3;3、均分 3.00/4.00；Oral/Spotlight 档位尚未公布）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-31",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
+  },
+  {
+    "id": "2026-12-31-03",
+    "paper_id": "arxiv:2609.40286",
+    "title": "Linguistic Loopholes in LLM Unlearning: From a 174-Language Benchmark to Coverage-Aware Unlearning",
+    "year": 2026,
+    "venue": "ICLR 2027",
+    "topics": [
+      "multilingual"
+    ],
+    "keywords": [
+      "multilingual unlearning",
+      "cross-lingual loopholes",
+      "source language selection",
+      "low-resource languages"
+    ],
+    "link": "https://arxiv.org/abs/2609.40286",
+    "brief": "任务是研究语言预算约束下的多语言大模型遗忘（language-budgeted multilingual unlearning）：当仅能在 K 种源语言上提供遗忘监督时，如何揭示跨语言“漏洞”并挑选最优源语言子集，以最大化未监督目标语言的知识擦除同时避免破坏无关能力。作者基于 TOFU（10% 遗忘划分）与 LUME（虚构小说与人物传记）构建了迄今覆盖最广的基准 Cross-lingual Unlearning Tensor：涵盖 18 种文字体系、174 个语言–文字对（高资源 27、中资源 46、低资源 101）及 25 类 ETPC 原子改写（其中 7 类译成 40 种语言），在 Tiny Aya、Qwen3 与 Llama 3 三大家族上系统评测 103 个微调检查点（含配对 retain-only oracle）与 287 个遗忘检查点（覆盖 SimNPO、RMU、GradDiff，采用源语言 95% 均进度/90% 最低进度的对齐遗忘协议）；并额外基于 LORELEI 语料构建 100 篇 8 语种人工翻译新闻文档遗忘基准作真实文本验证。既往多语言遗忘研究仅覆盖少量中高资源语言或侧重跨语层定位（如 LingTea），缺乏大规模跨文字诊断与预算内源语言选择机制。基准诊断揭示严重跨语言不对称：源路径 a→a 达到 97.2%（SimNPO）与 100.2%（RMU）擦除后，其他语种原生路径 ℓ→ℓ 擦除率骤降至 81.8% 与 63.5%，仅 30.0%/18.0% 的语言达标（≥90%），最差语种残余访问率高达 49.2%/75.4%（全张量不足 20% 替代路径达到同等关闭水平）；同语种换文字亦成漏洞——用拉丁转写印地语提问遗忘后，拉丁转写答案似然由 0.538 降至 <0.001，换天城文印地语提问仍高达 0.955（原 0.984），情态动词改写则在三大家族中泄露最严重。作者进一步发现简单拼合单语最强源语言（Individual top-3）无法组成强子集，遂提出部署期仅需无害校准数据与冻结模型的源选择方法 COVER：计算解码器各层末位提示词隐状态在直译与最难非匹配样本间的余弦间隔矩阵 M_{s→t}，构造固定覆盖目标 F_FR 与基于 6 维覆盖统计特征（含目标均值/最小值/标准差及双强源支撑）的成对逻辑排序器 F_PW。实验表明，在多文字、拉丁文字与低资源三套 6 语种清单（K=3）上，最优源子集较均匀选择降低未监督残余访问 14.0%–31.4%（低资源下最差子集残余为最优的 1.92–2.04×）；在两组未见 TOFU 删除请求上，COVER 将未监督平均残余相对均匀选择降低 7.8%–27.3%（如 Aya 请求 A 降 10.70 点、Qwen A 降 6.72 点、Llama B 降 7.48 点）；在 173 组未见 LUME 文档删除任务（Qwen3-4B）中，COVER 两次运行均精准选中排名第 1 的子集（EN/JA/RU），残余访问下降 21.3%（40.84→32.13，远超固定覆盖 3.9% 与历史最优 4.9%）；开放生成评测中 COVER 较随机对照和 Individual top-3 显著降低完全泄露率（Llama 25.72% vs 32.37%/28.50%；Aya 25.57% vs 29.76%/29.35%）并使无泄露无乱码合规回答率提升 +5.6/+4.6 点；在 LORELEI 真实新闻上亦将未监督文档开头残余降低 6.1%（Aya）与 2.6%（Qwen）。作者来自约翰霍普金斯大学（Tyler Skow、Shravan Chaudhari、Rama Chellappa、Abhay Yadav），录用于 ICLR 2027 主会（OpenReview uHcgRQTtw5，审稿评分 2;3;3、均分 2.67/4.00；Oral/Spotlight 档位尚未公布，代码开源于 github.com/tskow99/crosslingual-unlearning-tensor）。",
+    "model": "Orchestrator (Neon)",
+    "reasoning_effort": "high",
+    "date_added": "2026-12-31",
+    "read": false,
+    "read_at": null,
+    "deep_read": false,
+    "deep_read_at": null,
+    "interest": null
   }
 ]
